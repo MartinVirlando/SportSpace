@@ -18,7 +18,7 @@ digraph FC2 {
   D2 [shape=diamond, fontsize=10, label="Ada lokasi\ndefault?"];
   y_D2 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Ya"];
   t_D2 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Tidak"];
-  P2 [label="Memakai lokasi default"];
+  P2 [label="Memakai lokasi\ndefault dan\nmenampilkan\npemberitahuan"];
   O1 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan \"Lokasi belum aktif\"\ndan tombol Buka Pengaturan"];
   I2 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Mengaktifkan lokasi\nlewat pengaturan"];
   P3 [label="Mengambil seluruh data lapangan\ndari Firebase Firestore"];

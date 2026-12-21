@@ -7,6 +7,8 @@
 ' Spesifikasi: docs/SPESIFIKASI-UML.md bagian 5. Pasangan Activity: AD-2.
 ' Acuan menggambar ulang di VP. Penomoran datar (1, 2, 3, ...), termasuk pesan balik, sama dengan tabel 5.4.
 ' Di VP: klik kanan latar diagram -> Sequence Number -> Single Level.
+' notifyListeners() digambar sebagai self-message pada ViewModel (21 Des): operasinya milik ViewModel
+' (warisan ChangeNotifier), bukan milik Screen, sesuai aturan 5.2 "pesan = operasi kelas penerima".
 ' Guard pada opt/alt/loop ditulis TANPA kurung siku: PlantUML (dan VP) menambahkannya sendiri.
 ' Kurung yang diketik manual menjadi ganda "[[...]]" (temuan A5-3).
 
@@ -36,7 +38,12 @@ CRS --> Pemohon: daftar aktivitas TERBUKA
 opt memilih chip olahraga
   Pemohon -> CRS: memilih chip olahraga
   CRS -> AVM: ubahFilterOlahraga(kode)
-  AVM -> CRS: notifyListeners()
+  AVM -> AVM: notifyListeners()
+  note right of AVM
+    CariRekanScreen mendengarkan AktivitasViewModel lewat Provider.
+    notifyListeners() (warisan ChangeNotifier) membuat
+    CariRekanScreen membangun ulang tampilannya.
+  end note
   note right of CRS
     pesan streamAktivitas() sampai daftar aktivitas
     diulang dengan olahraga terpilih

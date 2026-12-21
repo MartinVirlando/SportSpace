@@ -174,7 +174,7 @@ class FavoritModel <<Model>> {
 
 ' ---------- Relasi (multiplisitas dari ERD Tabel 3.15) ----------
 UserModel "1" -- "0..*" AktivitasBermainModel : membuat >
-AktivitasBermainModel "0..*" -- "1..*" UserModel : diikuti peserta >
+UserModel "1..*" -- "0..*" AktivitasBermainModel : mengikuti (peserta) >
 LapanganModel "1" -- "0..*" AktivitasBermainModel : menjadi lokasi >
 AktivitasBermainModel "1" *-- "0..*" PermintaanGabungModel : memiliki >
 UserModel "1" -- "0..*" PermintaanGabungModel : mengajukan >

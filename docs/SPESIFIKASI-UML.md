@@ -1000,7 +1000,7 @@ Relasi dan multiplisitasnya ada di berkas `.puml` dan diturunkan dari kolom Rela
 | | BookingRepository | SD-3 |
 | | NotifikasiRepository | SD-2, SD-3 |
 | Service | LocationService (+ HasilLokasi) | SD-1 |
-| Flutter | ChangeNotifier | Induk semua ViewModel. `notifyListeners()` menjadi pesan dari ViewModel ke View di Sequence |
+| Flutter | ChangeNotifier | Induk semua ViewModel. Di Sequence, `notifyListeners()` digambar sebagai *self-message* pada ViewModel, karena operasi ini milik ViewModel (warisan ChangeNotifier), bukan milik View. *Note* menjelaskan bahwa View mendengarkan ViewModel lewat Provider lalu membangun ulang tampilannya. (Diperbaiki 21 Des. Sebelumnya digambar sebagai pesan ViewModel → View, yang melanggar aturan 5.2.) |
 | Firebase | FirebaseFirestore | SD-1, SD-2, SD-3 (K9). Operasi `collection()`, `runTransaction()`, `batch()`. Disimpan keempat Repository di atribut `- _db` |
 | Model (nama saja) | LapanganModel, AktivitasBermainModel, PermintaanGabungModel, BookingModel, NotifikasiModel | Rinciannya di (a) |
 
@@ -1048,7 +1048,7 @@ Alasan K9, berguna bila penguji bertanya:
 | Pesan sinkron | Panah garis penuh. Labelnya **nama operasi di Class Diagram beserta argumennya**, misalnya `ambilSemuaLapangan()` |
 | Pesan balik | Panah garis putus-putus. Labelnya nilai atau tipe yang dikembalikan, misalnya `List<LapanganModel>` atau `null (berhasil)` |
 | Pesan dari/ke aktor | Kalimat tindakan atau teks UI yang dikutip persis, misalnya "Permintaan gabung terkirim." |
-| *Self-message* | Panah kembali ke *lifeline* sendiri. Dipakai untuk `hitungJarakHaversine()` (UC-05), pengurutan jarak, dan pengambilan koordinat GPS |
+| *Self-message* | Panah kembali ke *lifeline* sendiri. Dipakai untuk `hitungJarakHaversine()` (UC-05), pengurutan jarak, pengambilan koordinat GPS, dan `notifyListeners()` |
 | `<<create>>` | NotifikasiScreen membuka (membuat) DetailAktivitasScreen atau DashboardMitraScreen. Kotak objek yang dibuat diletakkan sejajar pesan ini, tidak di baris paling atas |
 | *Combined fragment* | `alt` untuk pilihan yang saling lepas, dengan *guard* di setiap bagian. `opt` untuk langkah yang boleh terjadi. `loop` untuk perulangan |
 | *Guard* | Tampil dengan **satu** pasang kurung siku, misalnya `[kuota penuh]`. Jangan dobel seperti "[[approve]]" (A5-3). **Di VP, ketik isinya saja, tanpa kurung** (`kuota penuh`), karena VP dan PlantUML menambahkan kurung sendiri. Kurung yang diketik manual menjadi ganda; ini dugaan kuat penyebab "[[approve]]" dan perlu dipastikan di VP. Tulis huruf kecil, sama dengan Activity: `terima`, `tolak`, `konfirmasi` |
@@ -1274,7 +1274,7 @@ Keterangan gambar tetap. Masalah pada gambar lama, selain kotak kuning ("Harvesi
 | D1 | Keputusan | Izin lokasi diberikan dan GPS aktif? | Ya → P1; Tidak → D2 | A2, A3, D1 |
 | P1 | Proses | Mengambil koordinat GPS pengguna | P3 | A4 |
 | D2 | Keputusan | Ada lokasi default? | Ya → P2; Tidak → O1 | D2 |
-| P2 | Proses | Memakai lokasi default | P3 | A5 |
+| P2 | Proses | Memakai lokasi default dan menampilkan pemberitahuan | P3 | A5 |
 | O1 | Input/Output | Menampilkan "Lokasi belum aktif" dan tombol Buka Pengaturan | I2 | A6 |
 | I2 | Input/Output | Mengaktifkan lokasi lewat pengaturan | garis menuju D1 | A7 |
 | P3 | Proses | Mengambil seluruh data lapangan dari Firebase Firestore | P4 | A8 |

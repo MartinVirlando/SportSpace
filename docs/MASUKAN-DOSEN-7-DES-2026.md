@@ -350,12 +350,29 @@ Urutan disusun supaya pekerjaan yang paling lama (SUS dan wawancara) dimulai leb
     - [x] **Partial key (21 Des).** Key ketiga weak entity (PermintaanGabung.userId, ForumKomentar.komentarId, Favorit.lapanganId) kini bergaris bawah **putus-putus**. Ini sesuai Tabel 2.5 yang menyebut weak entity "tidak memiliki kunci primer sendiri". Akibatnya Tabel 2.5 perlu baris baru (lihat langkah 4).
     - [x] **K6 FC-1 (21 Des).** Frasa "wawancara pengelola lapangan" dihapus, karena wawancaranya belum terkonfirmasi. Bila wawancara sudah dilakukan (langkah 5), frasa itu dikembalikan sesuai catatan di SPESIFIKASI-UML FC-1.
     - Tambahan "memiliki slot" di Tabel 3.15 masuk langkah 4, karena itu perubahan docx.
+    - [x] **Pemeriksaan silang mekanis (21 Des)**, dengan skrip yang membaca berkas diagram, spesifikasi, kode, dan teks `_7`:
+      - AD-1…AD-3 dan FC-1…FC-4 ↔ tabel spesifikasi: setiap node, label, lajur, panah, dan *guard* cocok.
+      - SD-1…SD-3 ↔ tabel 5.4: nomor dan isi pesan cocok.
+      - SD ↔ Class (b): setiap partisipan adalah kelas di (b), dan setiap pesan adalah operasi kelas penerimanya, dengan parameter yang sama.
+      - Class (b) ↔ kode: 11 kelas, 49 operasi, dan 27 atribut semuanya ada di `lib/`.
+      - Use Case 3.4 ↔ spesifikasi 1.3: 20 nama, asosiasi, *include*, *extend*, dan generalisasi cocok.
+      - Tabel 3.15 ↔ ERD (b) ↔ Class (a) ↔ `lib/models`: bedanya hanya yang sudah diputuskan, yaitu K5 (Favorit, `olahragaFavorit`, `lokasiDefault`), `slotTersedia`/`jarakKm` (4.2), dan K7 (`postId`/`komentarId` masih `id` di kode, tugas kode SPESIFIKASI 4.5 belum dikerjakan).
+    - [x] **Diperbaiki dari hasil pemeriksaan itu:**
+      - Sequence: `notifyListeners()` sebelumnya digambar sebagai pesan ViewModel → Screen. Ini melanggar aturan 5.2, karena Screen tidak punya operasi itu dan di VP operasinya tidak bisa dipilih. Sekarang digambar sebagai *self-message* pada ViewModel (warisan ChangeNotifier), ditambah *note* "Screen mendengarkan ViewModel lewat Provider". Nomor pesan tidak berubah. Spesifikasi 4.3 dan 5.1 ikut diperbaiki.
+      - Class (a): "AktivitasBermain *diikuti peserta* User" diganti menjadi "User **mengikuti (peserta)** AktivitasBermain", supaya namanya sama dengan relasi ERD. Multiplisitasnya tetap.
+      - FC-2 P2 "Memakai lokasi default" disalin utuh dari AD-1 A5, menjadi "Memakai lokasi default dan menampilkan pemberitahuan" (aturan A6-3). Tiga perbedaan FC–AD lain memang disengaja: D5 berbentuk pertanyaan, I5 menyebut "Pembuat aktivitas" karena flowchart tanpa lajur, dan P3 menyebut Firestore (A6-5).
+      - Di gambar acuan Class (a), dua multiplisitas di ujung BookingModel bertumpuk sehingga terbaca "0. 10..*". Isi yang benar: `0..1` untuk *merujuk (refId)* dan `0..*` untuk *dipesan*, sesuai berkas `.puml`.
 - [ ] **4. Revisi teks `_8` yang tidak menunggu data (Claude)**:
   - Bab 2: A8-1…A8-5;
   - Bab 1–3 benang merah: B1, B3, B6–B13;
   - UML di teks: A2-1, A3-6, A5-4, A5-7, A7-2;
   - ERD (dari langkah 3, 21 Des):
-    - Tabel 3.15 kolom Relasi: tambah Lapangan–SlotBooking "memiliki slot", lalu cocokkan seluruh kolom itu dengan `3.20a` (23 relasi);
+    - Tabel 3.15 kolom Atribut dan baris baru (K5): Users ditambah `olahragaFavorit[]` dan `lokasiDefault`. Tambah baris **Favorit**: `lapanganId` (PK sekaligus FK), `namaLapangan`, `dibuatPada`, dengan relasi "Subkoleksi dari Users; disimpan oleh Users; merujuk ke Lapangan";
+    - Tabel 3.15 kolom Relasi, disamakan dengan `3.20a` (23 relasi):
+      - tambah Lapangan–SlotBooking "memiliki slot";
+      - Lapangan "memiliki banyak Booking" menjadi "**dipesan** melalui banyak Booking", sama dengan ERD dan Class (a);
+      - Users ditambah "**mengikuti** banyak AktivitasBermain sebagai peserta (M:N, lewat atribut `peserta[]`)";
+      - Users ditambah "menyimpan banyak Favorit";
     - keterangan Gambar 3.20 dibagi menjadi (a) Entitas dan Relasi serta (b) Atribut Entitas;
     - kalimat "sepuluh entitas" menjadi sebelas (Favorit, K5);
     - Tabel 2.5: tambah baris "Partial Key (elips dengan nama bergaris bawah putus-putus): atribut yang membedakan *instance* weak entity di dalam entitas pemiliknya". Sumbernya harus bisa dicek (kaitkan dengan 1e). Bila tidak ditemukan sumber, kembalikan ke garis bawah biasa;

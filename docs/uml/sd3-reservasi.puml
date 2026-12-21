@@ -6,6 +6,8 @@
 ' Spesifikasi: docs/SPESIFIKASI-UML.md bagian 5. Pasangan Activity: AD-3.
 ' Acuan menggambar ulang di VP. Penomoran datar (1, 2, 3, ...), termasuk pesan balik, sama dengan tabel 5.4.
 ' Di VP: klik kanan latar diagram -> Sequence Number -> Single Level.
+' notifyListeners() digambar sebagai self-message pada ViewModel (21 Des): operasinya milik ViewModel
+' (warisan ChangeNotifier), bukan milik Screen, sesuai aturan 5.2 "pesan = operasi kelas penerima".
 ' Guard pada opt/alt/loop ditulis TANPA kurung siku: PlantUML (dan VP) menambahkannya sendiri.
 ' Kurung yang diketik manual menjadi ganda "[[...]]" (temuan A5-3).
 
@@ -30,7 +32,12 @@ BVM -> BR: ambilSlotTerisi(lapanganId, tanggal)
 BR -> DB: collection("slotBooking").where(lapanganId == lapanganId, tanggal == tanggal).get()
 DB --> BR: dokumen slot
 BR --> BVM: Set<int> (jam terisi)
-BVM -> ARS: notifyListeners()
+BVM -> BVM: notifyListeners()
+note right of BVM
+  AjukanReservasiScreen mendengarkan BookingViewModel lewat Provider.
+  notifyListeners() (warisan ChangeNotifier) membuat
+  AjukanReservasiScreen membangun ulang tampilannya.
+end note
 ARS --> Pengguna: pilihan jam (jam terisi ditandai penuh)
 Pengguna -> ARS: memilih durasi dan jam mulai
 ARS -> BVM: hitungRincian(lapangan, daftarJam)
