@@ -1,0 +1,116 @@
+@startuml
+!include gaya.iuml
+' SD-3 Sequence Diagram Use Case Mengajukan Reservasi dan Menanggapi Reservasi (gambar baru)
+' Sumber: BookingViewModel, BookingRepository.ajukanReservasi()/konfirmasiBooking()/tolakBooking(),
+' DashboardMitraViewModel, NotifikasiViewModel, NotifikasiRepository, NotifikasiScreen.
+' Spesifikasi: docs/SPESIFIKASI-UML.md bagian 5. Pasangan Activity: AD-3.
+' Acuan menggambar ulang di VP. Penomoran datar (1, 2, 3, ...), termasuk pesan balik, sama dengan tabel 5.4.
+' Di VP: klik kanan latar diagram -> Sequence Number -> Single Level.
+' Guard pada opt/alt/loop ditulis TANPA kurung siku: PlantUML (dan VP) menambahkannya sendiri.
+' Kurung yang diketik manual menjadi ganda "[[...]]" (temuan A5-3).
+
+actor Pengguna
+participant ":AjukanReservasiScreen" as ARS
+participant ":BookingViewModel" as BVM
+participant ":BookingRepository" as BR
+participant ":FirebaseFirestore" as DB
+participant ":NotifikasiRepository" as NR
+participant ":NotifikasiViewModel" as NVM
+participant ":NotifikasiScreen" as NS
+participant ":DashboardMitraViewModel" as DMVM
+participant ":DashboardMitraScreen" as DMS
+actor Mitra
+
+== Pengguna mengajukan reservasi (UC-08) ==
+autonumber
+Pengguna -> ARS: membuka halaman Ajukan Reservasi dari Detail Lapangan
+Pengguna -> ARS: memilih tanggal
+ARS -> BVM: muatSlotTerisi(lapanganId, tanggal)
+BVM -> BR: ambilSlotTerisi(lapanganId, tanggal)
+BR -> DB: collection("slotBooking").where(lapanganId == lapanganId, tanggal == tanggal).get()
+DB --> BR: dokumen slot
+BR --> BVM: Set<int> (jam terisi)
+BVM -> ARS: notifyListeners()
+ARS --> Pengguna: pilihan jam (jam terisi ditandai penuh)
+Pengguna -> ARS: memilih durasi dan jam mulai
+ARS -> BVM: hitungRincian(lapangan, daftarJam)
+BVM --> ARS: RincianHarga
+ARS --> Pengguna: estimasi total "dibayar di lokasi"
+Pengguna -> ARS: menekan Ajukan Reservasi
+ARS -> BVM: ajukanReservasi(lapanganId, namaLapangan, pemilikId, userId, namaUser, tanggal, jamMulai, jamSelesai, totalHarga, produkTambahan)
+BVM -> BR: ajukanReservasi(lapanganId, namaLapangan, pemilikId, userId, namaUser, tanggal, jamMulai, jamSelesai, totalHarga, produkTambahan)
+BR -> DB: runTransaction()
+note right of DB
+  transaction.get() setiap kunci slot
+  slotBooking/{lapanganId}_{tanggal}_{jam}
+end note
+alt ada slot yang sudah terisi
+  DB --> BR: transaksi dibatalkan
+  BR --> BVM: Exception("Slot sudah dipesan")
+  BVM --> ARS: null (pesanError terisi)
+  ARS --> Pengguna: "Slot sudah dipesan"
+else semua slot kosong
+  note right of DB
+    dalam transaksi yang sama: booking (status MENUNGGU),
+    kunci slotBooking untuk setiap jam, dan
+    notifikasi BOOKING_BARU untuk mitra
+  end note
+  DB --> BR: transaksi berhasil
+  BR --> BVM: BookingModel
+  BVM --> ARS: BookingModel
+  ARS --> Pengguna: "Reservasi berhasil diajukan."
+end
+
+== Mitra menerima notifikasi dan menanggapi (UC-20) ==
+Mitra -> NS: membuka halaman Notifikasi
+NS -> NVM: streamNotifikasi()
+NVM -> NR: streamNotifikasi(userId)
+NR -> DB: collection("notifikasi").where(untukUserId == userId).snapshots()
+DB --> NR: notifikasi BOOKING_BARU (real-time)
+NR --> NVM: Stream<List<NotifikasiModel>>
+NVM --> NS: Stream<List<NotifikasiModel>>
+NS --> Mitra: daftar notifikasi
+Mitra -> NS: menekan notifikasi BOOKING_BARU
+NS -> NVM: tandaiSudahDibaca(notifikasiId)
+NVM -> NR: tandaiSudahDibaca(notifikasiId)
+NR -> DB: collection("notifikasi").doc(notifikasiId).update(sudahDibaca: true)
+create DMS
+NS -> DMS: <<create>> DashboardMitraScreen()
+DMS -> DMVM: streamBookingMasuk()
+DMVM -> BR: streamBookingMasuk(pemilikId)
+BR -> DB: collection("booking").where(pemilikId == pemilikId).snapshots()
+DB --> BR: dokumen booking (real-time)
+BR --> DMVM: Stream<List<BookingModel>>
+DMVM --> DMS: Stream<List<BookingModel>>
+DMS --> Mitra: daftar Booking Masuk
+
+alt konfirmasi
+  Mitra -> DMS: menekan Konfirmasi
+  DMS -> DMVM: konfirmasiBooking(booking)
+  DMVM -> BR: konfirmasiBooking(booking)
+  BR -> DB: runTransaction()
+  note right of DB
+    memastikan status masih MENUNGGU, lalu
+    status DIKONFIRMASI dan
+    notifikasi BOOKING_DIKONFIRMASI untuk penyewa
+  end note
+  DB --> BR: transaksi berhasil
+  BR --> DMVM: selesai
+  DMVM --> DMS: null (berhasil)
+  DMS --> Mitra: "Booking dikonfirmasi."
+else tolak
+  Mitra -> DMS: menekan Tolak
+  DMS -> DMVM: tolakBooking(booking)
+  DMVM -> BR: tolakBooking(booking)
+  BR -> DB: runTransaction()
+  note right of DB
+    memastikan status masih MENUNGGU, lalu
+    status DITOLAK, kunci slotBooking dihapus, dan
+    notifikasi BOOKING_DITOLAK untuk penyewa
+  end note
+  DB --> BR: transaksi berhasil
+  BR --> DMVM: selesai
+  DMVM --> DMS: null (berhasil)
+  DMS --> Mitra: "Booking ditolak."
+end
+@enduml

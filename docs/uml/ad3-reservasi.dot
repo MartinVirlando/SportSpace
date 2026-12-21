@@ -1,0 +1,90 @@
+// AD-3 Activity Diagram Use Case Mengajukan Reservasi dan Menanggapi Reservasi (gambar baru,
+// sesudah Gambar 3.6). Acuan menggambar ulang di Visual Paradigm.
+// Sumber: docs/SPESIFIKASI-UML.md bagian 3, tabel AD-3. ID node sama dengan tabel; ID tidak ikut tergambar.
+// Guard ditulis sebagai node teks g_... di tengah garis supaya tidak tertukar panah.
+// Lajur (kiri -> kanan): Pengguna | Sistem | Mitra
+digraph AD3 {
+  graph [rankdir=TB, newrank=true, splines=ortho, nodesep=0.4, ranksep=0.25,
+         fontname="Arial", fontsize=14, bgcolor=white];
+  node  [fontname="Arial", fontsize=11, shape=box, style=rounded, margin="0.12,0.06"];
+  edge  [arrowsize=0.7];
+
+  subgraph cluster_pengguna {
+    label="Pengguna"; color=black;
+    atasA [shape=point, style=invis]; bawahA [shape=point, style=invis];
+    N0  [shape=circle, style=filled, fillcolor=black, label="", width=0.22, fixedsize=true];
+    R1  [label="Menekan \"Ajukan Reservasi\"\ndi Detail Lapangan mitra"];
+    M1  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
+    R3  [label="Memilih tanggal"];
+    R6  [label="Memilih durasi\ndan jam mulai"];
+    R8  [label="Menekan \"Ajukan Reservasi\""];
+    R17 [label="Melihat status reservasi\ndi Riwayat Pemesanan"];
+    F1  [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.15, fixedsize=true];
+  }
+
+  subgraph cluster_sistem {
+    label="Sistem"; color=black;
+    atasB [shape=point, style=invis]; bawahB [shape=point, style=invis];
+    R2  [label="Menampilkan form reservasi\ndan jam operasional"];
+    M2  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
+    R4  [label="Menampilkan pilihan jam beserta\njam yang sudah penuh"];
+    D1  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
+    g_D1_R5 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[tidak ada jam tersedia]"];
+    g_D1_R6 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[ada jam tersedia]"];
+    R5  [label="Menampilkan \"Tidak ada jam\ntersedia di tanggal ini.\""];
+    R7  [label="Menampilkan estimasi total\n\"dibayar di lokasi\""];
+    R9  [label="Memeriksa kunci slot setiap\njam yang dipilih"];
+    D2  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
+    g_D2_R10 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[ada slot yang sudah terisi]"];
+    g_D2_R11 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[semua slot kosong]"];
+    R10 [label="Menampilkan \"Slot\nsudah dipesan\""];
+    R11 [label="Membuat reservasi berstatus MENUNGGU,\nmengunci slot, dan mengirim notifikasi\nBOOKING_BARU"];
+    R12 [label="Menampilkan \"Reservasi\nberhasil diajukan.\""];
+    R14 [label="Menampilkan daftar\nBooking Masuk"];
+    R15 [label="Mengubah status menjadi\nDIKONFIRMASI dan mengirim\nnotifikasi BOOKING_DIKONFIRMASI"];
+    R16 [label="Mengubah status menjadi DITOLAK,\nmenghapus kunci slot, dan mengirim\nnotifikasi BOOKING_DITOLAK"];
+    M3  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
+
+    nSlot [shape=note, style=solid, fontsize=10, label="Langkah \"Memeriksa kunci slot\" sampai\n\"Membuat reservasi\" dijalankan dalam\nsatu Firestore Transaction. Kunci slot:\nslotBooking/{lapanganId}_{tanggal}_{jam}"];
+    nTanggap [shape=note, style=solid, fontsize=10, label="Dijalankan dalam satu transaksi\nyang lebih dulu memastikan\nstatus masih MENUNGGU."];
+    {rank=same; R9; nSlot}
+    {rank=same; R16; nTanggap}
+  }
+
+  subgraph cluster_mitra {
+    label="Mitra"; color=black;
+    atasC [shape=point, style=invis]; bawahC [shape=point, style=invis];
+    R13 [label="Membuka notifikasi\nreservasi baru"];
+    D3  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
+    g_D3_R15 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[konfirmasi]"];
+    g_D3_R16 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[tolak]"];
+  }
+
+  {rank=same; atasA; atasB; atasC}  {rank=same; bawahA; bawahB; bawahC}
+  atasA -> atasB -> atasC [style=invis];
+  atasA -> N0 [style=invis]; atasB -> R2 [style=invis]; atasC -> R13 [style=invis];
+  F1 -> bawahA [style=invis]; M3 -> bawahB [style=invis]; g_D3_R16 -> bawahC [style=invis];
+
+  // UC-08: pengguna mengajukan reservasi
+  N0 -> R1 -> R2 -> M1 -> R3 -> M2 -> R4 -> D1;
+  D1 -> g_D1_R5 [arrowhead=none]; g_D1_R5 -> R5;
+  D1 -> g_D1_R6 [arrowhead=none]; g_D1_R6 -> R6;
+  R5 -> M1;
+  R6 -> R7 -> R8 -> R9 -> D2;
+  D2 -> g_D2_R10 [arrowhead=none]; g_D2_R10 -> R10;
+  D2 -> g_D2_R11 [arrowhead=none]; g_D2_R11 -> R11;
+  R10 -> M2;
+  R11 -> R12 -> R13;
+
+  // UC-20: mitra menanggapi
+  R13 -> R14 -> D3;
+  D3 -> g_D3_R15 [arrowhead=none]; g_D3_R15 -> R15;
+  D3 -> g_D3_R16 [arrowhead=none]; g_D3_R16 -> R16;
+  R15 -> M3; R16 -> M3;
+  M3 -> R17 -> F1;
+
+  R9  -> nSlot [style=dashed, arrowhead=none];
+  R11 -> nSlot [style=dashed, arrowhead=none, constraint=false];
+  R16 -> nTanggap [style=dashed, arrowhead=none];
+  R15 -> nTanggap [style=dashed, arrowhead=none, constraint=false];
+}

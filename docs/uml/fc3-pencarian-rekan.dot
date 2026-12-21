@@ -1,0 +1,86 @@
+// FC-3 Gambar 3.3 Flowchart Fitur Pencarian Rekan Bermain
+// Acuan menggambar ulang di Visual Paradigm. Sumber: docs/SPESIFIKASI-UML.md bagian 6, tabel FC-3.
+// Simbol (tabel 6.0): oval = terminator, persegi = proses, jajaran genjang = input/output,
+// belah ketupat = keputusan berupa pertanyaan, cabang berlabel Ya/Tidak tanpa kurung siku.
+// Garis yang kembali ke langkah sebelumnya masuk ke GARIS (titik sambung j_...), bukan ke simbol.
+// Selesai digambar beberapa kali supaya garis tidak bersilangan (diizinkan catatan FC-3).
+digraph FC3 {
+  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.28, fontname="Arial", bgcolor=white];
+  node  [fontname="Arial", fontsize=11, shape=box, margin="0.12,0.06"];
+  edge  [arrowsize=0.7];
+
+  T0 [shape=oval, label="Mulai"];
+  I1 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Membuka tab Teman"];
+  O1 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan daftar aktivitas\nberstatus TERBUKA"];
+  D1 [shape=diamond, fontsize=10, label="Membuat\naktivitas baru?"];
+  y_D1 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Ya"];
+  t_D1 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Tidak"];
+  I2 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Mengisi form aktivitas (jenis olahraga,\njumlah pemain dibutuhkan, waktu,\ndan lapangan)"];
+  P1 [label="Menyimpan aktivitas\nberstatus TERBUKA"];
+  O2 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan aktivitas di\ndaftar pengguna lain"];
+  T1a [shape=oval, label="Selesai"];
+
+  j_D2 [shape=point, width=0.01, height=0.01, label=""];
+  r_D2 [shape=point, width=0.01, height=0.01, label=""];
+  D2 [shape=diamond, fontsize=10, label="Ingin\nmenyaring?"];
+  y_D2 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Ya"];
+  t_D2 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Tidak"];
+  I3 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Memilih chip olahraga"];
+  O3 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan aktivitas\nyang cocok"];
+  I4 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Memilih aktivitas dan\nmenekan Gabung"];
+  D3 [shape=diamond, fontsize=10, label="Aktivitas sendiri\natau sudah menjadi\npeserta?"];
+  y_D3 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Ya"];
+  t_D3 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Tidak"];
+  O4 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan pesan\npenolakan"];
+  T1b [shape=oval, label="Selesai"];
+  P2 [label="Menyimpan permintaan gabung berstatus\nMENUNGGU dan mengirim notifikasi\nPERMINTAAN_GABUNG"];
+  O5 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan \"Permintaan\ngabung terkirim.\""];
+  I5 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Pembuat aktivitas membuka\nnotifikasi permintaan gabung"];
+  O6 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan daftar\nPermintaan Masuk"];
+  D4 [shape=diamond, fontsize=10, label="Pembuat\nmenerima\npermintaan?"];
+  y_D4 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Ya"];
+  t_D4 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Tidak"];
+  D5 [shape=diamond, fontsize=10, label="Kuota pemain\nmasih tersedia?"];
+  y_D5 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Ya"];
+  t_D5 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Tidak"];
+  O7 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan \"Slot penuh\""];
+  T1c [shape=oval, label="Selesai"];
+  P3 [label="Mengubah status permintaan menjadi\nDITERIMA dan menambahkan pemohon\nke daftar peserta"];
+  D6 [shape=diamond, fontsize=10, label="Jumlah pemain\ntercapai?"];
+  y_D6 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Ya"];
+  t_D6 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Tidak"];
+  P4 [label="Mengubah status aktivitas\nmenjadi PENUH"];
+  P6 [label="Mengirim notifikasi\nPERMINTAAN_DITERIMA"];
+  P5 [label="Mengubah status permintaan menjadi\nDITOLAK dan mengirim notifikasi\nPERMINTAAN_DITOLAK"];
+  T1d [shape=oval, label="Selesai"];
+
+  T0 -> I1 -> O1 -> D1;
+  // Cabang membuat aktivitas (UC-10)
+  D1 -> y_D1 [arrowhead=none]; y_D1 -> I2;
+  I2 -> P1 -> O2 -> T1a;
+  // Cabang bergabung (UC-11)
+  D1 -> t_D1 [arrowhead=none]; t_D1 -> j_D2 [arrowhead=none]; j_D2 -> D2;
+  D2 -> y_D2 [arrowhead=none]; y_D2 -> I3;
+  I3 -> O3;
+  // Garis kembali naik lewat KIRI (titik r_D2 di kiri titik sambung) supaya tidak memotong cabang "Tidak".
+  {rank=same; r_D2; j_D2}
+  r_D2 -> j_D2;
+  O3 -> r_D2 [arrowhead=none, constraint=false];
+  D2 -> t_D2 [arrowhead=none]; t_D2 -> I4;
+  I4 -> D3;
+  D3 -> y_D3 [arrowhead=none]; y_D3 -> O4;
+  O4 -> T1b;
+  D3 -> t_D3 [arrowhead=none]; t_D3 -> P2;
+  P2 -> O5 -> I5 -> O6 -> D4;
+  // Tanggapan pembuat aktivitas (UC-12)
+  D4 -> y_D4 [arrowhead=none]; y_D4 -> D5;
+  D4 -> t_D4 [arrowhead=none]; t_D4 -> P5;
+  D5 -> y_D5 [arrowhead=none]; y_D5 -> P3;
+  D5 -> t_D5 [arrowhead=none]; t_D5 -> O7;
+  O7 -> T1c;
+  P3 -> D6;
+  D6 -> y_D6 [arrowhead=none]; y_D6 -> P4;
+  D6 -> t_D6 [arrowhead=none]; t_D6 -> P6;
+  P4 -> P6;
+  P6 -> T1d; P5 -> T1d;
+}

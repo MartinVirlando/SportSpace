@@ -1,0 +1,73 @@
+@startuml
+!include gaya.iuml
+' Gambar 3.4 Use Case Diagram Sport Space
+' Acuan menggambar ulang di Visual Paradigm. Sumber nama: docs/SPESIFIKASI-UML.md bagian 1
+' (keputusan 8 Desember 2026): 2 aktor, 20 use case, 17 asosiasi, 2 include, 2 extend, 1 generalisasi.
+' UC-05, UC-07, dan UC-08 sengaja tidak dihubungkan langsung ke aktor (lihat 1.6).
+left to right direction
+
+actor Pengguna
+actor Mitra
+
+rectangle "Sport Space" {
+  usecase "Mendaftar Akun" as UC01
+  usecase "Masuk ke Aplikasi" as UC02
+  usecase "Mencari Lapangan Terdekat" as UC03
+  usecase "Melihat Peta Lapangan" as UC04
+  usecase "Menghitung Jarak Lapangan" as UC05
+  usecase UC06 as "Melihat Detail Lapangan
+--
+extension points
+Beri Rating
+Ajukan Reservasi"
+  usecase "Memberi Rating Lapangan" as UC07
+  usecase "Mengajukan Reservasi" as UC08
+  usecase "Membatalkan Reservasi" as UC09
+  usecase "Membuat Aktivitas Bermain" as UC10
+  usecase "Bergabung ke Aktivitas Bermain" as UC11
+  usecase "Menanggapi Permintaan Gabung" as UC12
+  usecase "Membatalkan Keikutsertaan" as UC13
+  usecase "Membatalkan Aktivitas Bermain" as UC14
+  usecase "Mengelola Post Forum" as UC15
+  usecase "Mengomentari Post Forum" as UC16
+  usecase "Melihat Notifikasi" as UC17
+  usecase "Mengelola Profil" as UC18
+  usecase "Mengelola Lapangan" as UC19
+  usecase "Menanggapi Reservasi" as UC20
+}
+
+' Generalisasi: Mitra mewarisi semua use case Pengguna (segitiga kosong mengarah ke Pengguna)
+Pengguna <|-- Mitra
+
+' Asosiasi: garis tanpa kepala panah (gaya Dennis)
+Pengguna -- UC01
+Pengguna -- UC02
+Pengguna -- UC03
+Pengguna -- UC04
+Pengguna -- UC06
+Pengguna -- UC09
+Pengguna -- UC10
+Pengguna -- UC11
+Pengguna -- UC12
+Pengguna -- UC13
+Pengguna -- UC14
+Pengguna -- UC15
+Pengguna -- UC16
+Pengguna -- UC17
+Pengguna -- UC18
+
+Mitra -- UC19
+Mitra -- UC20
+
+' include: selalu dijalankan. Panah dari use case dasar ke use case yang di-include
+UC03 ..> UC05 : <<include>>
+UC04 ..> UC05 : <<include>>
+
+' extend: kadang dijalankan. Panah dari use case perluasan ke use case dasar
+UC07 ..> UC06 : <<extend>>
+UC08 ..> UC06 : <<extend>>
+note on link
+  condition: [lapangan mitra]
+  extension point: Ajukan Reservasi
+end note
+@enduml

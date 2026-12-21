@@ -1,0 +1,94 @@
+// AD-1 Activity Diagram Use Case Mencari Lapangan Terdekat (mengganti Gambar 3.5)
+// Acuan menggambar ulang di Visual Paradigm. Sumber: docs/SPESIFIKASI-UML.md bagian 3, tabel AD-1.
+// ID node sama dengan tabel (N0, A1, M1, D1, ...); ID tidak ikut tergambar.
+// Guard ditulis sebagai node teks g_... di tengah garis supaya tidak tertukar panah.
+// Di VP, guard cukup diisi pada panah (control flow) yang keluar dari decision.
+// Lajur (kiri -> kanan): Pengguna | Sistem
+digraph AD1 {
+  graph [rankdir=TB, newrank=true, splines=ortho, nodesep=0.4, ranksep=0.25,
+         fontname="Arial", fontsize=14, bgcolor=white];
+  node  [fontname="Arial", fontsize=11, shape=box, style=rounded, margin="0.12,0.06"];
+  edge  [arrowsize=0.7];
+
+  subgraph cluster_pengguna {
+    label="Pengguna"; color=black;
+    atasP [shape=point, style=invis]; bawahP [shape=point, style=invis];
+    N0  [shape=circle, style=filled, fillcolor=black, label="", width=0.22, fixedsize=true];
+    A1  [label="Membuka tab Home"];
+    A3  [label="Mengizinkan atau menolak\nakses lokasi"];
+    A7  [label="Mengaktifkan lokasi\nlewat pengaturan"];
+    M3  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
+    D4  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
+    g_D4_A14 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[ingin menyaring]"];
+    g_D4_A16 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[tidak menyaring]"];
+    A14 [label="Mengetik kata kunci atau\nmemilih chip olahraga"];
+    A16 [label="Memilih satu lapangan"];
+  }
+
+  subgraph cluster_sistem {
+    label="Sistem"; color=black;
+    atasS [shape=point, style=invis]; bawahS [shape=point, style=invis];
+    M1  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
+    A2  [label="Meminta izin akses lokasi"];
+    D1  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
+    g_D1_A4 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[izin diberikan dan GPS aktif]"];
+    g_D1_D2 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[izin ditolak atau GPS mati]"];
+    A4  [label="Mengambil koordinat\nGPS pengguna"];
+    D2  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
+    g_D2_A5 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[ada lokasi default]"];
+    g_D2_A6 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[tidak ada lokasi default]"];
+    A5  [label="Memakai lokasi default dan\nmenampilkan pemberitahuan"];
+    A6  [label="Menampilkan \"Lokasi belum aktif\"\ndan tombol Buka Pengaturan"];
+    M2  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
+    A8  [label="Mengambil seluruh\ndata lapangan"];
+    D3  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
+    g_D3_A9  [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[gagal dimuat]"];
+    g_D3_A10 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[data kosong]"];
+    g_D3_A11 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[data tersedia]"];
+    A9  [label="Menampilkan pesan kesalahan\ndan tombol Coba Lagi"];
+    A10 [label="Menampilkan \"Belum ada\nlapangan di sekitar kamu.\""];
+    A11 [label="Menghitung jarak setiap lapangan\ndengan Haversine Formula"];
+    A12 [label="Mengurutkan lapangan\ndari jarak terdekat"];
+    A13 [label="Menampilkan daftar lapangan\nbeserta jaraknya"];
+    A15 [label="Menampilkan lapangan\nyang cocok"];
+    A17 [label="Menampilkan Detail Lapangan"];
+    F1a [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.15, fixedsize=true];
+    F1b [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.15, fixedsize=true];
+    F1c [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.15, fixedsize=true];
+
+    // Note (kotak sudut terlipat), dihubungkan garis putus-putus tanpa panah
+    nA2  [shape=note, style=solid, fontsize=10, label="Bila izin sudah pernah diberikan,\npermintaan tidak tampil lagi."];
+    nA11 [shape=note, style=solid, fontsize=10, label="UC-05 Menghitung Jarak Lapangan:\nd = 2R · atan2(√a, √(1−a)), R = 6.371 km"];
+    {rank=same; A2; nA2}
+    {rank=same; A11; nA11}
+  }
+
+  // Lajur dibuat setinggi diagram dan berurutan kiri -> kanan
+  {rank=same; atasP; atasS}  {rank=same; bawahP; bawahS}
+  atasP -> atasS [style=invis];
+  atasP -> N0 [style=invis];  atasS -> M1 [style=invis];
+  A16 -> bawahP [style=invis]; F1c -> bawahS [style=invis];
+
+  // Alur
+  N0 -> A1 -> M1 -> A2 -> A3 -> D1;
+  D1 -> g_D1_A4 [arrowhead=none]; g_D1_A4 -> A4;
+  D1 -> g_D1_D2 [arrowhead=none]; g_D1_D2 -> D2;
+  D2 -> g_D2_A5 [arrowhead=none]; g_D2_A5 -> A5;
+  D2 -> g_D2_A6 [arrowhead=none]; g_D2_A6 -> A6;
+  A6 -> A7;
+  A7 -> M1;
+  A4 -> M2; A5 -> M2;
+  M2 -> A8 -> D3;
+  D3 -> g_D3_A9  [arrowhead=none]; g_D3_A9  -> A9;
+  D3 -> g_D3_A10 [arrowhead=none]; g_D3_A10 -> A10;
+  D3 -> g_D3_A11 [arrowhead=none]; g_D3_A11 -> A11;
+  A9 -> F1a; A10 -> F1b;
+  A11 -> A12 -> A13 -> M3 -> D4;
+  D4 -> g_D4_A14 [arrowhead=none]; g_D4_A14 -> A14;
+  D4 -> g_D4_A16 [arrowhead=none]; g_D4_A16 -> A16;
+  A14 -> A15 -> M3;
+  A16 -> A17 -> F1c;
+
+  A2  -> nA2  [style=dashed, arrowhead=none];
+  A11 -> nA11 [style=dashed, arrowhead=none];
+}

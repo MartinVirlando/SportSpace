@@ -1,0 +1,39 @@
+' Gaya bersama semua diagram PlantUML acuan Sport Space.
+' Dipakai lewat "!include gaya.iuml" di baris kedua setiap berkas .puml.
+' Hitam-putih, latar putih, tanpa bayangan, supaya mudah disalin ke Visual Paradigm.
+
+skinparam backgroundColor white
+skinparam dpi 144
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor black
+skinparam ArrowFontSize 11
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+
+' Use Case
+skinparam ActorBorderColor black
+skinparam ActorBackgroundColor white
+skinparam UsecaseBorderColor black
+skinparam UsecaseBackgroundColor white
+skinparam RectangleBorderColor black
+skinparam RectangleBackgroundColor white
+
+' Class: tanda + dan - ditulis sebagai teks, bukan ikon; tanpa ikon "C"
+skinparam ClassBorderColor black
+skinparam ClassBackgroundColor white
+skinparam ClassAttributeIconSize 0
+skinparam StereotypeFontSize 11
+hide circle
+hide empty members
+
+' Sequence: kotak objek hanya di atas, seperti di Visual Paradigm
+skinparam ParticipantBorderColor black
+skinparam ParticipantBackgroundColor white
+skinparam SequenceLifeLineBorderColor black
+skinparam SequenceGroupBorderColor black
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceDividerBackgroundColor white
+skinparam SequenceDividerBorderColor black
+hide footbox

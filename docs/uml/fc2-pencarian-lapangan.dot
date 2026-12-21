@@ -1,0 +1,57 @@
+// FC-2 Gambar 3.2 Flowchart Fitur Pencarian Lapangan Berbasis LBS
+// Acuan menggambar ulang di Visual Paradigm. Sumber: docs/SPESIFIKASI-UML.md bagian 6, tabel FC-2.
+// Simbol (tabel 6.0): oval = terminator, persegi = proses, jajaran genjang = input/output,
+// belah ketupat = keputusan berupa pertanyaan, cabang berlabel Ya/Tidak tanpa kurung siku.
+// Garis yang kembali ke langkah sebelumnya masuk ke GARIS (titik sambung j_...), bukan ke simbol.
+digraph FC2 {
+  graph [rankdir=TB, splines=ortho, nodesep=0.5, ranksep=0.28, fontname="Arial", bgcolor=white];
+  node  [fontname="Arial", fontsize=11, shape=box, margin="0.12,0.06"];
+  edge  [arrowsize=0.7];
+
+  T0 [shape=oval, label="Mulai"];
+  I1 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Membuka tab Home"];
+  j_D1 [shape=point, width=0.01, height=0.01, label=""];
+  D1 [shape=diamond, fontsize=10, label="Izin lokasi\ndiberikan dan\nGPS aktif?"];
+  y_D1 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Ya"];
+  t_D1 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Tidak"];
+  P1 [label="Mengambil koordinat\nGPS pengguna"];
+  D2 [shape=diamond, fontsize=10, label="Ada lokasi\ndefault?"];
+  y_D2 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Ya"];
+  t_D2 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Tidak"];
+  P2 [label="Memakai lokasi default"];
+  O1 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan \"Lokasi belum aktif\"\ndan tombol Buka Pengaturan"];
+  I2 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Mengaktifkan lokasi\nlewat pengaturan"];
+  P3 [label="Mengambil seluruh data lapangan\ndari Firebase Firestore"];
+  P4 [label="Menghitung jarak setiap lapangan\ndengan Haversine Formula"];
+  P5 [label="Mengurutkan lapangan\ndari jarak terdekat"];
+  O2 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan daftar lapangan\nbeserta jaraknya"];
+  D3 [shape=diamond, fontsize=10, label="Ingin melihat\npeta?"];
+  y_D3 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Ya"];
+  t_D3 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Tidak"];
+  I3 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Membuka tab Peta"];
+  O3 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan marker\nlapangan di peta"];
+  I4 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Mengetuk marker lalu\nmenekan \"Lihat\""];
+  I5 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Memilih satu lapangan"];
+  O4 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan Detail Lapangan"];
+  T1 [shape=oval, label="Selesai"];
+
+  T0 -> I1;
+  I1 -> j_D1 [arrowhead=none]; j_D1 -> D1;
+  D1 -> y_D1 [arrowhead=none]; y_D1 -> P1;
+  D1 -> t_D1 [arrowhead=none]; t_D1 -> D2;
+  D2 -> y_D2 [arrowhead=none]; y_D2 -> P2;
+  D2 -> t_D2 [arrowhead=none]; t_D2 -> O1;
+  O1 -> I2;
+  // Garis kembali lewat kanan: naik dari I2 ke titik r_D1 (sejajar titik sambung), lalu ke kiri
+  r_D1 [shape=point, width=0.01, height=0.01, label=""];
+  {rank=same; j_D1; r_D1}
+  j_D1 -> r_D1 [dir=back];
+  I2 -> r_D1 [arrowhead=none, constraint=false];
+  P1 -> P3; P2 -> P3;
+  P3 -> P4 -> P5 -> O2 -> D3;
+  D3 -> y_D3 [arrowhead=none]; y_D3 -> I3;
+  D3 -> t_D3 [arrowhead=none]; t_D3 -> I5;
+  I3 -> O3 -> I4 -> O4;
+  I5 -> O4;
+  O4 -> T1;
+}
