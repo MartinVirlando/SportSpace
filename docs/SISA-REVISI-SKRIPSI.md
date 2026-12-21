@@ -1,11 +1,14 @@
 # Sisa Revisi Skripsi Bab 1–3
 
-Disusun 16 November 2026, diperbarui 21 November 2026.
+Disusun 16 November 2026, diperbarui 4 Desember 2026.
 
-**File terbaru: `SportSpace_Revisi Bab 1-3 Highlight hijau_3.docx` (21 November 2026).** Mulai sekarang, sunting file ini.
+**File terbaru: `SportSpace_Bab 1-5 Highlight hijau_7.docx` (4 Desember 2026).** Mulai sekarang, sunting file ini.
+
+**Masukan dosen pembimbing 7 Desember 2026** (UML sinkron sesuai Dennis, benang merah masalah sampai saran, dan proofreading bergiliran) beserta rencana kerjanya ada di **`docs/MASUKAN-DOSEN-7-DES-2026.md`**. Mulai dari sana.
+- `_7` dibuat dari `_6` (tangkapan layar Gambar 4.3 dan 4.4 diambil ulang, lihat 1e). `_6` dibuat dari `_5` (rancangan UI dipangkas ke modul utama, lihat 1d). `_5` dibuat dari `_4` (23 November 2026, Bab 1–5). `_4` dibuat dari `_3` ditambah Bab 4 dari teman.
 - `_3` dibuat dari `_2`. `_2` sendiri dibuat dari file revisi Martin (`SportSpace_Revisi Bab 1-3 Highlight hijau.docx`, 11 November 2026).
-- File Martin dan `_2` tidak diubah, jadi keduanya bisa dipakai sebagai pembanding.
-- Semua perubahan baru di `_2` dan `_3` distabilo hijau.
+- File-file lama tidak diubah, jadi semuanya bisa dipakai sebagai pembanding.
+- Semua perubahan baru distabilo hijau.
 
 **Keputusan 21 November 2026: Forum masuk skripsi (jalur a)**, sudah disetujui Pak Gintoro.
 
@@ -80,28 +83,85 @@ Yang ternyata tidak cocok, lalu dibetulkan:
 
 Hasil pemeriksaan: Word membuka `_3` tanpa pesan perbaikan; 93 halaman; semua gambar tidak berubah; diff teks hanya berisi perubahan di atas.
 
+### 1c. File `_5`: rancangan UI Figma (4 Desember 2026)
+
+Sebelas rancangan UI Bab 3 dibuat ulang di file Figma baru **"SportSpace — Rancangan UI Bab 3"** (https://www.figma.com/design/tp9dzXJNYmCqNToUBM2HWa, tim "Galih's team"), lalu ditempel ke `_5`. Kotak kuningnya dihapus.
+
+| Gambar | Keterangan |
+|---|---|
+| 3.11 Home, 3.13 Detail Lapangan, 3.14 Cari Rekan | Gambar lama diganti sesuai kotak instruksi |
+| 3.15 Profile | Dua layar berdampingan: (a) bagian atas, (b) setelah digulir. Profil di aplikasi berupa satu halaman panjang, jadi semua elemen Tabel 3.10 tidak muat dalam satu layar |
+| 3.12 Map, 3.16 Login, 3.17 Registrasi, 3.18 Dashboard Mitra, 3.19 Forum, 3.21 Detail Post | Gambar baru |
+| 3.20 Buat/Edit Post | Dua layar berdampingan: (a) mode buat, (b) mode edit |
+
+Aturan yang dipakai saat menggambar:
+- **Hanya elemen yang ada di tabel dan kotak instruksi yang digambar.** Fitur pemanis yang tidak disebut di Bab 3 sengaja tidak ikut, misalnya "Punya kode?", ikon Filter & Urutkan di Home, tombol WhatsApp, Ubah Jadwal, dan lencana.
+- Label dan susunan diambil dari kode (`app_strings.dart` dan layar masing-masing). Warna dari `app_colors.dart` dan `app_palette.dart`. Ukuran frame 390 × 844, sama dengan Figma lama "App Skripsi - Sport Field Finder".
+- Contoh data memakai nama lapangan dan pengguna **fiktif** ("GOR Cempaka Mas", "Kevin Tiofan", seperti rancangan lama), supaya rating dan ulasan karangan tidak menempel ke tempat usaha nyata. Tanggal, jam, harga, dan jumlah pemain dibuat saling konsisten antarlayar.
+- Emoji memakai font **Noto Emoji** (satu warna). Renderer ekspor Figma tidak bisa menggambar emoji berwarna.
+
+Di docx: keterangan Gambar 3.11 diberi stabilo hijau sebagai penanda gambarnya diganti. Keterangan lain sudah berstabilo sebelumnya. Teks keterangan tidak diubah. Nomor halaman Daftar Isi BAB IV sampai DAFTAR PUSTAKA bergeser +6 (diisi dari tata letak Word, 73 entri dicek cocok).
+
+Hasil pemeriksaan: Word membuka `_5` tanpa pesan perbaikan; 137 halaman; diff teks terhadap `_4` hanya berisi isi 11 kotak kuning yang dihapus dan 30 nomor halaman Daftar Isi.
+
+### 1d. File `_6`: rancangan UI hanya modul utama (4 Desember 2026)
+
+Keputusan tim: rancangan UI Bab 3 cukup memuat halaman utama tiap modul. Sub-halaman Forum dikeluarkan. Daftar akhirnya sama dengan daftar yang diminta sejak awal: Splash, Home, Map, Detail Lapangan, Cari Rekan, Profile, Login, Registrasi, Dashboard Mitra, dan Forum (Gambar 3.10–3.19).
+
+| Letak | Perubahan |
+|---|---|
+| Subbab j (Forum) | **Dihapus:** paragraf pengantar, Gambar 3.20, dan Tabel 3.15 (Buat/Edit Post), serta paragraf pengantar, Gambar 3.21, dan Tabel 3.16 (Detail Post). Halaman Forum (Gambar 3.19, Tabel 3.14) tetap |
+| Pengantar subbab j | Kalimat "Rancangan forum terdiri atas tiga halaman…" diganti satu kalimat: tombol "+" membuka *form* Buat *Post*, kartu membuka Detail *Post* (isi lengkap dan komentar, edit/hapus oleh pembuatnya) |
+| Paragraf pembuka 5. Perancangan UI | "serta halaman Forum beserta halaman Buat/Edit Post dan Detail Post" → "serta halaman Forum". *Form* penulisan *post* forum ditambahkan ke kalimat "*form* … dirancang sebagai halaman *form* atau modal yang dibuka dari halaman induknya", sejajar dengan *form* pemesanan dan rating yang juga tidak digambar |
+| ERD | **Nomor bergeser:** Gambar 3.22 → **3.20**, Tabel 3.17 → **3.15** (keterangan, kotak kuning, dan dua rujukan di teks) |
+| Daftar Isi | BAB IV sampai DAFTAR PUSTAKA bergeser −4 (73 entri dicek cocok) |
+
+Aturan Forum dari tabel yang dihapus tetap tercatat di Bab 3: kebutuhan fungsional ke-8, Tabel 3.3 baris Forum Komunitas (validasi isi dan batas 500 KB), narasi fungsi forum, dan use case. Gambar 4.10 di Bab 4 (tangkapan layar Forum, Buat/Edit Post, dan Detail Post) tidak diubah, karena Bab 4 memperlihatkan implementasi.
+
+Penghapusan tidak meninggalkan jejak di docx. Yang distabilo hanya kalimat pengganti dan nomor baru. Frame 3.20 dan 3.21 masih ada di file Figma sebagai arsip.
+
+Hasil pemeriksaan: Word (lewat COM) membuka, menyimpan, dan mengekspor `_6` ke PDF tanpa galat; 133 halaman; urutan dan isi semua gambar lain sama persis dengan `_5` (dicek dari hash berkas); diff teks hanya berisi perubahan di atas.
+
+### 1e. File `_7`: tangkapan layar Gambar 4.3 dan 4.4 diambil ulang (4 Desember 2026)
+
+Kedua gambar diambil dari **APK rilis** yang dibangun dari `main` (commit `1a727b8`, 4 Desember 2026), di emulator `sportspace_pixel`, dengan akun **Pengguna Uji**, mode terang, dan GPS menyala di Binus Alam Sutera (−6,2214; 106,6520), titik acuan yang sama dengan `SEED-DATA.md` dan uji Haversine.
+
+| Gambar | Sebelum | Sesudah |
+|---|---|---|
+| 4.3 Home | Akun teman ("andri Sw"), spanduk "Memakai lokasi default", jarak sekitar 13.994 km | "Halo, Pengguna Uji", tanpa spanduk, kartu terurut 1,0 → 1,9 → 3,7 → 3,8 (KM7 Mini Soccer, sama dengan angka uji Haversine di Bab 4) → 3,9 km |
+| 4.4 Map | Tanpa atribusi OSM | Posisi pengguna, marker berbagai olahraga di Alam Sutera–Serpong, kartu ringkas Hey Beach Padel Club 1,9 km, dan atribusi "© OpenStreetMap contributors" di atas kartu |
+
+- Tinggi gambar sama dengan gambar lama. Keterangan 4.3 dan 4.4 diberi stabilo hijau, dan kedua kotak kuningnya dihapus.
+- Gambar 4.3 sebelumnya terpisah dari keterangannya (gambar di halaman 102, keterangan di halaman 103; sudah begitu sejak `_6`). Paragraf gambarnya kini memakai *keep with next*, jadi keduanya selalu satu halaman.
+- Daftar Isi tidak berubah (73 entri dicek cocok). Diff teks terhadap `_6` hanya berisi dua kotak yang dihapus. Selain kedua gambar itu, isi dan urutan gambar lain sama persis.
+- Kartu ringkas sengaja memakai Hey Beach (1,9 km), bukan The Good Padel Club. Kartu Home selalu menulis km satu desimal (PRD L-04), sedangkan kartu ringkas Map menulis meter di bawah 1 km, sehingga lapangan yang sama tampil "1.0 km" di Home dan "951 m" di Map. Perhitungannya sama (0,95 km), hanya formatnya berbeda.
+
+**Masih ada gambar yang terpisah dari keterangannya** (sudah ada sebelum `_7`, tidak diubah): 2.9 Black Box Testing (gambar di halaman fisik 27, keterangan di 28), 3.5, dan 3.6. Gambar 3.5 dan 3.6 akan diganti diagram baru. Saat menempelnya, aktifkan *keep with next* pada paragraf gambar (Paragraph → Line and Page Breaks).
+
+**Catatan emulator:** setelah dipulihkan dari snapshot lama, `system_server` emulator sempat macet (deadlock di modul GPS virtual saat `geo fix` dikirim berulang), sehingga aplikasi tampak membeku (ANR). Penyebabnya bukan kode aplikasi. Setelah cold boot (`-no-snapshot-load`) dan `geo fix` dikirim **sekali sebelum** aplikasi dibuka, semuanya normal.
+
 ---
 
 ## 2. Pekerjaan manual yang tersisa (Bab 1–3)
 
-### 2.1 Gambar: diagram dan rancangan Figma
-Instruksi rinci ada di kotak kuning masing-masing gambar (21 kotak). Untuk flowchart dan activity diagram, alur lengkap yang sudah dicocokkan dengan kode ada di `docs/ALUR-PENGGUNAAN-APLIKASI.md`.
+### 2.1 Gambar: diagram (Visual Paradigm, dikerjakan manual oleh tim)
+Instruksi rinci ada di kotak kuning masing-masing gambar (tinggal 10 kotak). Untuk flowchart dan activity diagram, alur lengkap yang sudah dicocokkan dengan kode ada di `docs/ALUR-PENGGUNAAN-APLIKASI.md`.
+
+**Rancangan UI Figma (3.11–3.19) sudah selesai di `_6`**, lihat bagian 1c dan 1d. Yang tersisa hanya diagram:
 
 | Prioritas | Gambar | Pekerjaan | PRD |
 |---|---|---|---|
-| 1 | **3.22 ERD** (dulu 3.19) | **Buat ERD sungguhan, 10 entitas sesuai Tabel 3.17.** Gambar sekarang salinan Class Diagram | M1, #39 |
+| 1 | **3.20 ERD** (di `_5` bernomor 3.22, awalnya 3.19) | **Buat ERD sungguhan, 10 entitas sesuai Tabel 3.15.** Gambar sekarang salinan Class Diagram | M1, #39 |
 | 2 | 3.5 Activity Pencarian Lapangan | Ganti total (isinya alur cari rekan) | M2 |
 | 2 | 3.7 Class Diagram | Gambar ulang sesuai Model/ViewModel/Repository, termasuk kelas Forum | M3 |
 | 2 | 3.8 Sequence Pencarian Lapangan | Hapus Google Places API; partisipan `HomeScreen`, `HomeViewModel`, `LocationService`, `LapanganRepository` | M4 |
-| 2 | 3.14 Rancangan Cari Rekan | Chip, FAB, isi kartu, navigasi 5 tab | #58 |
-| 2 | **3.19 Forum, 3.20 Buat/Edit Post, 3.21 Detail Post** | Buat rancangan Figma baru | #41 |
 | 3 | 3.1 Kerangka Berpikir | Sumber data dan "OSMDroid" → "flutter_map" | M5 |
 | 3 | 3.4 Use Case | Tiga use case pembatalan + dua use case Forum | M6, #40 |
 | 3 | 3.9 Sequence Pencarian Rekan | Ganti "Buka Halaman Kerja" dan "notif push" | M8 |
 | 3 | 3.2 Flowchart Pencarian Lapangan | Ejaan "Harvesine" (2 tempat) | M8 |
-| 3 | 3.11 Home, 3.13 Detail Lapangan, 3.15 Profile | Perbaikan rancangan Figma; header Home dan navigasi 5 tab | M8 |
-| 3 | 3.12 Map, 3.16 Login, 3.17 Registrasi, 3.18 Dashboard Mitra | Buat rancangan Figma baru | M7 |
 | 4 | 3.3 Flowchart dan 3.6 Activity Pencarian Rekan | Disarankan, lihat kotaknya | — |
+
+Setelah menempel diagram baru dan mengubah tata letak, perbarui lagi nomor halaman Daftar Isi.
 
 ### 2.2 Klaim tentang Anantha Sekoh et al. (2025), dulu tertulis "Mutia et al."
 **Sudah dikerjakan di `_3` (21 November 2026):** nama penulis diganti di keenam tempat:
@@ -127,6 +187,7 @@ Entri daftar pustaka dipindah ke urutan abjad (setelah Alkodri) dan dilengkapi v
 Opsional: tautan Google Cloud (n.d.) dialihkan ke https://docs.cloud.google.com/firestore/quotas.
 
 ### 2.3 Daftar Isi dan judul Bab 5
+**Sudah dikerjakan di `_4` dan diperbarui lagi di `_5`.** Catatan di bawah ini disimpan sebagai riwayat.
 - Perbarui nomor halaman Daftar Isi secara manual (M10). Dokumen bertambah dari 88 ke 93 halaman. Daftar Isi hanya sampai 3.3.2, jadi subbab j tidak perlu ditambahkan, tetapi nomor halaman 3.3.2 dan Daftar Pustaka berubah.
 - Di Bab 1.6 (Sistematika Penulisan), ganti "BAB 5 KESIMPULAN DAN SARAN" menjadi **"BAB 5 SIMPULAN DAN SARAN"** supaya sesuai template kampus.
 
@@ -149,8 +210,7 @@ Sudah dicek di emulator (21 November 2026, diulang setelah awalan "flutter_map |
 - Saat kartu ringkas muncul, atribusi ikut naik dan tidak tertutup.
 - Ketukan pada atribusi membuka `openstreetmap.org/copyright` di Chrome.
 
-Sisa langkah manual:
-- Bila tangkapan layar Map untuk Bab 4 sudah diambil sebelumnya, ambil ulang supaya atribusinya ikut terlihat.
+Sisa langkah manual: **sudah dikerjakan di `_7`.** Tangkapan layar Map (Gambar 4.4) diambil ulang dan atribusinya terlihat, lihat 1e.
 
 ---
 
