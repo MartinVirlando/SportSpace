@@ -1,6 +1,6 @@
 # Sisa Revisi Skripsi Bab 1–3
 
-Disusun 16 November 2026, diperbarui 4 Desember 2026.
+Disusun 16 November 2026, diperbarui 21 Desember 2026.
 
 **File terbaru: `SportSpace_Bab 1-5 Highlight hijau_7.docx` (4 Desember 2026).** Mulai sekarang, sunting file ini.
 
@@ -12,7 +12,81 @@ Disusun 16 November 2026, diperbarui 4 Desember 2026.
 
 **Keputusan 21 November 2026: Forum masuk skripsi (jalur a)**, sudah disetujui Pak Gintoro.
 
-**Status:** semua teks Bab 1–3 sudah dicocokkan dengan kode aplikasi (bagian 1). Yang tersisa hanya pekerjaan manual (bagian 2) dan Bab 4–5 (bagian 3). Nomor dalam kurung merujuk ke `PRD.md` §14.
+**Status:** semua teks Bab 1–3 sudah dicocokkan dengan kode aplikasi (bagian 1). Sejak masukan dosen 7 Desember, sisa kerjanya dirangkum di bagian **"Sisa kerja per 21 Desember 2026"** tepat di bawah ini. Nomor dalam kurung merujuk ke `PRD.md` §14.
+
+---
+
+## Sisa kerja per 21 Desember 2026 (mulai dari sini)
+
+Ini ringkasan untuk seluruh tim. Rincian setiap butir ada di `docs/MASUKAN-DOSEN-7-DES-2026.md` bagian 6 ("Langkah kerja"). Kalau ada butir yang selesai, centang di sini **dan** di sana.
+
+### A. Letak gambar acuan diagram (untuk dibagikan)
+
+Ke-14 diagram sudah dibuat sebagai **gambar acuan** dan sudah dicocokkan dengan spesifikasi, kode, dan Tabel 3.15. Gambar acuan **bukan gambar final**: semuanya tetap digambar ulang di Visual Paradigm (langkah 3), lalu hasil ekspor VP itulah yang ditempel ke skripsi.
+
+- **Folder:** `docs/uml/png/` di repo SportSpace. Di laptop Galih: `C:\Users\galih\SportSpace\docs\uml\png\`.
+- **Cabang git:** `dokumen/diagram-acuan-uml`. Kalau di GitHub belum terlihat, berarti cabangnya belum di-push.
+- **Isi setiap kotak dan aturan notasi:** `docs/SPESIFIKASI-UML.md`. Gambar acuan dibaca berdampingan dengan spesifikasi ini.
+- **Sumber teks gambar:** `docs/uml/*.puml` dan `docs/uml/*.dot`. Kalau ada yang diubah, buat ulang gambarnya dengan `bash docs/uml/render.sh`.
+
+| Berkas di `docs/uml/png/` | Gambar di skripsi (nomor di `_7`) | Keterangan |
+|---|---|---|
+| `fc1-kerangka-berpikir.png` | 3.1 Diagram Alir Kerangka Berpikir Penelitian | Mengganti |
+| `fc2-pencarian-lapangan.png` | 3.2 Flowchart Fitur Pencarian Lapangan Berbasis LBS | Mengganti |
+| `fc3-pencarian-rekan.png` | 3.3 Flowchart Fitur Pencarian Rekan Bermain | Mengganti |
+| `fc4-solusi3-reservasi.png` | Flowchart Fitur Informasi Lapangan Terpusat dan Reservasi | **Baru**, masuk sesudah 3.3 |
+| `3.4-use-case.png` | 3.4 Use Case Diagram | Mengganti |
+| `ad1-mencari-lapangan.png` | 3.5 Activity Diagram Use Case Mencari Lapangan Terdekat | Mengganti |
+| `ad2-bergabung-aktivitas.png` | 3.6 Activity Diagram Use Case Bergabung ke Aktivitas Bermain dan Menanggapi Permintaan Gabung | Mengganti |
+| `ad3-reservasi.png` | Activity Diagram Use Case Mengajukan Reservasi dan Menanggapi Reservasi | **Baru**, sesudah 3.6 |
+| `3.7a-class-model.png` | 3.7 (a) Class Diagram: kelas Model | Mengganti |
+| `3.7b-class-mvvm.png` | 3.7 (b) Class Diagram: kelas MVVM | **Baru** |
+| `sd1-mencari-lapangan.png` | 3.8 Sequence Diagram Use Case Mencari Lapangan Terdekat | Mengganti |
+| `sd2-bergabung-aktivitas.png` | 3.9 Sequence Diagram Use Case Bergabung ke Aktivitas Bermain dan Menanggapi Permintaan Gabung | Mengganti |
+| `sd3-reservasi.png` | Sequence Diagram Use Case Mengajukan Reservasi dan Menanggapi Reservasi | **Baru**, sesudah 3.9 |
+| `3.20a-erd-relasi.png` | 3.20 (a) ERD: Entitas dan Relasi | Mengganti |
+| `3.20b-erd-atribut.png` | 3.20 (b) ERD: Atribut Entitas | **Baru** |
+
+Nomor gambar di tabel ini masih nomor `_7`. Karena ada gambar baru, nomor gambar Bab 3 akan bergeser mulai Use Case Diagram. Nomor akhirnya ditetapkan sekaligus saat penomoran ulang (temuan F).
+
+Catatan saat menggambar ulang di VP:
+- *Guard* di Sequence Diagram diketik **tanpa kurung siku** (misalnya `kuota penuh`), karena VP menambahkan kurungnya sendiri.
+- Penomoran pesan Sequence Diagram harus datar (1, 2, 3, …), bukan bertingkat seperti 1.2.1.
+- `notifyListeners()` digambar sebagai panah ke ViewModel itu sendiri, bukan ke Screen.
+- Di `3.7a`, dua angka di dekat BookingModel bertumpuk sehingga terbaca "0. 10..*". Isi yang benar: `0..1` untuk *merujuk (refId)* dan `0..*` untuk *dipesan*.
+- Sesudah menggambar, jalankan daftar periksa di SPESIFIKASI-UML 5.6 (Sequence) dan 6.5 (flowchart).
+
+### B. Daftar sisa kerja
+
+Galih dan tim:
+- [ ] **Menggambar ulang 14 diagram di VP** (langkah 3), memakai gambar acuan di atas. Ekspor PNG berlatar putih.
+- [ ] **Membaca draf SPESIFIKASI-UML bagian 2–6**, lalu memutuskan A6-4 (perlu tidaknya subbab teori flowchart di Bab 2) (langkah 2).
+- [ ] **Meninjau ulang keputusan 21 Desember** yang diambil mengikuti saran Claude:
+  - ERD dibagi dua gambar, 3.20 (a) dan (b);
+  - key weak entity digambar sebagai *partial key* (garis bawah putus-putus);
+  - frasa "wawancara pengelola lapangan" dihapus dari Gambar 3.1.
+- [ ] **Wawancara pemilik lapangan** (1g, langkah 5). Status per 21 Des belum tercatat. Kalau sudah dilakukan, kabari supaya hasilnya ditulis ke 3.2.1, 1.4.2, dan lampiran, dan frasa wawancara di Gambar 3.1 dikembalikan.
+- [ ] **1b:** hapus *post* forum foto SSD. Akun "andri Sw" **jangan dihapus**.
+- [ ] **1e:** cocokkan 9 kutipan Dennis dengan bukunya (hlm. 122, 123, 132, 177, 178, 205, 206, 211, 248). Cek juga apakah buku itu membahas ERD dan *partial key*; sumber ini dibutuhkan untuk baris baru di Tabel 2.5.
+- [ ] **1f:** putuskan keterangan gambar "Rancangan Halaman …" (C8).
+- [ ] **Data lapangan** (langkah 7):
+  - SUS dan pernyataan pemecahan masalah ke 20–30 responden;
+  - Black Box ulang di APK final dan HP fisik (kasus uji baru B16, BB-42, BB-49);
+  - isi bagian [ISI TIM] di Tabel 4.2.
+
+Claude:
+- [ ] **Revisi teks menjadi `_8`** (langkah 4): Bab 2, benang merah Bab 1–3, teks UML, Bab 4 (B11, B15, B16), proofreading C1–C24, dan penomoran ulang. Termasuk perubahan ERD yang ditemukan saat membuat gambar acuan:
+  - Tabel 3.15: tambah entitas Favorit dan atribut `olahragaFavorit`/`lokasiDefault` di Users;
+  - Tabel 3.15 kolom Relasi: tambah "memiliki slot", "mengikuti", dan "menyimpan", lalu ganti "memiliki banyak Booking" menjadi "dipesan";
+  - keterangan Gambar 3.20 menjadi (a) dan (b), dan kalimat "sepuluh entitas" menjadi "sebelas";
+  - Tabel 2.5: tambah baris *Partial Key* (menunggu sumber dari 1e).
+- [ ] **Rekap kuesioner pra-penelitian** (langkah 6): B2 dan B4, beserta tabel/grafik dan lampiran instrumen.
+- [ ] **Melengkapi Bab 4–5** setelah data lapangan masuk (langkah 8).
+- [ ] **Tugas kode K7:** ganti nama `id` menjadi `postId`/`komentarId` di model Forum, dan `toMap()` menjadi `toFirestore()` (SPESIFIKASI-UML 4.5). Tanpa ini, Class Diagram tidak sama dengan kode. Dikerjakan di cabang sendiri, dan merge-nya oleh integrator.
+
+Bersama:
+- [ ] **Proofreading bergiliran** atas `_8` lengkap (langkah 9).
+- [ ] **Kirim ke Pak Gintoro** dengan stabilo masih ada (langkah 10).
 
 ---
 
@@ -145,6 +219,9 @@ Kedua gambar diambil dari **APK rilis** yang dibangun dari `main` (commit `1a727
 ## 2. Pekerjaan manual yang tersisa (Bab 1–3)
 
 ### 2.1 Gambar: diagram (Visual Paradigm, dikerjakan manual oleh tim)
+
+> **Sudah digantikan (21 Desember 2026).** Daftar di bawah ini dibuat sebelum masukan dosen 7 Desember dan hanya disimpan sebagai riwayat. Yang berlaku sekarang adalah gambar acuan dan daftar kerja di bagian "Sisa kerja per 21 Desember 2026" (A dan B) di awal dokumen ini. Contohnya, ERD kini berisi 11 entitas dan dibagi menjadi 3.20 (a) dan (b).
+
 Instruksi rinci ada di kotak kuning masing-masing gambar (tinggal 10 kotak). Untuk flowchart dan activity diagram, alur lengkap yang sudah dicocokkan dengan kode ada di `docs/ALUR-PENGGUNAAN-APLIKASI.md`.
 
 **Rancangan UI Figma (3.11–3.19) sudah selesai di `_6`**, lihat bagian 1c dan 1d. Yang tersisa hanya diagram:
