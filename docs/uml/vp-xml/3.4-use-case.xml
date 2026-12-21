@@ -1,0 +1,1038 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project Author="galih" DocumentationType="html" ExportedFromDifferentName="false" ExporterVersion="16.1.1" Name="Sport Space UML" UmlVersion="2.x" Xml_structure="simple">
+	<Models>
+		<Stereotype Abstract="false" BaseType="Include" Id="SSucSTInclude001" Leaf="false" Name="include" Root="false"/>
+		<Stereotype Abstract="false" BaseType="Extend" Id="SSucSTExtend0001" Leaf="false" Name="extend" Root="false"/>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000001" Leaf="false" Name="Mendaftar Akun" Root="false" UserID="UC01">
+			<MasterView>
+				<UseCase Idref="SSuc000000000002" Name="Mendaftar Akun"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000003" Leaf="false" Name="Masuk ke Aplikasi" Root="false" UserID="UC02">
+			<MasterView>
+				<UseCase Idref="SSuc000000000004" Name="Masuk ke Aplikasi"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000005" Leaf="false" Name="Mencari Lapangan Terdekat" Root="false" UserID="UC03">
+			<MasterView>
+				<UseCase Idref="SSuc000000000006" Name="Mencari Lapangan Terdekat"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000007" Leaf="false" Name="Melihat Peta Lapangan" Root="false" UserID="UC04">
+			<MasterView>
+				<UseCase Idref="SSuc000000000008" Name="Melihat Peta Lapangan"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000009" Leaf="false" Name="Melihat Detail Lapangan" Root="false" UserID="UC06">
+			<MasterView>
+				<UseCase Idref="SSuc000000000010" Name="Melihat Detail Lapangan"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000011" Leaf="false" Name="Membatalkan Reservasi" Root="false" UserID="UC09">
+			<MasterView>
+				<UseCase Idref="SSuc000000000012" Name="Membatalkan Reservasi"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000013" Leaf="false" Name="Membuat Aktivitas Bermain" Root="false" UserID="UC10">
+			<MasterView>
+				<UseCase Idref="SSuc000000000014" Name="Membuat Aktivitas Bermain"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000015" Leaf="false" Name="Bergabung ke Aktivitas Bermain" Root="false" UserID="UC11">
+			<MasterView>
+				<UseCase Idref="SSuc000000000016" Name="Bergabung ke Aktivitas Bermain"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000017" Leaf="false" Name="Menanggapi Permintaan Gabung" Root="false" UserID="UC12">
+			<MasterView>
+				<UseCase Idref="SSuc000000000018" Name="Menanggapi Permintaan Gabung"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000019" Leaf="false" Name="Membatalkan Keikutsertaan" Root="false" UserID="UC13">
+			<MasterView>
+				<UseCase Idref="SSuc000000000020" Name="Membatalkan Keikutsertaan"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000021" Leaf="false" Name="Membatalkan Aktivitas Bermain" Root="false" UserID="UC14">
+			<MasterView>
+				<UseCase Idref="SSuc000000000022" Name="Membatalkan Aktivitas Bermain"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000023" Leaf="false" Name="Mengelola Post Forum" Root="false" UserID="UC15">
+			<MasterView>
+				<UseCase Idref="SSuc000000000024" Name="Mengelola Post Forum"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000025" Leaf="false" Name="Mengomentari Post Forum" Root="false" UserID="UC16">
+			<MasterView>
+				<UseCase Idref="SSuc000000000026" Name="Mengomentari Post Forum"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000027" Leaf="false" Name="Melihat Notifikasi" Root="false" UserID="UC17">
+			<MasterView>
+				<UseCase Idref="SSuc000000000028" Name="Melihat Notifikasi"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000029" Leaf="false" Name="Mengelola Profil" Root="false" UserID="UC18">
+			<MasterView>
+				<UseCase Idref="SSuc000000000030" Name="Mengelola Profil"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000031" Leaf="false" Name="Mengelola Lapangan" Root="false" UserID="UC19">
+			<MasterView>
+				<UseCase Idref="SSuc000000000032" Name="Mengelola Lapangan"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000033" Leaf="false" Name="Menanggapi Reservasi" Root="false" UserID="UC20">
+			<MasterView>
+				<UseCase Idref="SSuc000000000034" Name="Menanggapi Reservasi"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000035" Leaf="false" Name="Menghitung Jarak Lapangan" Root="false" UserID="UC05">
+			<MasterView>
+				<UseCase Idref="SSuc000000000036" Name="Menghitung Jarak Lapangan"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000037" Leaf="false" Name="Memberi Rating Lapangan" Root="false" UserID="UC07">
+			<MasterView>
+				<UseCase Idref="SSuc000000000038" Name="Memberi Rating Lapangan"/>
+			</MasterView>
+		</UseCase>
+		<UseCase Abstract="false" BusinessModel="false" Id="SSuc000000000039" Leaf="false" Name="Mengajukan Reservasi" Root="false" UserID="UC08">
+			<MasterView>
+				<UseCase Idref="SSuc000000000040" Name="Mengajukan Reservasi"/>
+			</MasterView>
+		</UseCase>
+		<Actor Abstract="false" BusinessModel="false" Id="SSuc000000000041" Leaf="false" Name="Pengguna" Root="false" Visibility="public">
+			<MasterView>
+				<Actor Idref="SSuc000000000042" Name="Pengguna"/>
+			</MasterView>
+		</Actor>
+		<Actor Abstract="false" BusinessModel="false" Id="SSuc000000000043" Leaf="false" Name="Mitra" Root="false" Visibility="public">
+			<MasterView>
+				<Actor Idref="SSuc000000000044" Name="Mitra"/>
+			</MasterView>
+		</Actor>
+		<System Id="SSuc000000000150" Name="Sport Space">
+			<MasterView>
+				<System Idref="SSuc000000000151" Name="Sport Space"/>
+			</MasterView>
+		</System>
+		<ModelRelationshipContainer Id="SSuc000000000147" Name="relationships">
+			<ModelChildren>
+				<ModelRelationshipContainer Id="SSuc000000000148" Name="Association">
+					<ModelChildren>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000041" EndRelationshipToMetaModelElement="SSuc000000000001" FinalSpecialization="false" Id="SSuc000000000045" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000041" Id="SSuc000000000046" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000047" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000041" Name="Pengguna"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000001" Id="SSuc000000000048" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000049" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000001" Name="Mendaftar Akun"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000050"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000041" EndRelationshipToMetaModelElement="SSuc000000000003" FinalSpecialization="false" Id="SSuc000000000051" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000041" Id="SSuc000000000052" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000053" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000041" Name="Pengguna"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000003" Id="SSuc000000000054" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000055" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000003" Name="Masuk ke Aplikasi"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000056"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000041" EndRelationshipToMetaModelElement="SSuc000000000005" FinalSpecialization="false" Id="SSuc000000000057" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000041" Id="SSuc000000000058" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000059" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000041" Name="Pengguna"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000005" Id="SSuc000000000060" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000061" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000005" Name="Mencari Lapangan Terdekat"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000062"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000041" EndRelationshipToMetaModelElement="SSuc000000000007" FinalSpecialization="false" Id="SSuc000000000063" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000041" Id="SSuc000000000064" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000065" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000041" Name="Pengguna"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000007" Id="SSuc000000000066" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000067" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000007" Name="Melihat Peta Lapangan"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000068"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000041" EndRelationshipToMetaModelElement="SSuc000000000009" FinalSpecialization="false" Id="SSuc000000000069" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000041" Id="SSuc000000000070" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000071" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000041" Name="Pengguna"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000009" Id="SSuc000000000072" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000073" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000009" Name="Melihat Detail Lapangan"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000074"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000041" EndRelationshipToMetaModelElement="SSuc000000000011" FinalSpecialization="false" Id="SSuc000000000075" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000041" Id="SSuc000000000076" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000077" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000041" Name="Pengguna"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000011" Id="SSuc000000000078" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000079" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000011" Name="Membatalkan Reservasi"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000080"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000041" EndRelationshipToMetaModelElement="SSuc000000000013" FinalSpecialization="false" Id="SSuc000000000081" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000041" Id="SSuc000000000082" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000083" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000041" Name="Pengguna"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000013" Id="SSuc000000000084" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000085" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000013" Name="Membuat Aktivitas Bermain"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000086"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000041" EndRelationshipToMetaModelElement="SSuc000000000015" FinalSpecialization="false" Id="SSuc000000000087" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000041" Id="SSuc000000000088" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000089" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000041" Name="Pengguna"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000015" Id="SSuc000000000090" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000091" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000015" Name="Bergabung ke Aktivitas Bermain"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000092"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000041" EndRelationshipToMetaModelElement="SSuc000000000017" FinalSpecialization="false" Id="SSuc000000000093" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000041" Id="SSuc000000000094" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000095" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000041" Name="Pengguna"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000017" Id="SSuc000000000096" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000097" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000017" Name="Menanggapi Permintaan Gabung"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000098"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000041" EndRelationshipToMetaModelElement="SSuc000000000019" FinalSpecialization="false" Id="SSuc000000000099" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000041" Id="SSuc000000000100" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000101" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000041" Name="Pengguna"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000019" Id="SSuc000000000102" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000103" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000019" Name="Membatalkan Keikutsertaan"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000104"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000041" EndRelationshipToMetaModelElement="SSuc000000000021" FinalSpecialization="false" Id="SSuc000000000105" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000041" Id="SSuc000000000106" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000107" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000041" Name="Pengguna"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000021" Id="SSuc000000000108" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000109" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000021" Name="Membatalkan Aktivitas Bermain"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000110"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000041" EndRelationshipToMetaModelElement="SSuc000000000023" FinalSpecialization="false" Id="SSuc000000000111" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000041" Id="SSuc000000000112" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000113" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000041" Name="Pengguna"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000023" Id="SSuc000000000114" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000115" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000023" Name="Mengelola Post Forum"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000116"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000041" EndRelationshipToMetaModelElement="SSuc000000000025" FinalSpecialization="false" Id="SSuc000000000117" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000041" Id="SSuc000000000118" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000119" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000041" Name="Pengguna"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000025" Id="SSuc000000000120" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000121" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000025" Name="Mengomentari Post Forum"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000122"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000041" EndRelationshipToMetaModelElement="SSuc000000000027" FinalSpecialization="false" Id="SSuc000000000123" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000041" Id="SSuc000000000124" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000125" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000041" Name="Pengguna"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000027" Id="SSuc000000000126" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000127" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000027" Name="Melihat Notifikasi"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000128"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000041" EndRelationshipToMetaModelElement="SSuc000000000029" FinalSpecialization="false" Id="SSuc000000000129" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000041" Id="SSuc000000000130" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000131" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000041" Name="Pengguna"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000029" Id="SSuc000000000132" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000133" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000029" Name="Mengelola Profil"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000134"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000043" EndRelationshipToMetaModelElement="SSuc000000000031" FinalSpecialization="false" Id="SSuc000000000135" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000043" Id="SSuc000000000136" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000137" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000043" Name="Mitra"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000031" Id="SSuc000000000138" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000139" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000031" Name="Mengelola Lapangan"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000140"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" Derived="false" Direction="From To" EndRelationshipFromMetaModelElement="SSuc000000000043" EndRelationshipToMetaModelElement="SSuc000000000033" FinalSpecialization="false" Id="SSuc000000000141" Leaf="false" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000043" Id="SSuc000000000142" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000143" Name=""/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="SSuc000000000043" Name="Mitra"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" Derived="false" DerivedUnion="false" EndModelElement="SSuc000000000033" Id="SSuc000000000144" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" ReadOnly="false" Static="false" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier Id="SSuc000000000145" Name=""/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="SSuc000000000033" Name="Menanggapi Reservasi"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="SSuc000000000146"/>
+							</MasterView>
+						</Association>
+					</ModelChildren>
+				</ModelRelationshipContainer>
+				<ModelRelationshipContainer Id="SSuc000000000152" Name="Include">
+					<ModelChildren>
+						<Include From="SSuc000000000005" Id="SSuc000000000155" Name="" To="SSuc000000000035">
+							<Stereotypes>
+								<Stereotype Idref="SSucSTInclude001" Name="include"/>
+							</Stereotypes>
+							<MasterView>
+								<Include Idref="SSuc000000000156"/>
+							</MasterView>
+						</Include>
+						<Include From="SSuc000000000007" Id="SSuc000000000157" Name="" To="SSuc000000000035">
+							<Stereotypes>
+								<Stereotype Idref="SSucSTInclude001" Name="include"/>
+							</Stereotypes>
+							<MasterView>
+								<Include Idref="SSuc000000000158"/>
+							</MasterView>
+						</Include>
+					</ModelChildren>
+				</ModelRelationshipContainer>
+				<ModelRelationshipContainer Id="SSuc000000000153" Name="Extend">
+					<ModelChildren>
+						<Extend From="SSuc000000000009" Id="SSuc000000000159" Name="" To="SSuc000000000037">
+							<Stereotypes>
+								<Stereotype Idref="SSucSTExtend0001" Name="extend"/>
+							</Stereotypes>
+							<MasterView>
+								<Extend Idref="SSuc000000000160"/>
+							</MasterView>
+						</Extend>
+						<Extend From="SSuc000000000009" Id="SSuc000000000161" Name="" To="SSuc000000000039">
+							<Stereotypes>
+								<Stereotype Idref="SSucSTExtend0001" Name="extend"/>
+							</Stereotypes>
+							<MasterView>
+								<Extend Idref="SSuc000000000162"/>
+							</MasterView>
+						</Extend>
+					</ModelChildren>
+				</ModelRelationshipContainer>
+				<ModelRelationshipContainer Id="SSuc000000000154" Name="Generalization">
+					<ModelChildren>
+						<Generalization From="SSuc000000000041" Id="SSuc000000000163" Name="" To="SSuc000000000043">
+
+							<MasterView>
+								<Generalization Idref="SSuc000000000164"/>
+							</MasterView>
+						</Generalization>
+					</ModelChildren>
+				</ModelRelationshipContainer>
+			</ModelChildren>
+		</ModelRelationshipContainer>
+	</Models>
+	<Diagrams>
+		<UseCaseDiagram AlignToGrid="false" AutoFitShapesSize="false" ConnectionPointStyle="0" ConnectorStyle="1" DiagramBackground="rgb(255, 255, 255)" Editable="true" Height="1300" Id="SSuc000000000149" Maximized="true" ModelElementNameAlignment="4" Name="Gambar 3.4 Use Case Diagram Sport Space" ShowDiagramFrame="false" ShowStereotypes="true" ShowUseCaseExtensionPoint="true" ShowUseCaseId="false" Width="1000" X="0" Y="0" ZoomRatio="1.0">
+			<Shapes>
+				<System Background="rgb(255, 255, 255)" Foreground="rgb(0, 0, 0)" Height="1160" Id="SSuc000000000151" MetaModelElement="SSuc000000000150" Model="SSuc000000000150" Name="Sport Space" Selectable="true" Width="590" X="280" Y="20" ZOrder="0">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="1"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<FillColor Color="rgb(255, 255, 255)" Style="1" Transparency="0" Type="1"/>
+				</System>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000002" MetaModelElement="SSuc000000000001" Model="SSuc000000000001" ModelElementNameAlignment="9" Name="Mendaftar Akun" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="60" ZOrder="1">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000004" MetaModelElement="SSuc000000000003" Model="SSuc000000000003" ModelElementNameAlignment="9" Name="Masuk ke Aplikasi" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="125" ZOrder="2">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000006" MetaModelElement="SSuc000000000005" Model="SSuc000000000005" ModelElementNameAlignment="9" Name="Mencari Lapangan Terdekat" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="190" ZOrder="3">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000008" MetaModelElement="SSuc000000000007" Model="SSuc000000000007" ModelElementNameAlignment="9" Name="Melihat Peta Lapangan" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="255" ZOrder="4">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000010" MetaModelElement="SSuc000000000009" Model="SSuc000000000009" ModelElementNameAlignment="9" Name="Melihat Detail Lapangan" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="320" ZOrder="5">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000012" MetaModelElement="SSuc000000000011" Model="SSuc000000000011" ModelElementNameAlignment="9" Name="Membatalkan Reservasi" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="385" ZOrder="6">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000014" MetaModelElement="SSuc000000000013" Model="SSuc000000000013" ModelElementNameAlignment="9" Name="Membuat Aktivitas Bermain" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="450" ZOrder="7">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000016" MetaModelElement="SSuc000000000015" Model="SSuc000000000015" ModelElementNameAlignment="9" Name="Bergabung ke Aktivitas Bermain" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="515" ZOrder="8">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000018" MetaModelElement="SSuc000000000017" Model="SSuc000000000017" ModelElementNameAlignment="9" Name="Menanggapi Permintaan Gabung" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="580" ZOrder="9">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000020" MetaModelElement="SSuc000000000019" Model="SSuc000000000019" ModelElementNameAlignment="9" Name="Membatalkan Keikutsertaan" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="645" ZOrder="10">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000022" MetaModelElement="SSuc000000000021" Model="SSuc000000000021" ModelElementNameAlignment="9" Name="Membatalkan Aktivitas Bermain" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="710" ZOrder="11">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000024" MetaModelElement="SSuc000000000023" Model="SSuc000000000023" ModelElementNameAlignment="9" Name="Mengelola Post Forum" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="775" ZOrder="12">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000026" MetaModelElement="SSuc000000000025" Model="SSuc000000000025" ModelElementNameAlignment="9" Name="Mengomentari Post Forum" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="840" ZOrder="13">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000028" MetaModelElement="SSuc000000000027" Model="SSuc000000000027" ModelElementNameAlignment="9" Name="Melihat Notifikasi" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="905" ZOrder="14">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000030" MetaModelElement="SSuc000000000029" Model="SSuc000000000029" ModelElementNameAlignment="9" Name="Mengelola Profil" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="970" ZOrder="15">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000032" MetaModelElement="SSuc000000000031" Model="SSuc000000000031" ModelElementNameAlignment="9" Name="Mengelola Lapangan" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="1035" ZOrder="16">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000034" MetaModelElement="SSuc000000000033" Model="SSuc000000000033" ModelElementNameAlignment="9" Name="Menanggapi Reservasi" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="320" Y="1100" ZOrder="17">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000036" MetaModelElement="SSuc000000000035" Model="SSuc000000000035" ModelElementNameAlignment="9" Name="Menghitung Jarak Lapangan" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="620" Y="222" ZOrder="18">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000038" MetaModelElement="SSuc000000000037" Model="SSuc000000000037" ModelElementNameAlignment="9" Name="Memberi Rating Lapangan" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="620" Y="285" ZOrder="19">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="50" Id="SSuc000000000040" MetaModelElement="SSuc000000000039" Model="SSuc000000000039" ModelElementNameAlignment="9" Name="Mengajukan Reservasi" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" ShowExtensionPoint="true" Width="210" X="620" Y="355" ZOrder="20">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="50" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="210" X="0" Y="0"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</UseCase>
+				<Actor Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" CreatorDiagramType="UseCaseDiagram" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="70" Id="SSuc000000000042" MetaModelElement="SSuc000000000041" Model="SSuc000000000041" ModelElementNameAlignment="9" Name="Pengguna" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" Width="40" X="80" Y="505" ZOrder="21">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="15" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="South" Visible="true" Width="64" X="68" Y="575"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</Actor>
+				<Actor Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" CreatorDiagramType="UseCaseDiagram" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="70" Id="SSuc000000000044" MetaModelElement="SSuc000000000043" Model="SSuc000000000043" ModelElementNameAlignment="9" Name="Mitra" OverrideAppearanceWithStereotypeIcon="true" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestResetCaption="false" Selectable="true" Width="40" X="80" Y="1058" ZOrder="22">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="15" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="South" Visible="true" Width="40" X="80" Y="1128"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</Actor>
+			</Shapes>
+			<Connectors>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000042" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="555" Id="SSuc000000000050" MetaModelElement="SSuc000000000045" Model="SSuc000000000045" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000002" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="35" ZOrder="23">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="312"/>
+					<Points>
+						<Point X="120.0" Y="540.0"/>
+						<Point X="320.0" Y="85.0"/>
+					</Points>
+				</Association>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000042" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="490" Id="SSuc000000000056" MetaModelElement="SSuc000000000051" Model="SSuc000000000051" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000004" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="100" ZOrder="24">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="345"/>
+					<Points>
+						<Point X="120.0" Y="540.0"/>
+						<Point X="320.0" Y="150.0"/>
+					</Points>
+				</Association>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000042" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="425" Id="SSuc000000000062" MetaModelElement="SSuc000000000057" Model="SSuc000000000057" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000006" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="165" ZOrder="25">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="378"/>
+					<Points>
+						<Point X="120.0" Y="540.0"/>
+						<Point X="320.0" Y="215.0"/>
+					</Points>
+				</Association>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000042" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="360" Id="SSuc000000000068" MetaModelElement="SSuc000000000063" Model="SSuc000000000063" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000008" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="230" ZOrder="26">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="410"/>
+					<Points>
+						<Point X="120.0" Y="540.0"/>
+						<Point X="320.0" Y="280.0"/>
+					</Points>
+				</Association>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000042" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="295" Id="SSuc000000000074" MetaModelElement="SSuc000000000069" Model="SSuc000000000069" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000010" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="295" ZOrder="27">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="442"/>
+					<Points>
+						<Point X="120.0" Y="540.0"/>
+						<Point X="320.0" Y="345.0"/>
+					</Points>
+				</Association>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000042" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="230" Id="SSuc000000000080" MetaModelElement="SSuc000000000075" Model="SSuc000000000075" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000012" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="360" ZOrder="28">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="475"/>
+					<Points>
+						<Point X="120.0" Y="540.0"/>
+						<Point X="320.0" Y="410.0"/>
+					</Points>
+				</Association>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000042" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="165" Id="SSuc000000000086" MetaModelElement="SSuc000000000081" Model="SSuc000000000081" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000014" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="425" ZOrder="29">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="508"/>
+					<Points>
+						<Point X="120.0" Y="540.0"/>
+						<Point X="320.0" Y="475.0"/>
+					</Points>
+				</Association>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000042" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="100" Id="SSuc000000000092" MetaModelElement="SSuc000000000087" Model="SSuc000000000087" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000016" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="490" ZOrder="30">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="540"/>
+					<Points>
+						<Point X="120.0" Y="540.0"/>
+						<Point X="320.0" Y="540.0"/>
+					</Points>
+				</Association>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000042" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="165" Id="SSuc000000000098" MetaModelElement="SSuc000000000093" Model="SSuc000000000093" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000018" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="490" ZOrder="31">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="572"/>
+					<Points>
+						<Point X="120.0" Y="540.0"/>
+						<Point X="320.0" Y="605.0"/>
+					</Points>
+				</Association>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000042" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="230" Id="SSuc000000000104" MetaModelElement="SSuc000000000099" Model="SSuc000000000099" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000020" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="490" ZOrder="32">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="605"/>
+					<Points>
+						<Point X="120.0" Y="540.0"/>
+						<Point X="320.0" Y="670.0"/>
+					</Points>
+				</Association>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000042" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="295" Id="SSuc000000000110" MetaModelElement="SSuc000000000105" Model="SSuc000000000105" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000022" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="490" ZOrder="33">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="638"/>
+					<Points>
+						<Point X="120.0" Y="540.0"/>
+						<Point X="320.0" Y="735.0"/>
+					</Points>
+				</Association>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000042" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="360" Id="SSuc000000000116" MetaModelElement="SSuc000000000111" Model="SSuc000000000111" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000024" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="490" ZOrder="34">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="670"/>
+					<Points>
+						<Point X="120.0" Y="540.0"/>
+						<Point X="320.0" Y="800.0"/>
+					</Points>
+				</Association>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000042" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="425" Id="SSuc000000000122" MetaModelElement="SSuc000000000117" Model="SSuc000000000117" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000026" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="490" ZOrder="35">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="702"/>
+					<Points>
+						<Point X="120.0" Y="540.0"/>
+						<Point X="320.0" Y="865.0"/>
+					</Points>
+				</Association>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000042" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="490" Id="SSuc000000000128" MetaModelElement="SSuc000000000123" Model="SSuc000000000123" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000028" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="490" ZOrder="36">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="735"/>
+					<Points>
+						<Point X="120.0" Y="540.0"/>
+						<Point X="320.0" Y="930.0"/>
+					</Points>
+				</Association>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000042" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="555" Id="SSuc000000000134" MetaModelElement="SSuc000000000129" Model="SSuc000000000129" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000030" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="490" ZOrder="37">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="768"/>
+					<Points>
+						<Point X="120.0" Y="540.0"/>
+						<Point X="320.0" Y="995.0"/>
+					</Points>
+				</Association>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000044" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="133" Id="SSuc000000000140" MetaModelElement="SSuc000000000135" Model="SSuc000000000135" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000032" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="1010" ZOrder="38">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="1076"/>
+					<Points>
+						<Point X="120.0" Y="1093.0"/>
+						<Point X="320.0" Y="1060.0"/>
+					</Points>
+				</Association>
+				<Association Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000044" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="132" Id="SSuc000000000146" MetaModelElement="SSuc000000000141" Model="SSuc000000000141" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000034" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="300" X="70" Y="1043" ZOrder="39">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="210" Y="1109"/>
+					<Points>
+						<Point X="120.0" Y="1093.0"/>
+						<Point X="320.0" Y="1125.0"/>
+					</Points>
+				</Association>
+				<Include Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000006" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="132" Id="SSuc000000000156" MetaModelElement="SSuc000000000155" Model="SSuc000000000155" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000036" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="190" X="480" Y="165" ZOrder="40">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="15" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="70" X="540" Y="216"/>
+					<Points>
+						<Point X="530.0" Y="215.0"/>
+						<Point X="620.0" Y="247.0"/>
+					</Points>
+				</Include>
+				<Include Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000008" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="133" Id="SSuc000000000158" MetaModelElement="SSuc000000000157" Model="SSuc000000000157" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000036" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="190" X="480" Y="197" ZOrder="41">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="15" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="70" X="540" Y="248"/>
+					<Points>
+						<Point X="530.0" Y="280.0"/>
+						<Point X="620.0" Y="247.0"/>
+					</Points>
+				</Include>
+				<Extend Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000010" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="135" Id="SSuc000000000160" MetaModelElement="SSuc000000000159" Model="SSuc000000000159" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000038" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="190" X="480" Y="260" ZOrder="42">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="15" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="70" X="540" Y="312"/>
+					<Points>
+						<Point X="530.0" Y="345.0"/>
+						<Point X="620.0" Y="310.0"/>
+					</Points>
+				</Extend>
+				<Extend Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000010" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="135" Id="SSuc000000000162" MetaModelElement="SSuc000000000161" Model="SSuc000000000161" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000040" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="190" X="480" Y="295" ZOrder="43">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="15" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="70" X="540" Y="348"/>
+					<Points>
+						<Point X="530.0" Y="345.0"/>
+						<Point X="620.0" Y="380.0"/>
+					</Points>
+				</Extend>
+				<Generalization Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="SSuc000000000042" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="563" Id="SSuc000000000164" MetaModelElement="SSuc000000000163" Model="SSuc000000000163" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" Selectable="true" ShowConnectorName="2" ShowStereotypes="true" To="SSuc000000000044" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="100" X="50" Y="545" ZOrder="44">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="90" Y="826"/>
+					<Points>
+						<Point X="100.0" Y="595.0"/>
+						<Point X="100.0" Y="1058.0"/>
+					</Points>
+				</Generalization>
+			</Connectors>
+		</UseCaseDiagram>
+	</Diagrams>
+</Project>
