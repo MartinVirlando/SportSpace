@@ -36,7 +36,7 @@ const baris = [
 const o = [];
 o.push('// Gambar 3.20 ERD Aplikasi, bagian (b): atribut setiap entitas.');
 o.push('// DIBUAT OTOMATIS oleh docs/uml/alat/buat-erd-atribut.js; ubah daftar di skrip itu, bukan berkas ini.');
-o.push('// Acuan menggambar ulang di Visual Paradigm. Gambar 3.20 (b) Atribut Entitas; pasangannya 3.20a-erd-relasi.dot (gambar terpisah).');
+o.push('// Tidak dipakai di skripsi (diputuskan 22 Des: ERD satu gambar, lihat 3.20-erd.dot). Disimpan sebagai daftar atribut lengkap.');
 o.push('// Notasi Tabel 2.5: elips = attribute; nama bergaris bawah = key attribute; elips ganda = multivalued;');
 o.push('// elips putus-putus = derived; persegi ganda = weak entity. Nama ditulis tanpa "[]" karena elips ganda');
 o.push('// sudah menandakan multivalued. lokasiDefault ({nama, latitude, longitude}) digambar sebagai atribut biasa');

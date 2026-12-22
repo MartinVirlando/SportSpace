@@ -337,16 +337,15 @@ Urutan disusun supaya pekerjaan yang paling lama (SUS dan wawancara) dimulai leb
       - Activity: `ad1`–`ad3`;
       - Class: `3.7a`, `3.7b`;
       - Sequence: `sd1`–`sd3`;
-      - ERD dua lembar: `3.20a` (entitas dan relasi), `3.20b` (atribut).
+      - ERD satu gambar: `3.20-erd`. (`3.20a` dan `3.20b` hanya bahan pembuatnya, tidak dipakai di skripsi.)
     - Perubahan yang dibuat saat menggambar acuan (21 Des):
       - Sequence: *guard* ditulis **tanpa kurung siku**, karena PlantUML dan VP menambahkannya sendiri. Kurung yang diketik manual menjadi `[[…]]`; inilah dugaan penyebab A5-3.
       - Sequence: *guard* `terima`/`tolak`/`konfirmasi` ditulis huruf kecil, sama dengan Activity.
       - Class (a) mendapat tiga asosiasi yang ada di Tabel 3.15 tetapi belum digambar: *membalas* (mitra–Rating), dan *merujuk* dua kali (Notifikasi–Aktivitas, Notifikasi–Booking).
-    - [x] **Bentuk ERD (diputuskan 21 Des, Galih mengikuti saran Claude; akan ditinjau lagi).** Satu gambar Chen lengkap tidak terbaca karena ada sekitar 110 atribut. Jadi Gambar 3.20 dibagi dua, mengikuti pola Class 3.7 (a)(b):
-      - **3.20 (a) Entitas dan Relasi** (`3.20a`): 11 entitas, 23 relasi, kardinalitas, dan partisipasi;
-      - **3.20 (b) Atribut Entitas** (`3.20b`): semua atribut Tabel 3.15 dengan notasi Tabel 2.5.
-
-      Atribut tetap digambar, karena kotak kuning 3.20 meminta "atribut persis seperti pada tabel" lengkap dengan notasi *derived*/*multivalued*. Kalau atribut hanya ditaruh di Tabel 3.15, notasi atribut di Tabel 2.5 tidak terpakai di ERD.
+    - [x] **Bentuk ERD (diputuskan 22 Des, Galih mengikuti saran Claude).** Satu gambar Chen dengan semua atribut (sekitar 110) tidak terbaca. Jadi Gambar 3.20 adalah **satu gambar** (`3.20-erd`) berisi 11 entitas, 23 relasi, kardinalitas, partisipasi, dan **atribut penting saja**: atribut kunci (garis bawah; *partial key* putus-putus), *multivalued* (elips ganda), dan *derived* (elips putus-putus). Atribut lengkap ada di Tabel 3.15.
+      - Alasannya: ERD tanpa atribut sama sekali tidak memakai notasi atribut di Tabel 2.5, padahal kotak kuning 3.20 meminta atributnya.
+      - Pilihan sebelumnya (dua lembar, entitas-relasi dan atribut) dibatalkan. `3.20b` tidak dipakai karena tanpa relasi ia bukan ERD.
+      - Kekurangan: hasilnya lebar. Saat menggambar di VP, taruh Users di tengah supaya garisnya tidak memanjang, dan tata letak agar muat satu halaman A4 landscape.
     - [x] **Partial key (21 Des).** Key ketiga weak entity (PermintaanGabung.userId, ForumKomentar.komentarId, Favorit.lapanganId) kini bergaris bawah **putus-putus**. Ini sesuai Tabel 2.5 yang menyebut weak entity "tidak memiliki kunci primer sendiri". Akibatnya Tabel 2.5 perlu baris baru (lihat langkah 4).
     - [x] **K6 FC-1 (21 Des).** Frasa "wawancara pengelola lapangan" dihapus, karena wawancaranya belum terkonfirmasi. Bila wawancara sudah dilakukan (langkah 5), frasa itu dikembalikan sesuai catatan di SPESIFIKASI-UML FC-1.
     - Tambahan "memiliki slot" di Tabel 3.15 masuk langkah 4, karena itu perubahan docx.
@@ -373,7 +372,7 @@ Urutan disusun supaya pekerjaan yang paling lama (SUS dan wawancara) dimulai leb
       - Lapangan "memiliki banyak Booking" menjadi "**dipesan** melalui banyak Booking", sama dengan ERD dan Class (a);
       - Users ditambah "**mengikuti** banyak AktivitasBermain sebagai peserta (M:N, lewat atribut `peserta[]`)";
       - Users ditambah "menyimpan banyak Favorit";
-    - keterangan Gambar 3.20 dibagi menjadi (a) Entitas dan Relasi serta (b) Atribut Entitas;
+    - kotak kuning dan keterangan Gambar 3.20 disesuaikan: hanya atribut kunci, *multivalued*, dan *derived* yang digambar, atribut lengkap di Tabel 3.15;
     - kalimat "sepuluh entitas" menjadi sebelas (Favorit, K5);
     - Tabel 2.5: tambah baris "Partial Key (elips dengan nama bergaris bawah putus-putus): atribut yang membedakan *instance* weak entity di dalam entitas pemiliknya". Sumbernya harus bisa dicek (kaitkan dengan 1e). Bila tidak ditemukan sumber, kembalikan ke garis bawah biasa;
   - Bab 4: B11, B15, B16, kerangka 4.3.3;

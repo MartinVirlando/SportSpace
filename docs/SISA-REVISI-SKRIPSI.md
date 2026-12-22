@@ -44,8 +44,7 @@ Ke-14 diagram sudah dibuat sebagai **gambar acuan** dan sudah dicocokkan dengan 
 | `sd1-mencari-lapangan.png` | 3.8 Sequence Diagram Use Case Mencari Lapangan Terdekat | Mengganti |
 | `sd2-bergabung-aktivitas.png` | 3.9 Sequence Diagram Use Case Bergabung ke Aktivitas Bermain dan Menanggapi Permintaan Gabung | Mengganti |
 | `sd3-reservasi.png` | Sequence Diagram Use Case Mengajukan Reservasi dan Menanggapi Reservasi | **Baru**, sesudah 3.9 |
-| `3.20a-erd-relasi.png` | 3.20 (a) ERD: Entitas dan Relasi | Mengganti |
-| `3.20b-erd-atribut.png` | 3.20 (b) ERD: Atribut Entitas | **Baru** |
+| `3.20-erd.png` | 3.20 Entity Relationship Diagram (ERD) Aplikasi | Mengganti. Satu gambar: 11 entitas, 23 relasi, dan atribut penting (key, *multivalued*, *derived*) |
 
 Nomor gambar di tabel ini masih nomor `_7`. Karena ada gambar baru, nomor gambar Bab 3 akan bergeser mulai Use Case Diagram. Nomor akhirnya ditetapkan sekaligus saat penomoran ulang (temuan F).
 
@@ -62,7 +61,7 @@ Galih dan tim:
 - [ ] **Menggambar ulang 14 diagram di VP** (langkah 3), memakai gambar acuan di atas. Ekspor PNG berlatar putih.
 - [ ] **Membaca draf SPESIFIKASI-UML bagian 2–6**, lalu memutuskan A6-4 (perlu tidaknya subbab teori flowchart di Bab 2) (langkah 2).
 - [ ] **Meninjau ulang keputusan 21 Desember** yang diambil mengikuti saran Claude:
-  - ERD dibagi dua gambar, 3.20 (a) dan (b);
+  - ERD satu gambar berisi entitas, relasi, dan atribut penting saja (key, *multivalued*, *derived*); atribut lengkap di Tabel 3.15;
   - key weak entity digambar sebagai *partial key* (garis bawah putus-putus);
   - frasa "wawancara pengelola lapangan" dihapus dari Gambar 3.1.
 - [ ] **Wawancara pemilik lapangan** (1g, langkah 5). Status per 21 Des belum tercatat. Kalau sudah dilakukan, kabari supaya hasilnya ditulis ke 3.2.1, 1.4.2, dan lampiran, dan frasa wawancara di Gambar 3.1 dikembalikan.
@@ -78,7 +77,7 @@ Claude:
 - [ ] **Revisi teks menjadi `_8`** (langkah 4): Bab 2, benang merah Bab 1–3, teks UML, Bab 4 (B11, B15, B16), proofreading C1–C24, dan penomoran ulang. Termasuk perubahan ERD yang ditemukan saat membuat gambar acuan:
   - Tabel 3.15: tambah entitas Favorit dan atribut `olahragaFavorit`/`lokasiDefault` di Users;
   - Tabel 3.15 kolom Relasi: tambah "memiliki slot", "mengikuti", dan "menyimpan", lalu ganti "memiliki banyak Booking" menjadi "dipesan";
-  - keterangan Gambar 3.20 menjadi (a) dan (b), dan kalimat "sepuluh entitas" menjadi "sebelas";
+  - kalimat "sepuluh entitas" menjadi "sebelas", dan kotak kuning/keterangan Gambar 3.20 disesuaikan (hanya atribut penting yang digambar; atribut lengkap di Tabel 3.15);
   - Tabel 2.5: tambah baris *Partial Key* (menunggu sumber dari 1e).
 - [ ] **Rekap kuesioner pra-penelitian** (langkah 6): B2 dan B4, beserta tabel/grafik dan lampiran instrumen.
 - [ ] **Melengkapi Bab 4–5** setelah data lapangan masuk (langkah 8).
@@ -220,7 +219,7 @@ Kedua gambar diambil dari **APK rilis** yang dibangun dari `main` (commit `1a727
 
 ### 2.1 Gambar: diagram (Visual Paradigm, dikerjakan manual oleh tim)
 
-> **Sudah digantikan (21 Desember 2026).** Daftar di bawah ini dibuat sebelum masukan dosen 7 Desember dan hanya disimpan sebagai riwayat. Yang berlaku sekarang adalah gambar acuan dan daftar kerja di bagian "Sisa kerja per 21 Desember 2026" (A dan B) di awal dokumen ini. Contohnya, ERD kini berisi 11 entitas dan dibagi menjadi 3.20 (a) dan (b).
+> **Sudah digantikan (21 Desember 2026).** Daftar di bawah ini dibuat sebelum masukan dosen 7 Desember dan hanya disimpan sebagai riwayat. Yang berlaku sekarang adalah gambar acuan dan daftar kerja di bagian "Sisa kerja per 21 Desember 2026" (A dan B) di awal dokumen ini. Contohnya, ERD kini berisi 11 entitas.
 
 Instruksi rinci ada di kotak kuning masing-masing gambar (tinggal 10 kotak). Untuk flowchart dan activity diagram, alur lengkap yang sudah dicocokkan dengan kode ada di `docs/ALUR-PENGGUNAAN-APLIKASI.md`.
 

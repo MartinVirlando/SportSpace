@@ -1,6 +1,5 @@
 // Gambar 3.20 ERD Aplikasi, bagian (a): entitas dan relasi
-// Acuan menggambar ulang di Visual Paradigm. Atribut setiap entitas ada di 3.20b-erd-atribut.dot;
-// Diputuskan 21 Des: digambar sebagai dua gambar terpisah, Gambar 3.20 (a) Entitas dan Relasi dan 3.20 (b) Atribut Entitas.
+// Bahan untuk 3.20-erd.dot (ERD satu gambar, diputuskan 22 Des). Skripsi memakai 3.20-erd, bukan berkas ini.
 // Notasi Chen sesuai Tabel 2.5:
 //   persegi = entity; persegi ganda = weak entity;
 //   belah ketupat = relationship; belah ketupat ganda = identifying relationship (milik weak entity);
