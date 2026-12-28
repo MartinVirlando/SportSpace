@@ -182,7 +182,7 @@ UserModel "1" -- "0..*" RatingModel : memberikan >
 LapanganModel "1" -- "0..*" RatingModel : menerima >
 UserModel "0..1" -- "0..*" LapanganModel : memiliki (mitra) >
 UserModel "1" -- "0..*" BookingModel : melakukan >
-UserModel "1" -- "0..*" BookingModel : mengonfirmasi (mitra) >
+UserModel "1" -- "0..*" BookingModel : mengelola (mitra) >
 LapanganModel "1" -- "0..*" BookingModel : dipesan >
 LapanganModel "1" *-- "0..5" ProdukTambahanModel : menyediakan >
 BookingModel "1" *-- "0..*" ProdukPesananModel : memuat >

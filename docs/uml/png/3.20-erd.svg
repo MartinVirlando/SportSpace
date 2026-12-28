@@ -99,16 +99,16 @@
 <path fill="none" stroke="black" d="M1559,-853.06C1559,-822.87 1559,-755.31 1559,-721.08"/>
 <text text-anchor="middle" x="1562.34" y="-817.46" font-family="Arial" font-size="12.00">1</text>
 </g>
-<!-- R_mengonfirmasi -->
+<!-- R_mengelola -->
 <g id="node21" class="node">
-<title>R_mengonfirmasi</title>
-<polygon fill="none" stroke="black" points="1702,-575.92 1651.45,-554.42 1702,-532.92 1752.55,-554.42 1702,-575.92"/>
-<text text-anchor="middle" x="1702" y="-551.42" font-family="Arial" font-size="10.00">mengonfirmasi</text>
+<title>R_mengelola</title>
+<polygon fill="none" stroke="black" points="1703,-575.92 1660,-554.42 1703,-532.92 1746,-554.42 1703,-575.92"/>
+<text text-anchor="middle" x="1703" y="-551.42" font-family="Arial" font-size="10.00">mengelola</text>
 </g>
-<!-- Users&#45;&#45;R_mengonfirmasi -->
+<!-- Users&#45;&#45;R_mengelola -->
 <g id="edge21" class="edge">
-<title>Users&#45;&#45;R_mengonfirmasi</title>
-<path fill="none" stroke="black" d="M1564.06,-853.06C1580.73,-803.4 1634.37,-646.55 1662,-600.92 1668.86,-589.58 1678.66,-578.38 1686.84,-569.93"/>
+<title>Users&#45;&#45;R_mengelola</title>
+<path fill="none" stroke="black" d="M1564.04,-853.05C1580.64,-803.35 1634.09,-646.38 1662,-600.92 1669.23,-589.14 1679.69,-577.59 1688.24,-569.07"/>
 <text text-anchor="middle" x="1604.34" y="-763.76" font-family="Arial" font-size="12.00">1</text>
 </g>
 <!-- R_memblokir -->
@@ -657,12 +657,12 @@
 <path fill="none" stroke="black" d="M1560.38,-677.92C1558.76,-635.88 1553.18,-536.79 1534.95,-455.53 1526.88,-419.69 1511.29,-379.76 1502.41,-358.46"/>
 <text text-anchor="middle" x="1556.33" y="-550.82" font-family="Arial" font-size="12.00">N</text>
 </g>
-<!-- R_mengonfirmasi&#45;&#45;Booking -->
+<!-- R_mengelola&#45;&#45;Booking -->
 <g id="edge22" class="edge">
-<title>R_mengonfirmasi&#45;&#45;Booking</title>
-<path fill="none" stroke="black" d="M1706.94,-534.94C1718.32,-501.94 1736.83,-430.28 1702.45,-389.23 1693.42,-377.33 1599.57,-361.47 1540.89,-352.65"/>
-<path fill="none" stroke="transparent" d="M1708.83,-535.59C1720.26,-502.44 1738.77,-430.78 1704,-387.97 1693.76,-375.36 1599.9,-359.5 1541.19,-350.68"/>
-<path fill="none" stroke="black" d="M1710.72,-536.24C1722.2,-502.94 1740.71,-431.28 1705.55,-386.71 1694.09,-373.39 1600.24,-357.52 1541.48,-348.7"/>
+<title>R_mengelola&#45;&#45;Booking</title>
+<path fill="none" stroke="black" d="M1707.61,-535.47C1718.69,-502.69 1737.01,-430.51 1702.45,-389.23 1693.42,-377.33 1599.57,-361.47 1540.89,-352.65"/>
+<path fill="none" stroke="transparent" d="M1709.5,-536.11C1720.63,-503.19 1738.95,-431 1704,-387.97 1693.76,-375.36 1599.9,-359.5 1541.19,-350.68"/>
+<path fill="none" stroke="black" d="M1711.4,-536.75C1722.57,-503.68 1740.89,-431.5 1705.55,-386.71 1694.09,-373.39 1600.24,-357.52 1541.48,-348.7"/>
 <text text-anchor="middle" x="1729.33" y="-478.34" font-family="Arial" font-size="12.00">N</text>
 </g>
 <!-- R_dipesan&#45;&#45;Booking -->
@@ -756,10 +756,10 @@
 <!-- R_menyimpan&#45;&#45;Favorit -->
 <g id="edge44" class="edge">
 <title>R_menyimpan&#45;&#45;Favorit</title>
-<path fill="none" stroke="black" d="M1741.81,-608.23C1749.98,-599.35 1759.04,-587.4 1763.11,-575.27 1769.58,-558.99 1765.43,-553.06 1763.01,-533.13 1755.89,-467.73 1752.5,-450.75 1731.11,-388.62 1728.32,-380.47 1724.31,-371.65 1720.6,-364.17"/>
-<path fill="none" stroke="transparent" d="M1743.28,-609.58C1751.57,-600.56 1760.63,-588.61 1765,-575.92 1771.22,-557.84 1767.07,-551.91 1765,-532.92 1757.85,-467.33 1754.46,-450.36 1733,-387.97 1730.14,-379.65 1726.13,-370.82 1722.39,-363.28"/>
-<path fill="none" stroke="black" d="M1744.75,-610.93C1753.16,-601.77 1762.23,-589.82 1766.89,-576.57 1772.86,-556.7 1768.71,-550.77 1766.99,-532.7 1759.81,-466.94 1756.42,-449.96 1734.89,-387.32 1731.96,-378.82 1727.96,-370 1724.18,-362.39"/>
-<text text-anchor="middle" x="1767.33" y="-478.34" font-family="Arial" font-size="12.00">N</text>
+<path fill="none" stroke="black" d="M1739.28,-606.97C1745.81,-598.07 1752.88,-586.54 1756.08,-575.35 1778.81,-499.26 1739.58,-404.03 1720.17,-364.06"/>
+<path fill="none" stroke="transparent" d="M1740.89,-608.15C1747.52,-599.11 1754.58,-587.58 1758,-575.92 1780.66,-498.5 1741.43,-403.27 1721.97,-363.19"/>
+<path fill="none" stroke="black" d="M1742.51,-609.33C1749.22,-600.16 1756.29,-588.63 1759.92,-576.48 1782.51,-497.74 1743.28,-402.51 1723.77,-362.32"/>
+<text text-anchor="middle" x="1769.33" y="-478.34" font-family="Arial" font-size="12.00">N</text>
 </g>
 </g>
 </svg>

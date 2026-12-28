@@ -1,0 +1,82 @@
+diagram	jenis=InteractionDiagram	nama=Sequence Diagram Use Case Mengajukan Reservasi dan Menanggapi Reservasi	berkas=sd3-reservasi
+bentuk	id=Pengguna	jenis=aktorSeq	cx=44	y=12	h=2460	nama=Pengguna
+bentuk	id=ARS	jenis=lifeline	cx=397	x=317	y=61	w=160	hKepala=31	h=2411	nama=:AjukanReservasiScreen	kelas=AjukanReservasiScreen
+bentuk	id=BVM	jenis=lifeline	cx=1179	x=1113	y=61	w=131	hKepala=31	h=2411	nama=:BookingViewModel	kelas=BookingViewModel
+bentuk	id=BR	jenis=lifeline	cx=1960	x=1895	y=61	w=130	hKepala=31	h=2411	nama=:BookingRepository	kelas=BookingRepository
+bentuk	id=DB	jenis=lifeline	cx=2448	x=2386	y=61	w=123	hKepala=31	h=2411	nama=:FirebaseFirestore	kelas=FirebaseFirestore
+bentuk	id=NR	jenis=lifeline	cx=2857	x=2789	y=61	w=136	hKepala=31	h=2411	nama=:NotifikasiRepository	kelas=NotifikasiRepository
+bentuk	id=NVM	jenis=lifeline	cx=3072	x=3003	y=61	w=137	hKepala=31	h=2411	nama=:NotifikasiViewModel	kelas=NotifikasiViewModel
+bentuk	id=NS	jenis=lifeline	cx=3287	x=3230	y=61	w=114	hKepala=31	h=2411	nama=:NotifikasiScreen	kelas=NotifikasiScreen
+bentuk	id=DMVM	jenis=lifeline	cx=3444	x=3355	y=61	w=178	hKepala=31	h=2411	nama=:DashboardMitraViewModel	kelas=DashboardMitraViewModel
+bentuk	id=Mitra	jenis=aktorSeq	cx=3819	y=12	h=2460	nama=Mitra
+bentuk	id=DMS	jenis=lifeline	cx=3651	x=3574	y=1549	w=155	hKepala=31	h=922	nama=:DashboardMitraScreen	kelas=DashboardMitraScreen
+bentuk	id=GRUP1	jenis=fragmen	op=alt	x=16	y=784	w=2831	h=352	bagian=ada slot yang sudah terisi|784;semua slot kosong|931
+bentuk	id=GRUP2	jenis=fragmen	op=alt	x=1932	y=1791	w=1904	h=654	bagian=konfirmasi|1791;tolak|2122
+bentuk	id=PIS1	jenis=pemisah	x=11	y=123	w=3836	h=4	kotak=1679,112,276,24	nama=Pengguna mengajukan reservasi (UC-08)
+garis	id=P1	no=1	jenis=pesan	tipe=sinkron	dari=Pengguna	ke=ARS	nama=membuka halaman Ajukan Reservasi dari Detail Lapangan	y=167
+garis	id=P2	no=2	jenis=pesan	tipe=sinkron	dari=Pengguna	ke=ARS	nama=memilih tanggal	y=197
+garis	id=P3	no=3	jenis=pesan	tipe=sinkron	dari=ARS	ke=BVM	nama=muatSlotTerisi(lapanganId, tanggal)	y=226
+garis	id=P4	no=4	jenis=pesan	tipe=sinkron	dari=BVM	ke=BR	nama=ambilSlotTerisi(lapanganId, tanggal)	y=255
+garis	id=P5	no=5	jenis=pesan	tipe=sinkron	dari=BR	ke=DB	nama=collection("slotBooking").where(lapanganId == lapanganId, tanggal == tanggal).get()	y=285
+garis	id=P6	no=6	jenis=pesan	tipe=balik	dari=DB	ke=BR	nama=dokumen slot	y=314
+garis	id=P7	no=7	jenis=pesan	tipe=balik	dari=BR	ke=BVM	nama=Set<int> (jam terisi)	y=343
+garis	id=P8	no=8	jenis=pesan	tipe=diri	dari=BVM	ke=BVM	nama=notifyListeners()	y=373	y2=387	sx=1225
+bentuk	id=CAT1	jenis=catatan	x=1184	y=401	w=462	h=56	nama=AjukanReservasiScreen mendengarkan BookingViewModel lewat Provider.\nnotifyListeners() (warisan ChangeNotifier) membuat\nAjukanReservasiScreen membangun ulang tampilannya.
+garis	id=P9	no=9	jenis=pesan	tipe=balik	dari=ARS	ke=Pengguna	nama=pilihan jam (jam terisi ditandai penuh)	y=484
+garis	id=P10	no=10	jenis=pesan	tipe=sinkron	dari=Pengguna	ke=ARS	nama=memilih durasi dan jam mulai	y=513
+garis	id=P11	no=11	jenis=pesan	tipe=sinkron	dari=ARS	ke=BVM	nama=hitungRincian(lapangan, daftarJam)	y=542
+garis	id=P12	no=12	jenis=pesan	tipe=balik	dari=BVM	ke=ARS	nama=RincianHarga	y=572
+garis	id=P13	no=13	jenis=pesan	tipe=balik	dari=ARS	ke=Pengguna	nama=estimasi total "dibayar di lokasi"	y=601
+garis	id=P14	no=14	jenis=pesan	tipe=sinkron	dari=Pengguna	ke=ARS	nama=menekan Ajukan Reservasi	y=630
+garis	id=P15	no=15	jenis=pesan	tipe=sinkron	dari=ARS	ke=BVM	nama=ajukanReservasi(lapanganId, namaLapangan, pemilikId, userId, namaUser, tanggal, jamMulai, jamSelesai, totalHarga, produkTambahan)	y=660
+garis	id=P16	no=16	jenis=pesan	tipe=sinkron	dari=BVM	ke=BR	nama=ajukanReservasi(lapanganId, namaLapangan, pemilikId, userId, namaUser, tanggal, jamMulai, jamSelesai, totalHarga, produkTambahan)	y=689
+garis	id=P17	no=17	jenis=pesan	tipe=sinkron	dari=BR	ke=DB	nama=runTransaction()	y=718
+bentuk	id=CAT2	jenis=catatan	x=2453	y=733	w=265	h=41	nama=transaction.get() setiap kunci slot\nslotBooking/{lapanganId}_{tanggal}_{jam}
+garis	id=P18	no=18	jenis=pesan	tipe=balik	dari=DB	ke=BR	nama=transaksi dibatalkan	y=833	grup=GRUP1:0
+garis	id=P19	no=19	jenis=pesan	tipe=balik	dari=BR	ke=BVM	nama=Exception("Slot sudah dipesan")	y=862	grup=GRUP1:0
+garis	id=P20	no=20	jenis=pesan	tipe=balik	dari=BVM	ke=ARS	nama=null (pesanError terisi)	y=891	grup=GRUP1:0
+garis	id=P21	no=21	jenis=pesan	tipe=balik	dari=ARS	ke=Pengguna	nama="Slot sudah dipesan"	y=921	grup=GRUP1:0
+bentuk	id=CAT3	jenis=catatan	x=2453	y=957	w=371	h=56	nama=dalam transaksi yang sama: booking (status MENUNGGU),\nkunci slotBooking untuk setiap jam, dan\nnotifikasi BOOKING_BARU untuk mitra
+garis	id=P22	no=22	jenis=pesan	tipe=balik	dari=DB	ke=BR	nama=transaksi berhasil	y=1039	grup=GRUP1:1
+garis	id=P23	no=23	jenis=pesan	tipe=balik	dari=BR	ke=BVM	nama=BookingModel	y=1069	grup=GRUP1:1
+garis	id=P24	no=24	jenis=pesan	tipe=balik	dari=BVM	ke=ARS	nama=BookingModel	y=1098	grup=GRUP1:1
+garis	id=P25	no=25	jenis=pesan	tipe=balik	dari=ARS	ke=Pengguna	nama="Reservasi berhasil diajukan."	y=1127	grup=GRUP1:1
+bentuk	id=PIS2	jenis=pemisah	x=11	y=1173	w=3836	h=4	kotak=1617,1162,337,24	nama=Mitra menerima notifikasi dan menanggapi (UC-20)
+garis	id=P26	no=26	jenis=pesan	tipe=sinkron	dari=Mitra	ke=NS	nama=membuka halaman Notifikasi	y=1218
+garis	id=P27	no=27	jenis=pesan	tipe=sinkron	dari=NS	ke=NVM	nama=streamNotifikasi()	y=1247
+garis	id=P28	no=28	jenis=pesan	tipe=sinkron	dari=NVM	ke=NR	nama=streamNotifikasi(userId)	y=1277
+garis	id=P29	no=29	jenis=pesan	tipe=sinkron	dari=NR	ke=DB	nama=collection("notifikasi").where(untukUserId == userId).snapshots()	y=1306
+garis	id=P30	no=30	jenis=pesan	tipe=balik	dari=DB	ke=NR	nama=notifikasi BOOKING_BARU (real-time)	y=1335
+garis	id=P31	no=31	jenis=pesan	tipe=balik	dari=NR	ke=NVM	nama=Stream<List<NotifikasiModel>>	y=1365
+garis	id=P32	no=32	jenis=pesan	tipe=balik	dari=NVM	ke=NS	nama=Stream<List<NotifikasiModel>>	y=1394
+garis	id=P33	no=33	jenis=pesan	tipe=balik	dari=NS	ke=Mitra	nama=daftar notifikasi	y=1423
+garis	id=P34	no=34	jenis=pesan	tipe=sinkron	dari=Mitra	ke=NS	nama=menekan notifikasi BOOKING_BARU	y=1452
+garis	id=P35	no=35	jenis=pesan	tipe=sinkron	dari=NS	ke=NVM	nama=tandaiSudahDibaca(notifikasiId)	y=1482
+garis	id=P36	no=36	jenis=pesan	tipe=sinkron	dari=NVM	ke=NR	nama=tandaiSudahDibaca(notifikasiId)	y=1511
+garis	id=P37	no=37	jenis=pesan	tipe=sinkron	dari=NR	ke=DB	nama=collection("notifikasi").doc(notifikasiId).update(sudahDibaca: true)	y=1540
+garis	id=P38	no=38	jenis=pesan	tipe=buat	dari=NS	ke=DMS	nama=DashboardMitraScreen()	y=1570
+garis	id=P39	no=39	jenis=pesan	tipe=sinkron	dari=DMS	ke=DMVM	nama=streamBookingMasuk()	y=1601
+garis	id=P40	no=40	jenis=pesan	tipe=sinkron	dari=DMVM	ke=BR	nama=streamBookingMasuk(pemilikId)	y=1631
+garis	id=P41	no=41	jenis=pesan	tipe=sinkron	dari=BR	ke=DB	nama=collection("booking").where(pemilikId == pemilikId).snapshots()	y=1660
+garis	id=P42	no=42	jenis=pesan	tipe=balik	dari=DB	ke=BR	nama=dokumen booking (real-time)	y=1689
+garis	id=P43	no=43	jenis=pesan	tipe=balik	dari=BR	ke=DMVM	nama=Stream<List<BookingModel>>	y=1719
+garis	id=P44	no=44	jenis=pesan	tipe=balik	dari=DMVM	ke=DMS	nama=Stream<List<BookingModel>>	y=1748
+garis	id=P45	no=45	jenis=pesan	tipe=balik	dari=DMS	ke=Mitra	nama=daftar Booking Masuk	y=1777
+garis	id=P46	no=46	jenis=pesan	tipe=sinkron	dari=Mitra	ke=DMS	nama=menekan Konfirmasi	y=1839	grup=GRUP2:0
+garis	id=P47	no=47	jenis=pesan	tipe=sinkron	dari=DMS	ke=DMVM	nama=konfirmasiBooking(booking)	y=1869	grup=GRUP2:0
+garis	id=P48	no=48	jenis=pesan	tipe=sinkron	dari=DMVM	ke=BR	nama=konfirmasiBooking(booking)	y=1898	grup=GRUP2:0
+garis	id=P49	no=49	jenis=pesan	tipe=sinkron	dari=BR	ke=DB	nama=runTransaction()	y=1927	grup=GRUP2:0
+bentuk	id=CAT4	jenis=catatan	x=2453	y=1942	w=334	h=56	nama=memastikan status masih MENUNGGU, lalu\nstatus DIKONFIRMASI dan\nnotifikasi BOOKING_DIKONFIRMASI untuk penyewa
+garis	id=P50	no=50	jenis=pesan	tipe=balik	dari=DB	ke=BR	nama=transaksi berhasil	y=2024	grup=GRUP2:0
+garis	id=P51	no=51	jenis=pesan	tipe=balik	dari=BR	ke=DMVM	nama=selesai	y=2054	grup=GRUP2:0
+garis	id=P52	no=52	jenis=pesan	tipe=balik	dari=DMVM	ke=DMS	nama=null (berhasil)	y=2083	grup=GRUP2:0
+garis	id=P53	no=53	jenis=pesan	tipe=balik	dari=DMS	ke=Mitra	nama="Booking dikonfirmasi."	y=2112	grup=GRUP2:0
+garis	id=P54	no=54	jenis=pesan	tipe=sinkron	dari=Mitra	ke=DMS	nama=menekan Tolak	y=2163	grup=GRUP2:1
+garis	id=P55	no=55	jenis=pesan	tipe=sinkron	dari=DMS	ke=DMVM	nama=tolakBooking(booking)	y=2193	grup=GRUP2:1
+garis	id=P56	no=56	jenis=pesan	tipe=sinkron	dari=DMVM	ke=BR	nama=tolakBooking(booking)	y=2222	grup=GRUP2:1
+garis	id=P57	no=57	jenis=pesan	tipe=sinkron	dari=BR	ke=DB	nama=runTransaction()	y=2251	grup=GRUP2:1
+bentuk	id=CAT5	jenis=catatan	x=2453	y=2265	w=307	h=56	nama=memastikan status masih MENUNGGU, lalu\nstatus DITOLAK, kunci slotBooking dihapus, dan\nnotifikasi BOOKING_DITOLAK untuk penyewa
+garis	id=P58	no=58	jenis=pesan	tipe=balik	dari=DB	ke=BR	nama=transaksi berhasil	y=2348	grup=GRUP2:1
+garis	id=P59	no=59	jenis=pesan	tipe=balik	dari=BR	ke=DMVM	nama=selesai	y=2377	grup=GRUP2:1
+garis	id=P60	no=60	jenis=pesan	tipe=balik	dari=DMVM	ke=DMS	nama=null (berhasil)	y=2407	grup=GRUP2:1
+garis	id=P61	no=61	jenis=pesan	tipe=balik	dari=DMS	ke=Mitra	nama="Booking ditolak."	y=2436	grup=GRUP2:1

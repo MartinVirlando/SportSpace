@@ -1,0 +1,1 @@
+<plugin id="acuan.sportspace" name="Diagram Sport Space" description="Membuat diagram UML Sport Space dari data/*.tsv" provider="Tim Sport Space" class="BuatDiagram"><runtime/></plugin>

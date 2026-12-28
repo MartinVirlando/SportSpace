@@ -50,12 +50,11 @@ opt memilih chip olahraga
   end note
 end
 
-Pemohon -> CRS: menekan Gabung pada sebuah aktivitas
-CRS -> AVM: kirimPermintaanGabung(aktivitas, userId, namaUser)
-alt aktivitas buatan sendiri atau sudah menjadi peserta
-  AVM --> CRS: pesan kesalahan
-  CRS --> Pemohon: "Tidak bisa gabung ke aktivitas buatan sendiri." atau "Kamu sudah jadi peserta aktivitas ini."
+alt aktivitas sendiri atau sudah menjadi peserta
+  CRS --> Pemohon: aktivitas tanpa tombol Gabung
 else boleh bergabung
+  Pemohon -> CRS: menekan Gabung pada sebuah aktivitas
+  CRS -> AVM: kirimPermintaanGabung(aktivitas, userId, namaUser)
   AVM -> AR: kirimPermintaanGabung(aktivitasId, pembuatId, userId, namaUser)
   AR -> DB: batch().commit()
   note right of DB

@@ -28,7 +28,7 @@ digraph FC2 {
   D3 [shape=diamond, fontsize=10, label="Ingin melihat\npeta?"];
   y_D3 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Ya"];
   t_D3 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Tidak"];
-  I3 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Membuka tab Peta"];
+  I3 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Membuka tab Map"];
   O3 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan marker\nlapangan di peta"];
   I4 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Mengetuk marker lalu\nmenekan \"Lihat\""];
   I5 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Memilih satu lapangan"];

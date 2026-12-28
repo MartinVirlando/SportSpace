@@ -1,0 +1,152 @@
+diagram	jenis=ClassDiagram	nama=Gambar 3.7 (b) Class Diagram Sport Space - MVVM	berkas=3.7b-class-mvvm
+bentuk	id=ChangeNotifier	jenis=kelas	x=1982	y=154	w=146	h=65	nama=ChangeNotifier	stereotip=Flutter
+anggota	kelas=ChangeNotifier	isi=+ notifyListeners(): void
+bentuk	id=HomeScreen	jenis=kelas	x=801	y=154	w=231	h=65	nama=HomeScreen	stereotip=View
+anggota	kelas=HomeScreen	isi=+ build(context: BuildContext): Widget
+bentuk	id=CariRekanScreen	jenis=kelas	x=934	y=8	w=231	h=65	nama=CariRekanScreen	stereotip=View
+anggota	kelas=CariRekanScreen	isi=+ build(context: BuildContext): Widget
+bentuk	id=DetailAktivitasScreen	jenis=kelas	x=1637	y=154	w=231	h=65	nama=DetailAktivitasScreen	stereotip=View
+anggota	kelas=DetailAktivitasScreen	isi=+ build(context: BuildContext): Widget
+bentuk	id=AjukanReservasiScreen	jenis=kelas	x=3540	y=154	w=231	h=65	nama=AjukanReservasiScreen	stereotip=View
+anggota	kelas=AjukanReservasiScreen	isi=+ build(context: BuildContext): Widget
+bentuk	id=DashboardMitraScreen	jenis=kelas	x=2423	y=154	w=231	h=65	nama=DashboardMitraScreen	stereotip=View
+anggota	kelas=DashboardMitraScreen	isi=+ build(context: BuildContext): Widget
+bentuk	id=NotifikasiScreen	jenis=kelas	x=2165	y=8	w=231	h=65	nama=NotifikasiScreen	stereotip=View
+anggota	kelas=NotifikasiScreen	isi=+ build(context: BuildContext): Widget
+bentuk	id=HomeViewModel	jenis=kelas	x=707	y=300	w=419	h=226	nama=HomeViewModel	stereotip=ViewModel
+anggota	kelas=HomeViewModel	isi=- _repository: LapanganRepository
+anggota	kelas=HomeViewModel	isi=- _locationService: LocationService
+anggota	kelas=HomeViewModel	isi=- _kondisi: KondisiHome
+anggota	kelas=HomeViewModel	isi=- _pesanError: String
+anggota	kelas=HomeViewModel	isi=- _semuaLapangan: List<LapanganModel>
+anggota	kelas=HomeViewModel	isi=- _filterOlahraga: String
+anggota	kelas=HomeViewModel	isi=- _kataKunci: String
+anggota	kelas=HomeViewModel	isi=+ muatLapangan(latDefault: double, lonDefault: double): Future<void>
+anggota	kelas=HomeViewModel	isi=+ ubahFilterOlahraga(kode: String): void
+anggota	kelas=HomeViewModel	isi=+ ubahKataKunci(kunci: String): void
+anggota	kelas=HomeViewModel	isi=+ bukaPengaturanLokasi(): Future<void>
+bentuk	id=AktivitasViewModel	jenis=kelas	x=8	y=345	w=660	h=135	nama=AktivitasViewModel	stereotip=ViewModel
+anggota	kelas=AktivitasViewModel	isi=- _repository: AktivitasRepository
+anggota	kelas=AktivitasViewModel	isi=- _filterOlahraga: String
+anggota	kelas=AktivitasViewModel	isi=+ ubahFilterOlahraga(kode: String): void
+anggota	kelas=AktivitasViewModel	isi=+ streamAktivitas(): Stream<List<AktivitasBermainModel>>
+anggota	kelas=AktivitasViewModel	isi=+ kirimPermintaanGabung(aktivitas: AktivitasBermainModel, userId: String, namaUser: String): Future<String?>
+bentuk	id=DetailAktivitasViewModel	jenis=kelas	x=1431	y=300	w=643	h=226	nama=DetailAktivitasViewModel	stereotip=ViewModel
+anggota	kelas=DetailAktivitasViewModel	isi=- _repository: AktivitasRepository
+anggota	kelas=DetailAktivitasViewModel	isi=- _sedangProses: bool
+anggota	kelas=DetailAktivitasViewModel	isi=- _pesanError: String
+anggota	kelas=DetailAktivitasViewModel	isi=+ aktivitasId: String
+anggota	kelas=DetailAktivitasViewModel	isi=+ streamAktivitas(): Stream<AktivitasBermainModel>
+anggota	kelas=DetailAktivitasViewModel	isi=+ streamPermintaan(): Stream<List<PermintaanGabungModel>>
+anggota	kelas=DetailAktivitasViewModel	isi=+ kirimPermintaanGabung(aktivitas: AktivitasBermainModel, userId: String, namaUser: String): Future<bool>
+anggota	kelas=DetailAktivitasViewModel	isi=+ terimaPermintaan(userId: String, namaUser: String): Future<String?>
+anggota	kelas=DetailAktivitasViewModel	isi=+ tolakPermintaan(userId: String, namaUser: String, namaLapangan: String): Future<String?>
+anggota	kelas=DetailAktivitasViewModel	isi=+ batalkanKeikutsertaan(userId: String, namaUser: String): Future<String?>
+anggota	kelas=DetailAktivitasViewModel	isi=+ batalkanAktivitas(aktivitas: AktivitasBermainModel): Future<String?>
+bentuk	id=BookingViewModel	jenis=kelas	x=2902	y=323	w=1506	h=180	nama=BookingViewModel	stereotip=ViewModel
+anggota	kelas=BookingViewModel	isi=- _repository: BookingRepository
+anggota	kelas=BookingViewModel	isi=- _kondisiSlot: KondisiSlot
+anggota	kelas=BookingViewModel	isi=- _slotTerisi: Set<int>
+anggota	kelas=BookingViewModel	isi=- _sedangProses: bool
+anggota	kelas=BookingViewModel	isi=- _pesanError: String
+anggota	kelas=BookingViewModel	isi=+ muatSlotTerisi(lapanganId: String, tanggal: String): Future<void>
+anggota	kelas=BookingViewModel	isi=+ hitungRincian(lapangan: LapanganModel, daftarJam: List<int>): RincianHarga
+anggota	kelas=BookingViewModel	isi=+ ajukanReservasi(lapanganId: String, namaLapangan: String, pemilikId: String, userId: String, namaUser: String, tanggal: String, jamMulai: String, jamSelesai: String, totalHarga: int, produkTambahan: List<ProdukPesananModel>): Future<BookingModel?>
+bentuk	id=DashboardMitraViewModel	jenis=kelas	x=2487	y=331	w=378	h=165	nama=DashboardMitraViewModel	stereotip=ViewModel
+anggota	kelas=DashboardMitraViewModel	isi=- _lapanganRepository: LapanganRepository
+anggota	kelas=DashboardMitraViewModel	isi=- _bookingRepository: BookingRepository
+anggota	kelas=DashboardMitraViewModel	isi=+ pemilikId: String
+anggota	kelas=DashboardMitraViewModel	isi=+ streamLapanganMitra(): Stream<List<LapanganModel>>
+anggota	kelas=DashboardMitraViewModel	isi=+ streamBookingMasuk(): Stream<List<BookingModel>>
+anggota	kelas=DashboardMitraViewModel	isi=+ konfirmasiBooking(booking: BookingModel): Future<String?>
+anggota	kelas=DashboardMitraViewModel	isi=+ tolakBooking(booking: BookingModel): Future<String?>
+bentuk	id=NotifikasiViewModel	jenis=kelas	x=2113	y=353	w=334	h=120	nama=NotifikasiViewModel	stereotip=ViewModel
+anggota	kelas=NotifikasiViewModel	isi=- _repository: NotifikasiRepository
+anggota	kelas=NotifikasiViewModel	isi=+ userId: String
+anggota	kelas=NotifikasiViewModel	isi=+ streamNotifikasi(): Stream<List<NotifikasiModel>>
+anggota	kelas=NotifikasiViewModel	isi=+ tandaiSudahDibaca(notifikasiId: String): Future<void>
+bentuk	id=LapanganRepository	jenis=kelas	x=1667	y=624	w=448	h=150	nama=LapanganRepository	stereotip=Repository
+anggota	kelas=LapanganRepository	isi=- _db: FirebaseFirestore
+anggota	kelas=LapanganRepository	isi=+ ambilSemuaLapangan(): Future<List<LapanganModel>>
+anggota	kelas=LapanganRepository	isi=+ ambilSatuLapangan(lapanganId: String): Future<LapanganModel>
+anggota	kelas=LapanganRepository	isi=+ streamLapanganMitra(pemilikId: String): Stream<List<LapanganModel>>
+anggota	kelas=LapanganRepository	isi=+ tambahLapangan(): Future<LapanganModel>
+anggota	kelas=LapanganRepository	isi=+ perbaruiLapangan(): Future<void>
+bentuk	id=AktivitasRepository	jenis=kelas	x=963	y=593	w=665	h=211	nama=AktivitasRepository	stereotip=Repository
+anggota	kelas=AktivitasRepository	isi=- _db: FirebaseFirestore
+anggota	kelas=AktivitasRepository	isi=+ streamAktivitasTerbuka(olahraga: String): Stream<List<AktivitasBermainModel>>
+anggota	kelas=AktivitasRepository	isi=+ streamDetailAktivitas(aktivitasId: String): Stream<AktivitasBermainModel>
+anggota	kelas=AktivitasRepository	isi=+ streamPermintaan(aktivitasId: String): Stream<List<PermintaanGabungModel>>
+anggota	kelas=AktivitasRepository	isi=+ buatAktivitas(): Future<AktivitasBermainModel>
+anggota	kelas=AktivitasRepository	isi=+ kirimPermintaanGabung(aktivitasId: String, pembuatId: String, userId: String, namaUser: String): Future<void>
+anggota	kelas=AktivitasRepository	isi=+ terimaPermintaan(aktivitasId: String, userId: String, namaUser: String): Future<void>
+anggota	kelas=AktivitasRepository	isi=+ tolakPermintaan(aktivitasId: String, userId: String, namaUser: String, namaLapangan: String): Future<void>
+anggota	kelas=AktivitasRepository	isi=+ batalkanKeikutsertaan(aktivitasId: String, userId: String, namaUser: String): Future<void>
+anggota	kelas=AktivitasRepository	isi=+ batalkanAktivitas(aktivitas: AktivitasBermainModel): Future<void>
+bentuk	id=BookingRepository	jenis=kelas	x=2585	y=601	w=1499	h=196	nama=BookingRepository	stereotip=Repository
+anggota	kelas=BookingRepository	isi=- _db: FirebaseFirestore
+anggota	kelas=BookingRepository	isi=+ ambilSlotTerisi(lapanganId: String, tanggal: String): Future<Set<int>>
+anggota	kelas=BookingRepository	isi=+ ajukanReservasi(lapanganId: String, namaLapangan: String, pemilikId: String, userId: String, namaUser: String, tanggal: String, jamMulai: String, jamSelesai: String, totalHarga: int, produkTambahan: List<ProdukPesananModel>): Future<BookingModel>
+anggota	kelas=BookingRepository	isi=+ streamBookingMasuk(pemilikId: String): Stream<List<BookingModel>>
+anggota	kelas=BookingRepository	isi=+ konfirmasiBooking(booking: BookingModel): Future<void>
+anggota	kelas=BookingRepository	isi=+ tolakBooking(booking: BookingModel): Future<void>
+anggota	kelas=BookingRepository	isi=+ batalkanBooking(booking: BookingModel): Future<void>
+anggota	kelas=BookingRepository	isi=+ streamRiwayatBooking(userId: String): Stream<List<BookingModel>>
+anggota	kelas=BookingRepository	isi=+ tandaiBookingSelesai(bookingId: String): Future<void>
+bentuk	id=NotifikasiRepository	jenis=kelas	x=2153	y=646	w=393	h=104	nama=NotifikasiRepository	stereotip=Repository
+anggota	kelas=NotifikasiRepository	isi=- _db: FirebaseFirestore
+anggota	kelas=NotifikasiRepository	isi=+ streamNotifikasi(userId: String): Stream<List<NotifikasiModel>>
+anggota	kelas=NotifikasiRepository	isi=+ tandaiSudahDibaca(notifikasiId: String): Future<void>
+bentuk	id=LocationService	jenis=kelas	x=675	y=658	w=250	h=81	nama=LocationService	stereotip=Service
+anggota	kelas=LocationService	isi=+ ambilPosisi(): Future<HasilLokasi>
+anggota	kelas=LocationService	isi=+ bukaPengaturanLokasi(): Future<void>
+bentuk	id=HasilLokasi	jenis=kelas	x=730	y=893	w=139	h=81	nama=HasilLokasi
+anggota	kelas=HasilLokasi	isi=+ status: StatusLokasi
+anggota	kelas=HasilLokasi	isi=+ latitude: double
+anggota	kelas=HasilLokasi	isi=+ longitude: double
+bentuk	id=FirebaseFirestore	jenis=kelas	x=1983	y=886	w=278	h=96	nama=FirebaseFirestore	stereotip=Firebase
+anggota	kelas=FirebaseFirestore	isi=+ collection(path: String): CollectionReference
+anggota	kelas=FirebaseFirestore	isi=+ runTransaction(aksi: Function): Future
+anggota	kelas=FirebaseFirestore	isi=+ batch(): WriteBatch
+bentuk	id=LapanganModel	jenis=kelas	x=1836	y=912	w=110	h=41	nama=LapanganModel	stereotip=Model	ringkas=1
+bentuk	id=AktivitasBermainModel	jenis=kelas	x=1118	y=912	w=167	h=41	nama=AktivitasBermainModel	stereotip=Model	ringkas=1
+bentuk	id=PermintaanGabungModel	jenis=kelas	x=1306	y=912	w=167	h=41	nama=PermintaanGabungModel	stereotip=Model	ringkas=1
+bentuk	id=BookingModel	jenis=kelas	x=3283	y=912	w=102	h=41	nama=BookingModel	stereotip=Model	ringkas=1
+bentuk	id=NotifikasiModel	jenis=kelas	x=2288	y=912	w=124	h=41	nama=NotifikasiModel	stereotip=Model	ringkas=1
+bentuk	id=CATATAN	jenis=catatan	x=1153	y=385	w=251	h=57	nama=muatLapangan() memanggil fungsi\nhitungJarakHaversine() di\ncore/utils/haversine.dart (UC-05)
+garis	jenis=dependensi	dari=HomeScreen	ke=HomeViewModel	stereotip=use	titik=916,219;916,300	lengkung=0	label=934,260
+garis	jenis=dependensi	dari=CariRekanScreen	ke=AktivitasViewModel	stereotip=use	titik=949,73;858,106;769,143;682,188;598,236;516,288;431,345	lengkung=1	label=764,187
+garis	jenis=dependensi	dari=DetailAktivitasScreen	ke=DetailAktivitasViewModel	stereotip=use	titik=1752,219;1752,300	lengkung=0	label=1770,260
+garis	jenis=dependensi	dari=AjukanReservasiScreen	ke=BookingViewModel	stereotip=use	titik=3655,219;3655,323	lengkung=0	label=3673,260
+garis	jenis=dependensi	dari=DashboardMitraScreen	ke=DashboardMitraViewModel	stereotip=use	titik=2558,219;2625,331	lengkung=0	label=2604,260
+garis	jenis=dependensi	dari=NotifikasiScreen	ke=NotifikasiViewModel	stereotip=use	titik=2280,73;2280,353	lengkung=0	label=2298,187
+garis	jenis=dependensi	dari=CariRekanScreen	ke=DetailAktivitasScreen	stereotip=navigate	titik=1165,65;1637,162	lengkung=0	label=1452,114
+garis	jenis=dependensi	dari=NotifikasiScreen	ke=DetailAktivitasScreen	stereotip=navigate	titik=2165,73;1867,154	lengkung=0	label=2062,114
+garis	jenis=dependensi	dari=NotifikasiScreen	ke=DashboardMitraScreen	stereotip=navigate	titik=2337,73;2483,154	lengkung=0	label=2447,114
+garis	jenis=generalisasi	dari=ChangeNotifier	ke=HomeViewModel	titik=1982,203;1858,223;1753,234;1647,240;1542,243;1436,247;1331,259;1228,279;1126,307	lengkung=1
+garis	jenis=generalisasi	dari=ChangeNotifier	ke=AktivitasViewModel	titik=1982,204;1819,226;1675,235;1531,236;1387,233;1243,230;1099,234;956,246;813,267;674,304;536,345	lengkung=1
+garis	jenis=generalisasi	dari=ChangeNotifier	ke=DetailAktivitasViewModel	titik=2012,219;1903,300	lengkung=0
+garis	jenis=generalisasi	dari=ChangeNotifier	ke=BookingViewModel	titik=2128,202;2257,222;2366,232;2476,238;2586,247;2695,260;2804,274;2913,290;3022,306;3131,323	lengkung=1
+garis	jenis=generalisasi	dari=ChangeNotifier	ke=DashboardMitraViewModel	titik=2128,202;2246,230;2344,257;2440,290;2534,331	lengkung=1
+garis	jenis=generalisasi	dari=ChangeNotifier	ke=NotifikasiViewModel	titik=2087,219;2221,353	lengkung=0
+garis	jenis=asosiasiArah	dari=HomeViewModel	ke=LapanganRepository	mulA=1	mulB=1	titik=1126,519;1225,546;1327,559;1430,562;1533,569;1634,589;1737,624	lengkung=1	labelA=1138,510	labelB=1713,600
+garis	jenis=asosiasiArah	dari=HomeViewModel	ke=LocationService	mulA=1	mulB=1	titik=870,526;816,658	lengkung=0	labelA=853,538	labelB=809,637
+garis	jenis=asosiasiArah	dari=AktivitasViewModel	ke=AktivitasRepository	mulA=0..*	mulB=1	titik=540,480;623,507;706,531;790,553;874,574;963,598	lengkung=1	labelA=553,500	labelB=954,580
+garis	jenis=asosiasiArah	dari=DetailAktivitasViewModel	ke=AktivitasRepository	mulA=0..*	mulB=1	titik=1572,526;1464,593	lengkung=0	labelA=1555,556	labelB=1458,578
+garis	jenis=asosiasiArah	dari=BookingViewModel	ke=BookingRepository	mulA=0..*	mulB=1	titik=3554,503;3444,601	lengkung=0	labelA=3548,533	labelB=3442,581
+garis	jenis=asosiasiArah	dari=DashboardMitraViewModel	ke=LapanganRepository	mulA=0..*	mulB=1	titik=2537,496;2444,534;2347,556;2247,568;2149,588;2050,624	lengkung=1	labelA=2518,522	labelB=2058,604
+garis	jenis=asosiasiArah	dari=DashboardMitraViewModel	ke=BookingRepository	mulA=0..*	mulB=1	titik=2821,496;2899,533;2978,567;3063,601	lengkung=1	labelA=2826,516	labelB=3036,577
+garis	jenis=asosiasiArah	dari=NotifikasiViewModel	ke=NotifikasiRepository	mulA=0..*	mulB=1	titik=2295,473;2337,646	lengkung=0	labelA=2281,493	labelB=2319,631
+garis	jenis=asosiasiArah	dari=LapanganRepository	ke=FirebaseFirestore	mulA=0..*	mulB=1	titik=1966,774;2080,886	lengkung=0	labelA=1959,792	labelB=2065,852
+garis	jenis=asosiasiArah	dari=AktivitasRepository	ke=FirebaseFirestore	mulA=0..*	mulB=1	titik=1628,800;1714,814;1800,815;1885,822;1966,844;2046,886	lengkung=1	labelA=1646,789	labelB=2027,858
+garis	jenis=asosiasiArah	dari=BookingRepository	ke=FirebaseFirestore	mulA=0..*	mulB=1	titik=2622,796;2520,811;2417,825;2316,845;2215,886	lengkung=1	labelA=2568,818	labelB=2244,858
+garis	jenis=asosiasiArah	dari=NotifikasiRepository	ke=FirebaseFirestore	mulA=0..*	mulB=1	titik=2301,751;2170,886	lengkung=0	labelA=2268,759	labelB=2167,866
+garis	jenis=dependensi	dari=LocationService	ke=HasilLokasi	stereotip=create	titik=800,739;800,893	lengkung=0	label=824,846
+garis	jenis=dependensi	dari=LapanganRepository	ke=LapanganModel	stereotip=create	titik=1891,774;1891,912	lengkung=0	label=1916,846
+garis	jenis=dependensi	dari=AktivitasRepository	ke=AktivitasBermainModel	stereotip=create	titik=1253,804;1209,912	lengkung=0	label=1261,846
+garis	jenis=dependensi	dari=AktivitasRepository	ke=PermintaanGabungModel	stereotip=create	titik=1338,804;1381,912	lengkung=0	label=1381,846
+garis	jenis=dependensi	dari=AktivitasRepository	ke=NotifikasiModel	stereotip=create	titik=1628,800;1729,817;1830,825;1931,826;2032,827;2132,840;2230,867;2326,912	lengkung=1	label=2203,846
+garis	jenis=dependensi	dari=BookingRepository	ke=BookingModel	stereotip=create	titik=3334,796;3334,912	lengkung=0	label=3359,846
+garis	jenis=dependensi	dari=BookingRepository	ke=NotifikasiModel	stereotip=create	titik=2924,796;2398,912	lengkung=0	label=2749,846
+garis	jenis=dependensi	dari=NotifikasiRepository	ke=NotifikasiModel	stereotip=create	titik=2350,751;2350,912	lengkung=0	label=2374,846
+garis	jenis=jangkar	dari=HomeViewModel	ke=CATATAN	titik=1126,413;1153,413

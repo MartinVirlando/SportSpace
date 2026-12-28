@@ -1,0 +1,35 @@
+diagram	jenis=InteractionDiagram	nama=Gambar 3.8 Sequence Diagram Use Case Mencari Lapangan Terdekat	berkas=sd1-mencari-lapangan
+bentuk	id=Pengguna	jenis=aktorSeq	cx=53	y=12	h=1139	nama=Pengguna
+bentuk	id=HS	jenis=lifeline	cx=356	x=308	y=61	w=96	hKepala=31	h=1090	nama=:HomeScreen	kelas=HomeScreen
+bentuk	id=HVM	jenis=lifeline	cx=595	x=535	y=61	w=119	hKepala=31	h=1090	nama=:HomeViewModel	kelas=HomeViewModel
+bentuk	id=LS	jenis=lifeline	cx=953	x=897	y=61	w=113	hKepala=31	h=1090	nama=:LocationService	kelas=LocationService
+bentuk	id=LR	jenis=lifeline	cx=1280	x=1209	y=61	w=141	hKepala=31	h=1090	nama=:LapanganRepository	kelas=LapanganRepository
+bentuk	id=DB	jenis=lifeline	cx=1469	x=1408	y=61	w=123	hKepala=31	h=1090	nama=:FirebaseFirestore	kelas=FirebaseFirestore
+bentuk	id=GRUP1	jenis=fragmen	op=opt	x=25	y=193	w=946	h=87	bagian=GPS aktif dan izin lokasi belum diberikan|193
+bentuk	id=GRUP2	jenis=fragmen	op=alt	x=20	y=373	w=1467	h=763	bagian=lokasi tidak tersedia dan tanpa lokasi default|373;koordinat GPS atau lokasi default tersedia|543
+bentuk	id=GRUP3	jenis=fragmen	op=loop	x=561	y=685	w=339	h=72	bagian=untuk setiap lapangan|685
+bentuk	id=GRUP4	jenis=fragmen	op=opt	x=25	y=894	w=919	h=227	bagian=ingin menyaring|894
+garis	id=P1	no=1	jenis=pesan	tipe=sinkron	dari=Pengguna	ke=HS	nama=membuka tab Home	y=121
+garis	id=P2	no=2	jenis=pesan	tipe=sinkron	dari=HS	ke=HVM	nama=muatLapangan(latDefault, lonDefault)	y=151
+garis	id=P3	no=3	jenis=pesan	tipe=sinkron	dari=HVM	ke=LS	nama=ambilPosisi()	y=180
+garis	id=P4	no=4	jenis=pesan	tipe=sinkron	dari=LS	ke=Pengguna	nama=meminta izin akses lokasi	y=242	grup=GRUP1:0
+garis	id=P5	no=5	jenis=pesan	tipe=balik	dari=Pengguna	ke=LS	nama=mengizinkan atau menolak	y=272	grup=GRUP1:0
+garis	id=P6	no=6	jenis=pesan	tipe=diri	dari=LS	ke=LS	nama=[GPS aktif dan izin diberikan] mengambil koordinat GPS	y=316	y2=331	sx=999
+garis	id=P7	no=7	jenis=pesan	tipe=balik	dari=LS	ke=HVM	nama=HasilLokasi	y=360
+garis	id=P8	no=8	jenis=pesan	tipe=diri	dari=HVM	ke=HVM	nama=notifyListeners()	y=422	y2=436	sx=641	grup=GRUP2:0
+bentuk	id=CAT1	jenis=catatan	x=600	y=451	w=386	h=56	nama=HomeScreen mendengarkan HomeViewModel lewat Provider.\nnotifyListeners() (warisan ChangeNotifier) membuat\nHomeScreen membangun ulang tampilannya.
+garis	id=P9	no=9	jenis=pesan	tipe=balik	dari=HS	ke=Pengguna	nama="Lokasi belum aktif" dan tombol Buka Pengaturan	y=533	grup=GRUP2:0
+garis	id=P10	no=10	jenis=pesan	tipe=sinkron	dari=HVM	ke=LR	nama=ambilSemuaLapangan()	y=584	grup=GRUP2:1
+garis	id=P11	no=11	jenis=pesan	tipe=sinkron	dari=LR	ke=DB	nama=collection("lapangan").get()	y=614	grup=GRUP2:1
+garis	id=P12	no=12	jenis=pesan	tipe=balik	dari=DB	ke=LR	nama=dokumen lapangan	y=643	grup=GRUP2:1
+garis	id=P13	no=13	jenis=pesan	tipe=balik	dari=LR	ke=HVM	nama=List<LapanganModel>	y=672	grup=GRUP2:1
+garis	id=P14	no=14	jenis=pesan	tipe=diri	dari=HVM	ke=HVM	nama=hitungJarakHaversine(lat, lon, latitude, longitude)	y=734	y2=749	sx=641	grup=GRUP3:0
+garis	id=P15	no=15	jenis=pesan	tipe=diri	dari=HVM	ke=HVM	nama=mengurutkan lapangan dari jarak terdekat	y=793	y2=808	sx=641	grup=GRUP2:1
+garis	id=P16	no=16	jenis=pesan	tipe=diri	dari=HVM	ke=HVM	nama=notifyListeners()	y=837	y2=851	sx=641	grup=GRUP2:1
+garis	id=P17	no=17	jenis=pesan	tipe=balik	dari=HS	ke=Pengguna	nama=daftar lapangan terurut beserta jaraknya	y=880	grup=GRUP2:1
+garis	id=P18	no=18	jenis=pesan	tipe=sinkron	dari=Pengguna	ke=HS	nama=memilih chip olahraga	y=943	grup=GRUP4:0
+garis	id=P19	no=19	jenis=pesan	tipe=sinkron	dari=HS	ke=HVM	nama=ubahFilterOlahraga(kode)	y=972	grup=GRUP4:0
+garis	id=P20	no=20	jenis=pesan	tipe=diri	dari=HVM	ke=HVM	nama=notifyListeners()	y=1001	y2=1015	sx=641	grup=GRUP4:0
+garis	id=P21	no=21	jenis=pesan	tipe=balik	dari=HS	ke=Pengguna	nama=lapangan yang cocok	y=1045	grup=GRUP4:0
+bentuk	id=CAT2	jenis=catatan	x=600	y=1059	w=320	h=56	nama=penyaringan dilakukan di klien, tanpa membaca\nFirestore lagi; kata kunci memakai pola yang sama\nlewat ubahKataKunci(kunci)
+bentuk	id=CAT3	jenis=catatan	x=540	y=1157	w=700	h=56	nama=Bila ambilSemuaLapangan() gagal, Repository melempar Exception berisi\npesan berbahasa Indonesia. HomeViewModel menyimpannya di pesanError,\nlalu HomeScreen menampilkan pesan dengan tombol Coba Lagi.

@@ -3,8 +3,7 @@
 // Kotak tebal = judul tahap; kotak biasa = isi tahap. Tanpa Mulai/Selesai dan tanpa keputusan
 // (kerangka berpikir, bukan alur program). M1-M3 muncul lagi di kotak solusi dan evaluasi (benang merah).
 // Sprint 1-5 berurutan ke bawah (Tabel 3.1). K15-K17 boleh bercabang karena pengukurannya terpisah.
-// PERHATIAN K6: "wawancara pengelola lapangan" dihapus 21 Des karena wawancara belum terkonfirmasi.
-// Bila wawancara sudah dilakukan (B5), baris kedua K6 menjadi "wawancara pengelola lapangan, dan data lapangan mitra".
+// K6: tanpa "wawancara pengelola lapangan"; wawancara tidak dilakukan (keputusan Galih 28 Des).
 // Istilah asing (State-of-the-Art, real-time, rating) ditulis tegak di diagram (kamus 1.2).
 digraph FC1 {
   graph [rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.28, fontname="Arial", bgcolor=white];

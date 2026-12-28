@@ -19,7 +19,8 @@ digraph AD2 {
     g_D1_B3 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[ingin menyaring]"];
     g_D1_B5 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[tidak menyaring]"];
     B3  [label="Memilih chip olahraga"];
-    B5  [label="Memilih aktivitas dan\nmenekan Gabung"];
+    B5  [label="Memilih satu aktivitas"];
+    B18 [label="Menekan Gabung"];
     B17 [label="Membuka notifikasi\nhasil permintaan"];
     F3  [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.15, fixedsize=true];
   }
@@ -31,8 +32,8 @@ digraph AD2 {
     B4  [label="Menampilkan aktivitas\nyang cocok"];
     D2  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
     g_D2_B6 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[aktivitas sendiri atau\nsudah menjadi peserta]"];
-    g_D2_B7 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[boleh bergabung]"];
-    B6  [label="Menampilkan pesan\npenolakan"];
+    g_D2_B18 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[boleh bergabung]"];
+    B6  [label="Menampilkan aktivitas\ntanpa tombol Gabung"];
     F1  [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.15, fixedsize=true];
     B7  [label="Menyimpan permintaan gabung\nberstatus MENUNGGU dan mengirim\nnotifikasi PERMINTAAN_GABUNG"];
     B8  [label="Menampilkan \"Permintaan\ngabung terkirim.\""];
@@ -80,7 +81,8 @@ digraph AD2 {
   B3 -> B4 -> M1;
   B5 -> D2;
   D2 -> g_D2_B6 [arrowhead=none]; g_D2_B6 -> B6;
-  D2 -> g_D2_B7 [arrowhead=none]; g_D2_B7 -> B7;
+  D2 -> g_D2_B18 [arrowhead=none]; g_D2_B18 -> B18;
+  B18 -> B7;
   B6 -> F1;
   B7 -> B8 -> B9;
 

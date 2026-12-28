@@ -1,0 +1,60 @@
+diagram	jenis=ActivityDiagram	nama=Activity Diagram Use Case Mengajukan Reservasi dan Menanggapi Reservasi	berkas=ad3-reservasi
+lajur	id=LAJUR	x=13	y=13	w=1074	h=1406	kolom=Pengguna|13|211;Sistem|211|914;Mitra|914|1087
+bentuk	id=N0	jenis=awal	x=122	y=73	w=18	h=18	lajur=0
+bentuk	id=R1	jenis=aksi	x=22	y=110	w=175	h=40	nama=Menekan "Ajukan Reservasi"\ndi Detail Lapangan mitra	lajur=0
+bentuk	id=R2	jenis=aksi	x=224	y=170	w=172	h=40	nama=Menampilkan form reservasi\ndan jam operasional	lajur=1
+bentuk	id=M1	jenis=merge	x=172	y=229	w=25	h=25	lajur=0
+bentuk	id=R3	jenis=aksi	x=62	y=274	w=105	h=40	nama=Memilih tanggal	lajur=0
+bentuk	id=M2	jenis=merge	x=390	y=334	w=25	h=25	lajur=1
+bentuk	id=R6	jenis=aksi	x=101	y=519	w=98	h=40	nama=Memilih durasi\ndan jam mulai	lajur=0
+bentuk	id=R7	jenis=aksi	x=224	y=578	w=165	h=40	nama=Menampilkan estimasi total\n"dibayar di lokasi"	lajur=1
+bentuk	id=R8	jenis=aksi	x=22	y=637	w=175	h=40	nama=Menekan "Ajukan Reservasi"	lajur=0
+bentuk	id=R9	jenis=aksi	x=225	y=708	w=168	h=40	nama=Memeriksa kunci slot setiap\njam yang dipilih	lajur=1
+bentuk	id=R17	jenis=aksi	x=51	y=1306	w=146	h=40	nama=Melihat status reservasi\ndi Riwayat Pemesanan	lajur=0
+bentuk	id=F1	jenis=akhir	x=114	y=1366	w=21	h=21	lajur=0
+bentuk	id=R4	jenis=aksi	x=304	y=379	w=196	h=40	nama=Menampilkan pilihan jam beserta\njam yang sudah penuh	lajur=1
+bentuk	id=D1	jenis=decision	x=390	y=438	w=25	h=25	lajur=1
+bentuk	id=R5	jenis=aksi	x=293	y=519	w=176	h=40	nama=Menampilkan "Tidak ada jam\ntersedia di tanggal ini."	lajur=1
+bentuk	id=D2	jenis=decision	x=421	y=778	w=25	h=25	lajur=1
+bentuk	id=nSlot	jenis=catatan	x=426	y=697	w=222	h=62	nama=Langkah "Memeriksa kunci slot" sampai\n"Membuat reservasi" dijalankan dalam\nsatu Firestore Transaction. Kunci slot:\nslotBooking/{lapanganId}_{tanggal}_{jam}	lajur=1
+bentuk	id=R10	jenis=aksi	x=614	y=865	w=121	h=40	nama=Menampilkan "Slot\nsudah dipesan"	lajur=1
+bentuk	id=R11	jenis=aksi	x=320	y=859	w=255	h=52	nama=Membuat reservasi berstatus MENUNGGU,\nmengunci slot, dan mengirim notifikasi\nBOOKING_BARU	lajur=1
+bentuk	id=R12	jenis=aksi	x=559	y=931	w=153	h=40	nama=Menampilkan "Reservasi\nberhasil diajukan."	lajur=1
+bentuk	id=R13	jenis=aksi	x=927	y=990	w=123	h=40	nama=Membuka notifikasi\nreservasi baru	lajur=2
+bentuk	id=R14	jenis=aksi	x=775	y=1049	w=126	h=40	nama=Menampilkan daftar\nBooking Masuk	lajur=1
+bentuk	id=D3	jenis=decision	x=944	y=1109	w=25	h=25	lajur=2
+bentuk	id=R15	jenis=aksi	x=224	y=1189	w=221	h=52	nama=Mengubah status menjadi\nDIKONFIRMASI dan mengirim\nnotifikasi BOOKING_DIKONFIRMASI	lajur=1
+bentuk	id=M3	jenis=merge	x=322	y=1261	w=25	h=25	lajur=1
+bentuk	id=nTanggap	jenis=catatan	x=725	y=1191	w=175	h=48	nama=Dijalankan dalam satu transaksi\nyang lebih dulu memastikan\nstatus masih MENUNGGU.	lajur=1
+bentuk	id=R16	jenis=aksi	x=477	y=1189	w=217	h=52	nama=Mengubah status menjadi DITOLAK,\nmenghapus kunci slot, dan mengirim\nnotifikasi BOOKING_DITOLAK	lajur=1
+garis	jenis=alur	dari=N0	ke=R1	titik=131,91;131,110
+garis	jenis=alur	dari=R1	ke=R2	titik=185,150;185,191;224,191
+garis	jenis=alur	dari=M1	ke=R3	titik=185,255;185,288;167,288
+garis	jenis=alur	dari=R3	ke=M2	titik=167,302;403,302;403,334
+garis	jenis=alur	dari=R6	ke=R7	titik=198,546;234,546;234,578
+garis	jenis=alur	dari=R8	ke=R9	titik=124,677;124,728;225,728
+garis	jenis=alur	dari=R17	ke=F1	titik=124,1346;124,1366
+garis	jenis=alur	dari=R2	ke=M1	titik=254,209;254,216;185,216;185,230
+garis	jenis=alur	dari=M2	ke=R4	titik=403,359;403,379
+garis	jenis=alur	dari=R4	ke=D1	titik=403,418;403,438
+garis	jenis=alur	dari=D1	ke=R5	guard=tidak ada jam tersedia	titik=403,464;403,490;427,490;427,519	label=443,490
+garis	jenis=alur	dari=D1	ke=R6	guard=ada jam tersedia	titik=390,451;329,451;329,490;264,490;264,492;181,492;181,519	label=309,490
+garis	jenis=alur	dari=R5	ke=M1	titik=293,533;244,533;244,242;197,242
+garis	jenis=alur	dari=R7	ke=R8	titik=224,599;149,599;149,637
+garis	jenis=alur	dari=R9	ke=D2	titik=388,747;388,791;421,791
+garis	jenis=jangkar	dari=R9	ke=nSlot	titik=393,728;426,728
+garis	jenis=alur	dari=D2	ke=R10	guard=ada slot yang sudah terisi	titik=446,791;582,791;582,830;631,830;631,865	label=582,830
+garis	jenis=alur	dari=D2	ke=R11	guard=semua slot kosong	titik=433,803;433,859	label=433,830
+garis	jenis=alur	dari=R10	ke=M2	titik=691,865;691,346;415,346
+garis	jenis=alur	dari=R11	ke=R12	titik=567,911;567,931
+garis	jenis=jangkar	dari=R11	ke=nSlot	titik=499,859;499,758
+garis	jenis=alur	dari=R12	ke=R13	titik=703,970;703,1010;927,1010
+garis	jenis=alur	dari=R14	ke=D3	titik=901,1076;957,1076;957,1109
+garis	jenis=alur	dari=R15	ke=M3	titik=334,1241;334,1261
+garis	jenis=jangkar	dari=R15	ke=nTanggap	titik=403,1189;403,1177;730,1177;730,1191
+garis	jenis=alur	dari=R16	ke=M3	titik=585,1241;585,1274;347,1274
+garis	jenis=jangkar	dari=R16	ke=nTanggap	titik=694,1216;725,1216
+garis	jenis=alur	dari=M3	ke=R17	titik=334,1287;334,1327;197,1327
+garis	jenis=alur	dari=R13	ke=R14	titik=936,1030;936,1063;901,1063
+garis	jenis=alur	dari=D3	ke=R15	guard=konfirmasi	titik=957,1134;957,1161;362,1161;362,1189	label=957,1161
+garis	jenis=alur	dari=D3	ke=R16	guard=tolak	titik=970,1121;1035,1121;1035,1170;626,1170;626,1189	label=1048,1161

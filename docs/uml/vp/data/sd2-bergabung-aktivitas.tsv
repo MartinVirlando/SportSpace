@@ -1,0 +1,83 @@
+diagram	jenis=InteractionDiagram	nama=Gambar 3.9 Sequence Diagram Use Case Bergabung ke Aktivitas Bermain dan Menanggapi Permintaan Gabung	berkas=sd2-bergabung-aktivitas
+bentuk	id=Pemohon	jenis=aktorSeq	cx=79	y=12	h=2564	nama=Pengguna (Pemohon)
+bentuk	id=CRS	jenis=lifeline	cx=340	x=278	y=61	w=123	hKepala=31	h=2515	nama=:CariRekanScreen	kelas=CariRekanScreen
+bentuk	id=AVM	jenis=lifeline	cx=669	x=603	y=61	w=133	hKepala=31	h=2515	nama=:AktivitasViewModel	kelas=AktivitasViewModel
+bentuk	id=AR	jenis=lifeline	cx=1135	x=1069	y=61	w=131	hKepala=31	h=2515	nama=:AktivitasRepository	kelas=AktivitasRepository
+bentuk	id=DB	jenis=lifeline	cx=1652	x=1590	y=61	w=123	hKepala=31	h=2515	nama=:FirebaseFirestore	kelas=FirebaseFirestore
+bentuk	id=NR	jenis=lifeline	cx=2045	x=1977	y=61	w=136	hKepala=31	h=2515	nama=:NotifikasiRepository	kelas=NotifikasiRepository
+bentuk	id=NVM	jenis=lifeline	cx=2260	x=2191	y=61	w=137	hKepala=31	h=2515	nama=:NotifikasiViewModel	kelas=NotifikasiViewModel
+bentuk	id=NS	jenis=lifeline	cx=2475	x=2418	y=61	w=114	hKepala=31	h=2515	nama=:NotifikasiScreen	kelas=NotifikasiScreen
+bentuk	id=DAVM	jenis=lifeline	cx=2626	x=2543	y=61	w=167	hKepala=31	h=2515	nama=:DetailAktivitasViewModel	kelas=DetailAktivitasViewModel
+bentuk	id=Pembuat	jenis=aktorSeq	cx=3161	y=12	h=2564	nama=Pengguna (Pembuat Aktivitas)
+bentuk	id=DAS	jenis=lifeline	cx=2953	x=2881	y=1451	w=144	hKepala=31	h=1124	nama=:DetailAktivitasScreen	kelas=DetailAktivitasScreen
+bentuk	id=GRUP1	jenis=fragmen	op=opt	x=51	y=386	w=1074	h=251	bagian=memilih chip olahraga|386
+bentuk	id=GRUP2	jenis=fragmen	op=alt	x=51	y=656	w=1949	h=382	bagian=aktivitas sendiri atau sudah menjadi peserta|656;boleh bergabung|715
+bentuk	id=GRUP3	jenis=fragmen	op=alt	x=1100	y=1692	w=2106	h=857	bagian=terima|1692;tolak|2241
+bentuk	id=GRUP4	jenis=fragmen	op=alt	x=1107	y=1940	w=2072	h=285	bagian=kuota penuh|1940;kuota tersedia|2087
+bentuk	id=PIS1	jenis=pemisah	x=11	y=123	w=3243	h=4	kotak=1189,112,457,24	nama=Pemohon mencari aktivitas dan mengirim permintaan gabung (UC-11)
+garis	id=P1	no=1	jenis=pesan	tipe=sinkron	dari=Pemohon	ke=CRS	nama=membuka tab Teman	y=167
+garis	id=P2	no=2	jenis=pesan	tipe=sinkron	dari=CRS	ke=AVM	nama=streamAktivitas()	y=197
+garis	id=P3	no=3	jenis=pesan	tipe=sinkron	dari=AVM	ke=AR	nama=streamAktivitasTerbuka(olahraga)	y=226
+garis	id=P4	no=4	jenis=pesan	tipe=sinkron	dari=AR	ke=DB	nama=collection("aktivitasBermain").where(status == TERBUKA, waktu > sekarang).snapshots()	y=255
+garis	id=P5	no=5	jenis=pesan	tipe=balik	dari=DB	ke=AR	nama=dokumen aktivitas (real-time)	y=285
+garis	id=P6	no=6	jenis=pesan	tipe=balik	dari=AR	ke=AVM	nama=Stream<List<AktivitasBermainModel>>	y=314
+garis	id=P7	no=7	jenis=pesan	tipe=balik	dari=AVM	ke=CRS	nama=Stream<List<AktivitasBermainModel>>	y=343
+garis	id=P8	no=8	jenis=pesan	tipe=balik	dari=CRS	ke=Pemohon	nama=daftar aktivitas TERBUKA	y=373
+garis	id=P9	no=9	jenis=pesan	tipe=sinkron	dari=Pemohon	ke=CRS	nama=memilih chip olahraga	y=435	grup=GRUP1:0
+garis	id=P10	no=10	jenis=pesan	tipe=sinkron	dari=CRS	ke=AVM	nama=ubahFilterOlahraga(kode)	y=464	grup=GRUP1:0
+garis	id=P11	no=11	jenis=pesan	tipe=diri	dari=AVM	ke=AVM	nama=notifyListeners()	y=493	y2=508	sx=715	grup=GRUP1:0
+bentuk	id=CAT1	jenis=catatan	x=675	y=522	w=427	h=56	nama=CariRekanScreen mendengarkan AktivitasViewModel lewat Provider.\nnotifyListeners() (warisan ChangeNotifier) membuat\nCariRekanScreen membangun ulang tampilannya.
+bentuk	id=CAT2	jenis=catatan	x=345	y=590	w=296	h=41	nama=pesan streamAktivitas() sampai daftar aktivitas\ndiulang dengan olahraga terpilih
+garis	id=P12	no=12	jenis=pesan	tipe=balik	dari=CRS	ke=Pemohon	nama=aktivitas tanpa tombol Gabung	y=705	grup=GRUP2:0
+garis	id=P13	no=13	jenis=pesan	tipe=sinkron	dari=Pemohon	ke=CRS	nama=menekan Gabung pada sebuah aktivitas	y=756	grup=GRUP2:1
+garis	id=P14	no=14	jenis=pesan	tipe=sinkron	dari=CRS	ke=AVM	nama=kirimPermintaanGabung(aktivitas, userId, namaUser)	y=785	grup=GRUP2:1
+garis	id=P15	no=15	jenis=pesan	tipe=sinkron	dari=AVM	ke=AR	nama=kirimPermintaanGabung(aktivitasId, pembuatId, userId, namaUser)	y=815	grup=GRUP2:1
+garis	id=P16	no=16	jenis=pesan	tipe=sinkron	dari=AR	ke=DB	nama=batch().commit()	y=844	grup=GRUP2:1
+bentuk	id=CAT3	jenis=catatan	x=1657	y=858	w=320	h=56	nama=satu operasi batch:\npermintaan (status MENUNGGU) dan\nnotifikasi PERMINTAAN_GABUNG untuk pembuat
+garis	id=P17	no=17	jenis=pesan	tipe=balik	dari=DB	ke=AR	nama=berhasil	y=941	grup=GRUP2:1
+garis	id=P18	no=18	jenis=pesan	tipe=balik	dari=AR	ke=AVM	nama=selesai	y=970	grup=GRUP2:1
+garis	id=P19	no=19	jenis=pesan	tipe=balik	dari=AVM	ke=CRS	nama=null (berhasil)	y=1000	grup=GRUP2:1
+garis	id=P20	no=20	jenis=pesan	tipe=balik	dari=CRS	ke=Pemohon	nama="Permintaan gabung terkirim."	y=1029	grup=GRUP2:1
+bentuk	id=PIS2	jenis=pemisah	x=11	y=1075	w=3243	h=4	kotak=1285,1064,362,24	nama=Pembuat menerima notifikasi dan menanggapi (UC-12)
+garis	id=P21	no=21	jenis=pesan	tipe=sinkron	dari=Pembuat	ke=NS	nama=membuka halaman Notifikasi	y=1120
+garis	id=P22	no=22	jenis=pesan	tipe=sinkron	dari=NS	ke=NVM	nama=streamNotifikasi()	y=1149
+garis	id=P23	no=23	jenis=pesan	tipe=sinkron	dari=NVM	ke=NR	nama=streamNotifikasi(userId)	y=1178
+garis	id=P24	no=24	jenis=pesan	tipe=sinkron	dari=NR	ke=DB	nama=collection("notifikasi").where(untukUserId == userId).snapshots()	y=1208
+garis	id=P25	no=25	jenis=pesan	tipe=balik	dari=DB	ke=NR	nama=notifikasi PERMINTAAN_GABUNG (real-time)	y=1237
+garis	id=P26	no=26	jenis=pesan	tipe=balik	dari=NR	ke=NVM	nama=Stream<List<NotifikasiModel>>	y=1266
+garis	id=P27	no=27	jenis=pesan	tipe=balik	dari=NVM	ke=NS	nama=Stream<List<NotifikasiModel>>	y=1295
+garis	id=P28	no=28	jenis=pesan	tipe=balik	dari=NS	ke=Pembuat	nama=daftar notifikasi	y=1325
+garis	id=P29	no=29	jenis=pesan	tipe=sinkron	dari=Pembuat	ke=NS	nama=menekan notifikasi PERMINTAAN_GABUNG	y=1354
+garis	id=P30	no=30	jenis=pesan	tipe=sinkron	dari=NS	ke=NVM	nama=tandaiSudahDibaca(notifikasiId)	y=1383
+garis	id=P31	no=31	jenis=pesan	tipe=sinkron	dari=NVM	ke=NR	nama=tandaiSudahDibaca(notifikasiId)	y=1413
+garis	id=P32	no=32	jenis=pesan	tipe=sinkron	dari=NR	ke=DB	nama=collection("notifikasi").doc(notifikasiId).update(sudahDibaca: true)	y=1442
+garis	id=P33	no=33	jenis=pesan	tipe=buat	dari=NS	ke=DAS	nama=DetailAktivitasScreen(aktivitasId)	y=1471
+garis	id=P34	no=34	jenis=pesan	tipe=sinkron	dari=DAS	ke=DAVM	nama=streamPermintaan()	y=1503
+garis	id=P35	no=35	jenis=pesan	tipe=sinkron	dari=DAVM	ke=AR	nama=streamPermintaan(aktivitasId)	y=1532
+garis	id=P36	no=36	jenis=pesan	tipe=sinkron	dari=AR	ke=DB	nama=collection("aktivitasBermain").doc(aktivitasId).collection("permintaan").snapshots()	y=1562
+garis	id=P37	no=37	jenis=pesan	tipe=balik	dari=DB	ke=AR	nama=dokumen permintaan (real-time)	y=1591
+garis	id=P38	no=38	jenis=pesan	tipe=balik	dari=AR	ke=DAVM	nama=Stream<List<PermintaanGabungModel>>	y=1620
+garis	id=P39	no=39	jenis=pesan	tipe=balik	dari=DAVM	ke=DAS	nama=Stream<List<PermintaanGabungModel>>	y=1650
+garis	id=P40	no=40	jenis=pesan	tipe=balik	dari=DAS	ke=Pembuat	nama=daftar Permintaan Masuk	y=1679
+garis	id=P41	no=41	jenis=pesan	tipe=sinkron	dari=Pembuat	ke=DAS	nama=menekan Terima	y=1741	grup=GRUP3:0
+garis	id=P42	no=42	jenis=pesan	tipe=sinkron	dari=DAS	ke=DAVM	nama=terimaPermintaan(userId, namaUser)	y=1770	grup=GRUP3:0
+garis	id=P43	no=43	jenis=pesan	tipe=sinkron	dari=DAVM	ke=AR	nama=terimaPermintaan(aktivitasId, userId, namaUser)	y=1800	grup=GRUP3:0
+garis	id=P44	no=44	jenis=pesan	tipe=sinkron	dari=AR	ke=DB	nama=runTransaction()	y=1829	grup=GRUP3:0
+bentuk	id=CAT4	jenis=catatan	x=1657	y=1843	w=329	h=86	nama=membaca aktivitas dan permintaan;\nbila kuota tersedia: peserta + userId,\njumlahPemainSaatIni + 1, status PENUH bila\nkuota tercapai, permintaan DITERIMA, dan\nnotifikasi PERMINTAAN_DITERIMA untuk pemohon
+garis	id=P45	no=45	jenis=pesan	tipe=balik	dari=DB	ke=AR	nama=transaksi dibatalkan	y=1989	grup=GRUP4:0
+garis	id=P46	no=46	jenis=pesan	tipe=balik	dari=AR	ke=DAVM	nama=Exception("Slot penuh")	y=2018	grup=GRUP4:0
+garis	id=P47	no=47	jenis=pesan	tipe=balik	dari=DAVM	ke=DAS	nama="Slot penuh"	y=2048	grup=GRUP4:0
+garis	id=P48	no=48	jenis=pesan	tipe=balik	dari=DAS	ke=Pembuat	nama="Slot penuh"	y=2077	grup=GRUP4:0
+garis	id=P49	no=49	jenis=pesan	tipe=balik	dari=DB	ke=AR	nama=transaksi berhasil	y=2128	grup=GRUP4:1
+garis	id=P50	no=50	jenis=pesan	tipe=balik	dari=AR	ke=DAVM	nama=selesai	y=2157	grup=GRUP4:1
+garis	id=P51	no=51	jenis=pesan	tipe=balik	dari=DAVM	ke=DAS	nama=null (berhasil)	y=2187	grup=GRUP4:1
+garis	id=P52	no=52	jenis=pesan	tipe=balik	dari=DAS	ke=Pembuat	nama="<nama> diterima bergabung."	y=2216	grup=GRUP4:1
+garis	id=P53	no=53	jenis=pesan	tipe=sinkron	dari=Pembuat	ke=DAS	nama=menekan Tolak	y=2282	grup=GRUP3:1
+garis	id=P54	no=54	jenis=pesan	tipe=sinkron	dari=DAS	ke=DAVM	nama=tolakPermintaan(userId, namaUser, namaLapangan)	y=2312	grup=GRUP3:1
+garis	id=P55	no=55	jenis=pesan	tipe=sinkron	dari=DAVM	ke=AR	nama=tolakPermintaan(aktivitasId, userId, namaUser, namaLapangan)	y=2341	grup=GRUP3:1
+garis	id=P56	no=56	jenis=pesan	tipe=sinkron	dari=AR	ke=DB	nama=batch().commit()	y=2370	grup=GRUP3:1
+bentuk	id=CAT5	jenis=catatan	x=1657	y=2385	w=322	h=41	nama=permintaan DITOLAK dan\nnotifikasi PERMINTAAN_DITOLAK untuk pemohon
+garis	id=P57	no=57	jenis=pesan	tipe=balik	dari=DB	ke=AR	nama=berhasil	y=2452	grup=GRUP3:1
+garis	id=P58	no=58	jenis=pesan	tipe=balik	dari=AR	ke=DAVM	nama=selesai	y=2481	grup=GRUP3:1
+garis	id=P59	no=59	jenis=pesan	tipe=balik	dari=DAVM	ke=DAS	nama=null (berhasil)	y=2511	grup=GRUP3:1
+garis	id=P60	no=60	jenis=pesan	tipe=balik	dari=DAS	ke=Pembuat	nama="Permintaan <nama> ditolak."	y=2540	grup=GRUP3:1

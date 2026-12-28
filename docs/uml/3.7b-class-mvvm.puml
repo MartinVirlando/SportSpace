@@ -178,12 +178,12 @@ ChangeNotifier <|-- NotifikasiViewModel
 ' ViewModel menyimpan Repository/Service di atribut: association berarah
 HomeViewModel "1" --> "1" LapanganRepository
 HomeViewModel "1" --> "1" LocationService
-AktivitasViewModel "1" --> "1" AktivitasRepository
-DetailAktivitasViewModel "1" --> "1" AktivitasRepository
-BookingViewModel "1" --> "1" BookingRepository
-DashboardMitraViewModel "1" --> "1" LapanganRepository
-DashboardMitraViewModel "1" --> "1" BookingRepository
-NotifikasiViewModel "1" --> "1" NotifikasiRepository
+AktivitasViewModel "0..*" --> "1" AktivitasRepository
+DetailAktivitasViewModel "0..*" --> "1" AktivitasRepository
+BookingViewModel "0..*" --> "1" BookingRepository
+DashboardMitraViewModel "0..*" --> "1" LapanganRepository
+DashboardMitraViewModel "0..*" --> "1" BookingRepository
+NotifikasiViewModel "0..*" --> "1" NotifikasiRepository
 
 ' Repository menyimpan FirebaseFirestore di atribut _db: association berarah.
 ' Satu objek FirebaseFirestore.instance dipakai bersama oleh semua Repository.

@@ -1,6 +1,6 @@
 # Sisa Revisi Skripsi Bab 1–3
 
-Disusun 16 November 2026, diperbarui 21 Desember 2026.
+Disusun 16 November 2026, diperbarui 28 Desember 2026.
 
 **File terbaru: `SportSpace_Bab 1-5 Highlight hijau_7.docx` (4 Desember 2026).** Mulai sekarang, sunting file ini.
 
@@ -59,12 +59,14 @@ Catatan saat menggambar ulang di VP:
 
 Galih dan tim:
 - [ ] **Menggambar ulang 14 diagram di VP** (langkah 3), memakai gambar acuan di atas. Ekspor PNG berlatar putih.
+  - 28 Des: **4 flowchart (3.1, 3.2, 3.3, dan Solusi 3) tidak lagi digambar di VP.** Atas permintaan Galih, Claude membuatnya di draw.io: `docs/uml/drawio/flowchart-sportspace.drawio` (4 halaman, bisa diedit) beserta PNG siap tempel di folder yang sama. Menunggu ditinjau Galih. Sisa yang digambar di VP: 10 diagram.
+  - 28 Des: **10 diagram sisanya sudah dibuat Claude langsung di VP**, mengikuti gambar acuan: `docs/uml/vp/sport-space-uml.vpp` (bisa diedit di VP) dan 10 PNG siap tempel di `docs/uml/vp/png/`. Nama berkasnya sama dengan tabel di atas. **Disetujui Galih 28 Des.** Butir ini dicentang sesudah 4 flowchart juga disetujui dan ke-14 gambar ditempel ke docx.
 - [ ] **Membaca draf SPESIFIKASI-UML bagian 2–6**, lalu memutuskan A6-4 (perlu tidaknya subbab teori flowchart di Bab 2) (langkah 2).
 - [ ] **Meninjau ulang keputusan 21 Desember** yang diambil mengikuti saran Claude:
   - ERD satu gambar berisi entitas, relasi, dan atribut penting saja (key, *multivalued*, *derived*); atribut lengkap di Tabel 3.15;
   - key weak entity digambar sebagai *partial key* (garis bawah putus-putus);
   - frasa "wawancara pengelola lapangan" dihapus dari Gambar 3.1.
-- [ ] **Wawancara pemilik lapangan** (1g, langkah 5). Status per 21 Des belum tercatat. Kalau sudah dilakukan, kabari supaya hasilnya ditulis ke 3.2.1, 1.4.2, dan lampiran, dan frasa wawancara di Gambar 3.1 dikembalikan.
+- [x] ~~**Wawancara pemilik lapangan** (1g, langkah 5).~~ Dibatalkan 28 Des: tidak diperlukan (Galih). Gantinya, Claude melunakkan klaim dari sisi pemilik lapangan di 1.4.2 dan 3.2.1 saat membuat `_8`. Gambar 3.1 tetap tanpa frasa wawancara.
 - [ ] **1b:** hapus *post* forum foto SSD. Akun "andri Sw" **jangan dihapus**.
 - [ ] **1e:** cocokkan 9 kutipan Dennis dengan bukunya (hlm. 122, 123, 132, 177, 178, 205, 206, 211, 248). Cek juga apakah buku itu membahas ERD dan *partial key*; sumber ini dibutuhkan untuk baris baru di Tabel 2.5.
 - [ ] **1f:** putuskan keterangan gambar "Rancangan Halaman …" (C8).
@@ -76,16 +78,30 @@ Galih dan tim:
 Claude:
 - [ ] **Revisi teks menjadi `_8`** (langkah 4): Bab 2, benang merah Bab 1–3, teks UML, Bab 4 (B11, B15, B16), proofreading C1–C24, dan penomoran ulang. Termasuk perubahan ERD yang ditemukan saat membuat gambar acuan:
   - Tabel 3.15: tambah entitas Favorit dan atribut `olahragaFavorit`/`lokasiDefault` di Users;
-  - Tabel 3.15 kolom Relasi: tambah "memiliki slot", "mengikuti", dan "menyimpan", lalu ganti "memiliki banyak Booking" menjadi "dipesan";
+  - Tabel 3.15 kolom Relasi: tambah "memiliki slot", "mengikuti", dan "menyimpan", lalu ganti "memiliki banyak Booking" menjadi "dipesan". Kalimat pengganti untuk relasi mitra–Booking ada di bagian C;
   - kalimat "sepuluh entitas" menjadi "sebelas", dan kotak kuning/keterangan Gambar 3.20 disesuaikan (hanya atribut penting yang digambar; atribut lengkap di Tabel 3.15);
   - Tabel 2.5: tambah baris *Partial Key* (menunggu sumber dari 1e).
 - [ ] **Rekap kuesioner pra-penelitian** (langkah 6): B2 dan B4, beserta tabel/grafik dan lampiran instrumen.
 - [ ] **Melengkapi Bab 4–5** setelah data lapangan masuk (langkah 8).
-- [ ] **Tugas kode K7:** ganti nama `id` menjadi `postId`/`komentarId` di model Forum, dan `toMap()` menjadi `toFirestore()` (SPESIFIKASI-UML 4.5). Tanpa ini, Class Diagram tidak sama dengan kode. Dikerjakan di cabang sendiri, dan merge-nya oleh integrator.
+- [x] **Tugas kode K7** (28 Des): ganti nama `id` menjadi `postId`/`komentarId` di model Forum, dan `toMap()` menjadi `toFirestore()` (SPESIFIKASI-UML 4.5). Tanpa ini, Class Diagram tidak sama dengan kode. Di-commit di cabang sendiri, dan merge-nya oleh integrator.
+- [x] **Tombol Buka Pengaturan** (28 Des): posisi dicek ulang saat pengguna kembali dari Pengaturan. Perlu dicoba di HP fisik, dan APK perlu dibangun ulang supaya perubahan ini ikut dipakai responden.
 
 Bersama:
 - [ ] **Proofreading bergiliran** atas `_8` lengkap (langkah 9).
 - [ ] **Kirim ke Pak Gintoro** dengan stabilo masih ada (langkah 10).
+
+### C. Catatan untuk `_8` dari pencocokan diagram dengan aplikasi (28 Desember 2026)
+
+Diagram sudah diperbaiki mengikuti aplikasi. Kalimat di `_7` berikut belum ikut berubah, jadi diganti saat membuat `_8`. Kalimat penggantinya masih usulan dan boleh dipoles.
+
+| Letak di `_7` | Kalimat sekarang | Diganti menjadi |
+|---|---|---|
+| Teks di bawah Gambar 3.2 | "…dimulai ketika pengguna membuka aplikasi dan memberikan izin akses lokasi. Sistem kemudian mengambil koordinat GPS pengguna…" | "…dimulai ketika pengguna membuka tab Home. Sistem memeriksa GPS, lalu meminta izin akses lokasi bila belum diberikan. Jika GPS mati atau izin ditolak, sistem memakai lokasi default pengguna. Jika lokasi default belum diatur, sistem menampilkan pesan "Lokasi belum aktif" beserta tombol Buka Pengaturan. Setelah posisi diperoleh, sistem mengambil data lapangan…" |
+| Subbab 3.3.1, alur fungsi pencarian lapangan (sebelum Tabel 3.4) | "…diawali dengan permintaan izin akses lokasi kepada pengguna. Jika izin diberikan, sistem mengambil koordinat GPS…" dan "Jika izin lokasi ditolak, pengguna diarahkan untuk mengaktifkan lokasi secara manual melalui pengaturan perangkat." | "…diawali dengan pemeriksaan GPS. Jika GPS aktif, sistem meminta izin akses lokasi bila belum diberikan, lalu mengambil koordinat GPS…" dan "Jika GPS mati atau izin lokasi ditolak, sistem memakai lokasi default pengguna, atau mengarahkan pengguna ke pengaturan perangkat bila lokasi default belum diatur." |
+| Teks di bawah Gambar 3.3 | "…memilih aktivitas yang sesuai, lalu mengirimkan permintaan bergabung. Pemilik aktivitas menerima notifikasi…" | "…memilih aktivitas yang sesuai, lalu menekan Gabung untuk mengirimkan permintaan bergabung. Tombol Gabung tidak ditampilkan pada aktivitas buatan sendiri atau yang sudah diikuti. Pembuat aktivitas menerima notifikasi…", ditambah kalimat bahwa kuota diperiksa sebelum pemohon ditambahkan |
+| Tabel 3.15, baris Users, kolom Relasi | "Users ber-role mitra memiliki banyak Lapangan dan mengonfirmasi Booking" | "Users ber-role mitra memiliki banyak Lapangan dan mengelola banyak Booking" |
+| Tabel 3.15, baris Booking, kolom Relasi | "dikonfirmasi oleh Users ber-role mitra" | "dikelola (dikonfirmasi atau ditolak) oleh Users ber-role mitra" |
+| Gambar 3.7 | Satu gambar | Dua gambar dengan satu nomor: **(a) kelas Model** (`3.7a`) dan **(b) kelas MVVM** (`3.7b`). Keduanya dipasang, bukan dipilih salah satu. Teksnya memakai kalimat di SPESIFIKASI-UML 4.4 |
 
 ---
 

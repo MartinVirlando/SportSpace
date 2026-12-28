@@ -27,12 +27,13 @@ digraph FC3 {
   t_D2 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Tidak"];
   I3 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Memilih chip olahraga"];
   O3 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan aktivitas\nyang cocok"];
-  I4 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Memilih aktivitas dan\nmenekan Gabung"];
+  I4 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Memilih satu aktivitas"];
   D3 [shape=diamond, fontsize=10, label="Aktivitas sendiri\natau sudah menjadi\npeserta?"];
   y_D3 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Ya"];
   t_D3 [shape=plaintext, fontsize=10, height=0.2, margin="0.02,0.01", label="Tidak"];
-  O4 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan pesan\npenolakan"];
+  O4 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan aktivitas\ntanpa tombol Gabung"];
   T1b [shape=oval, label="Selesai"];
+  I6 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menekan Gabung"];
   P2 [label="Menyimpan permintaan gabung berstatus\nMENUNGGU dan mengirim notifikasi\nPERMINTAAN_GABUNG"];
   O5 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Menampilkan \"Permintaan\ngabung terkirim.\""];
   I5 [shape=polygon, sides=4, skew=0.25, margin="0.04,0.02", label="Pembuat aktivitas membuka\nnotifikasi permintaan gabung"];
@@ -70,7 +71,8 @@ digraph FC3 {
   I4 -> D3;
   D3 -> y_D3 [arrowhead=none]; y_D3 -> O4;
   O4 -> T1b;
-  D3 -> t_D3 [arrowhead=none]; t_D3 -> P2;
+  D3 -> t_D3 [arrowhead=none]; t_D3 -> I6;
+  I6 -> P2;
   P2 -> O5 -> I5 -> O6 -> D4;
   // Tanggapan pembuat aktivitas (UC-12)
   D4 -> y_D4 [arrowhead=none]; y_D4 -> D5;

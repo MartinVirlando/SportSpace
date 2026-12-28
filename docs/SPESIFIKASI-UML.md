@@ -22,6 +22,7 @@ Kalau sebuah nama berubah, ubah di sini dulu, baru di diagram dan docx.
   - K4: Keluar menjadi bagian dari Mengelola Profil.
 - Bagian 2–6 sudah ditulis sebagai draf (8 Des) dan menunggu dibaca Galih.
 - **21 Des:** VP CE tidak bisa mengimpor PlantUML, dan jalur XML VP sudah ditinggalkan. Untuk itu ke-14 diagram dibuat sebagai **gambar acuan** di `docs/uml/png/`, lalu Galih menggambarnya ulang di VP. Cara kerjanya ada di `MASUKAN-DOSEN-7-DES-2026.md` langkah 3. Petunjuk impor di 1.6, 4, dan 5 tidak berlaku lagi; berkas `.puml` tetap menjadi sumber gambar acuan.
+- **28 Des:** 10 diagram UML dan ERD dibuat Claude langsung di VP lewat plugin Open API, dari sumber yang sama dengan gambar acuan. Hasilnya di `docs/uml/vp/`. Empat flowchart ada di `docs/uml/drawio/`. Setelah itu diagram dicocokkan ulang dengan kode, dan lima ketidakcocokan diperbaiki di sini, di gambar acuan, di VP, dan di draw.io (rinciannya di `MASUKAN-DOSEN-7-DES-2026.md` langkah 3).
 
 Sumber yang dicocokkan:
 - kode aplikasi (`lib/features`, `lib/models`, `lib/repositories`, label di `app_strings.dart`);
@@ -254,7 +255,7 @@ Hasil uji ditulis di sini supaya cara kerja diagram berikutnya bisa disesuaikan.
 - **Relasi:** Asosiasi: Pengguna · *Include*: UC-05 Menghitung Jarak Lapangan · *Extend*: — · Generalisasi: —
 - **Alur normal:**
   1. Pengguna membuka tab Home.
-  2. Sistem meminta izin akses lokasi bila belum diberikan.
+  2. Sistem memeriksa GPS. Bila GPS aktif, sistem meminta izin akses lokasi bila belum diberikan.
   3. Pengguna mengizinkan akses lokasi.
   4. Sistem mengambil koordinat GPS pengguna.
   5. Sistem mengambil seluruh data lapangan dari basis data.
@@ -267,8 +268,8 @@ Hasil uji ditulis di sini supaya cara kerja diagram berikutnya bisa disesuaikan.
     1. Pengguna mengetik kata kunci nama atau alamat di kotak pencarian, dan/atau memilih chip olahraga (Semua, Futsal, Mini Soccer, Badminton, Padel).
     2. Sistem hanya menampilkan lapangan yang cocok, tetap terurut dari jarak terdekat (BB-07, BB-08).
 - **Alur alternatif/eksepsi:**
-  - 3a. Izin ditolak atau GPS mati, dan pengguna sudah menetapkan lokasi default (fitur pendukung): sistem memakai lokasi default dan menampilkan "Memakai lokasi default. Aktifkan GPS untuk hasil lebih akurat.", lalu lanjut ke langkah 5.
-  - 3b. Izin ditolak atau GPS mati, tanpa lokasi default: sistem menampilkan "Lokasi belum aktif" dengan tombol "Buka Pengaturan". Setelah pengguna kembali dari pengaturan, sistem mengulang dari langkah 2 (BB-06).
+  - 3a. GPS mati (izin tidak diminta) atau izin ditolak, dan pengguna sudah menetapkan lokasi default (fitur pendukung): sistem memakai lokasi default dan menampilkan "Memakai lokasi default. Aktifkan GPS untuk hasil lebih akurat.", lalu lanjut ke langkah 5.
+  - 3b. GPS mati (izin tidak diminta) atau izin ditolak, tanpa lokasi default: sistem menampilkan "Lokasi belum aktif" dengan tombol "Buka Pengaturan". Setelah pengguna kembali dari pengaturan, sistem mengulang dari langkah 2 (BB-06).
   - 5a. Data gagal dimuat: sistem menampilkan pesan kesalahan dengan tombol Coba Lagi.
   - 7a. Tidak ada data lapangan: sistem menampilkan "Belum ada lapangan di sekitar kamu."
   - S-1a. Tidak ada lapangan yang cocok: sistem menampilkan "Tidak ada lapangan yang cocok dengan pencarian ini."
@@ -494,8 +495,8 @@ Hasil uji ditulis di sini supaya cara kerja diagram berikutnya bisa disesuaikan.
 - **Alur alternatif/eksepsi:**
   - 1a. Tidak ada aktivitas: sistem menampilkan "Belum ada aktivitas yang bisa diikuti."
   - 2a. Tidak ada yang cocok dengan saringan: sistem menampilkan "Tidak ada aktivitas yang cocok dengan filter."
-  - 3a. Aktivitas buatan sendiri: sistem menampilkan "Tidak bisa gabung ke aktivitas buatan sendiri."
-  - 3b. Sudah menjadi peserta: sistem menampilkan "Kamu sudah jadi peserta aktivitas ini."
+  - 3a. Aktivitas buatan sendiri: tombol "Gabung" tidak ditampilkan, baik di kartu maupun di Detail Aktivitas.
+  - 3b. Sudah menjadi peserta: tombol "Gabung" juga tidak ditampilkan.
   - 4a. Pengiriman gagal: sistem menampilkan "Gagal mengirim permintaan gabung. Coba lagi."
 
 ### UC-12 Menanggapi Permintaan Gabung
@@ -796,11 +797,13 @@ Cara membaca tabel: kolom **Ke** berisi *node* berikutnya. Untuk *decision*, kol
 |---|---|---|---|---|---|
 | N0 | Pengguna | *Initial* | — | A1 | |
 | A1 | Pengguna | Aksi | Membuka tab Home | M1 | 03-n1 |
-| M1 | Sistem | *Merge* | — | A2 | |
+| M1 | Sistem | *Merge* | — | D5 | |
+| D5 | Sistem | *Decision* | — | `[GPS aktif]` → A2; `[GPS mati]` → M4 | |
 | A2 | Sistem | Aksi | Meminta izin akses lokasi | A3 | 03-n2 |
 | A3 | Pengguna | Aksi | Mengizinkan atau menolak akses lokasi | D1 | 03-n3 |
-| D1 | Sistem | *Decision* | — | `[izin diberikan dan GPS aktif]` → A4; `[izin ditolak atau GPS mati]` → D2 | |
+| D1 | Sistem | *Decision* | — | `[izin diberikan]` → A4; `[izin ditolak]` → M4 | |
 | A4 | Sistem | Aksi | Mengambil koordinat GPS pengguna | M2 | 03-n4 |
+| M4 | Sistem | *Merge* | — | D2 | |
 | D2 | Sistem | *Decision* | — | `[ada lokasi default]` → A5; `[tidak ada lokasi default]` → A6 | |
 | A5 | Sistem | Aksi | Memakai lokasi default dan menampilkan pemberitahuan | M2 | 03-3a |
 | A6 | Sistem | Aksi | Menampilkan "Lokasi belum aktif" dan tombol Buka Pengaturan | A7 | 03-3b |
@@ -822,6 +825,7 @@ Cara membaca tabel: kolom **Ke** berisi *node* berikutnya. Untuk *decision*, kol
 | F1 | Sistem | *Activity final* | — | — | |
 
 Catatan:
+- GPS diperiksa **sebelum** izin, sesuai `LocationService.ambilPosisi()`. Bila GPS mati, izin tidak diminta.
 - *Note* pada A2: "Bila izin sudah pernah diberikan, permintaan tidak tampil lagi."
 - *Note* pada A11: "UC-05 Menghitung Jarak Lapangan: d = 2R · atan2(√a, √(1−a)), R = 6.371 km."
 - F1 boleh digambar sebagai tiga *final node* terpisah (dari A9, A10, A17) supaya garisnya tidak bersilangan.
@@ -842,9 +846,10 @@ Catatan:
 | D1 | Pemohon | *Decision* | — | `[ingin menyaring]` → B3; `[tidak menyaring]` → B5 | |
 | B3 | Pemohon | Aksi | Memilih chip olahraga | B4 | 11-n2 |
 | B4 | Sistem | Aksi | Menampilkan aktivitas yang cocok | M1 | 11-n2 |
-| B5 | Pemohon | Aksi | Memilih aktivitas dan menekan Gabung | D2 | 11-n3 |
-| D2 | Sistem | *Decision* | — | `[aktivitas sendiri atau sudah menjadi peserta]` → B6; `[boleh bergabung]` → B7 | |
-| B6 | Sistem | Aksi | Menampilkan pesan penolakan | F1 | 11-3a, 11-3b |
+| B5 | Pemohon | Aksi | Memilih satu aktivitas | D2 | 11-n3 |
+| D2 | Sistem | *Decision* | — | `[aktivitas sendiri atau sudah menjadi peserta]` → B6; `[boleh bergabung]` → B18 | |
+| B6 | Sistem | Aksi | Menampilkan aktivitas tanpa tombol Gabung | F1 | 11-3a, 11-3b |
+| B18 | Pemohon | Aksi | Menekan Gabung | B7 | 11-n3 |
 | B7 | Sistem | Aksi | Menyimpan permintaan gabung berstatus MENUNGGU dan mengirim notifikasi PERMINTAAN_GABUNG | B8 | 11-n4 |
 | B8 | Sistem | Aksi | Menampilkan "Permintaan gabung terkirim." | B9 | 11-n5 |
 | B9 | Pembuat | Aksi | Membuka notifikasi permintaan gabung | B10 | 12-pemicu |
@@ -864,6 +869,7 @@ Catatan:
 | F1, F2, F3 | lajur masing-masing | *Activity final* | — | — | |
 
 Catatan:
+- Di aplikasi tombol Gabung memang disembunyikan untuk pembuat dan peserta. Pemeriksaan yang sama di ViewModel hanya pengaman tambahan yang tidak bisa dicapai lewat tombol itu, jadi tidak digambar.
 - *Note* pada B7: "Disimpan dalam satu operasi *batch*."
 - *Note* yang mencakup B11–B16: "Dijalankan dalam satu Firestore Transaction."
 - Nama lajur memakai kata "Pengguna" karena keduanya aktor yang sama (Pengguna) dalam peran berbeda, sesuai kamus 1.1. Jangan memakai "User A/User B" (A3-3).
@@ -930,7 +936,7 @@ Jawaban bila ditanya penguji: Activity Diagram difokuskan pada alur utama dan ke
 |---|---|---|
 | K5 | **ERD ditambah**: Users mendapat `olahragaFavorit[]` dan `lokasiDefault`, dan ada entitas baru **Favorit** (subkoleksi `users/{userId}/favorit`, ID dokumen = `lapanganId`) | Tabel 3.15 menjadi **11 entitas**. Kalimat "sepuluh entitas" dan kotak kuning ERD (A7) disesuaikan di langkah 4. Class (a) memuat FavoritModel |
 | K6 | **SlotBooking tidak digambar di Class Diagram** | Di kode tidak ada kelas SlotBooking. Dokumen kunci slot ditulis langsung oleh BookingRepository. Teks 3.3.2 poin 3 diberi satu kalimat penjelas (4.4) |
-| K7 | **Kode forum disesuaikan dengan ERD**: `ForumPostModel.id` → `postId`, `ForumKomentarModel.id` → `komentarId`, `toMap()` → `toFirestore()` | Tugas kode terpisah. Hanya rename, jadi perilaku aplikasi tidak berubah dan APK untuk SUS tidak perlu diganti. Diagram (a) **sudah** memakai nama baru |
+| K7 | **Kode forum disesuaikan dengan ERD**: `ForumPostModel.id` → `postId`, `ForumKomentarModel.id` → `komentarId`, `toMap()` → `toFirestore()` | **Selesai 28 Des** (lihat 4.5). Hanya rename, jadi perilaku aplikasi tidak berubah dan APK untuk SUS tidak perlu diganti. Diagram (a) **sudah** memakai nama baru |
 | K8 | **Cakupan (b): kelas yang muncul di ketiga Sequence Diagram** | 17 kelas MVVM, ditambah ChangeNotifier, FirebaseFirestore (K9, bagian 5.0), dan 5 kotak nama Model. Teks menyebut bahwa modul lain (Map, Rating, Forum, Profil, Auth) memakai pola yang sama |
 
 ### 4.1 Aturan notasi (Dennis; temuan A4)
@@ -948,7 +954,7 @@ Jawaban bila ditanya penguji: Activity Diagram difokuskan pada alur utama dan ke
 
 | Hubungan | Garis | Dipakai untuk |
 |---|---|---|
-| *Association* | Garis penuh, **multiplisitas di kedua ujung** | Hubungan data di (a). Di (b): ViewModel menyimpan Repository/Service di atributnya (berarah, `1` ke `1`), dan Repository menyimpan FirebaseFirestore di atribut `_db` (berarah, `0..*` ke `1`, karena satu `FirebaseFirestore.instance` dipakai bersama) |
+| *Association* | Garis penuh, **multiplisitas di kedua ujung** | Hubungan data di (a). Di (b): ViewModel menyimpan Repository/Service di atributnya (berarah). Multiplisitasnya `0..*` ke `1`, karena satu objek Repository yang dibuat di `main.dart` dipakai bersama oleh ViewModel yang dibuat per layar. Khusus HomeViewModel `1` ke `1`, karena HomeViewModel hanya ada satu. Repository menyimpan FirebaseFirestore di atribut `_db` (berarah, `0..*` ke `1`, karena satu `FirebaseFirestore.instance` dipakai bersama) |
 | *Composition* | Garis penuh, belah ketupat **hitam** di sisi "keseluruhan" | Bagian yang tidak bisa berdiri sendiri: subkoleksi (PermintaanGabung, ForumKomentar, Favorit) dan daftar tertanam (ProdukTambahan, ProdukPesanan) |
 | *Generalization* | Segitiga kosong mengarah ke induk | ViewModel → ChangeNotifier |
 | *Dependency* | Garis putus-putus berpanah, **tanpa multiplisitas** | `<<use>>`: View memakai ViewModel lewat Provider. `<<navigate>>`: View membuka View lain. `<<create>>`: Repository membuat objek Model |
@@ -977,7 +983,7 @@ Ada 12 kelas: 10 kelas yang mencerminkan entitas ERD, ditambah 2 kelas tertanam.
 
 Relasi dan multiplisitasnya ada di berkas `.puml` dan diturunkan dari kolom Relasi Tabel 3.15. Ada dua relasi yang perlu diperhatikan:
 - UserModel–LapanganModel `0..1 -- 0..*` (memiliki): lapangan umum hasil *seed* tidak punya pemilik.
-- UserModel–BookingModel ada **dua** asosiasi: "melakukan" (penyewa, `userId`) dan "mengonfirmasi" (mitra, `pemilikId`).
+- UserModel–BookingModel ada **dua** asosiasi: "melakukan" (penyewa, `userId`) dan "mengelola" (mitra, `pemilikId`). Sebelum 28 Des namanya "mengonfirmasi"; diganti karena mitra juga bisa menolak, dan karena garis ganda di ERD berarti setiap Booking pasti ikut relasi ini, padahal Booking berstatus MENUNGGU belum dikonfirmasi.
 - **Ditambahkan 21 Des.** Tiga asosiasi ini sudah ada di Tabel 3.15 tetapi belum digambar, jadi sekarang ditambahkan:
   - UserModel–RatingModel `0..1 -- 0..*`, "membalas", untuk mitra yang membalas ulasan (`balasanMitra`). Hubungan ini terpisah dari "memberikan" oleh penulis ulasan.
   - NotifikasiModel–AktivitasBermainModel `0..* -- 0..1`, "merujuk (refId)".
@@ -1015,8 +1021,8 @@ Relasi dan multiplisitasnya ada di berkas `.puml` dan diturunkan dari kolom Rela
 
 ### 4.5 Tugas kode dari K7 (terpisah dari langkah 2)
 
-- [ ] Rename `ForumPostModel.id` → `postId` dan `ForumKomentarModel.id` → `komentarId` beserta seluruh pemakainya, lalu `toMap()` → `toFirestore()` pada kedua model.
-- [ ] Jalankan `flutter analyze` dan `flutter test`, lalu pemeriksaan lapisan (`grep … cloud_firestore`).
+- [x] (28 Des) Rename `ForumPostModel.id` → `postId` dan `ForumKomentarModel.id` → `komentarId` beserta seluruh pemakainya, lalu `toMap()` → `toFirestore()` pada kedua model.
+- [x] (28 Des) Jalankan `flutter analyze` dan `flutter test`, lalu pemeriksaan lapisan (`grep … cloud_firestore`).
 - [ ] Commit di cabang tersendiri. Perubahan di `models/` hanya boleh di-merge integrator.
 - Nama field di dokumen Firestore **tidak** berubah, karena ID diambil dari `doc.id` dan tidak disimpan sebagai field. Jadi tidak perlu migrasi data maupun perubahan Security Rules. (Sudah dicek 8 Des: `toMap()` kedua model tidak menyimpan `id`, dan pemakainya hanya ada di `buat_post_screen.dart` dan `detail_post_screen.dart`.)
 
@@ -1113,7 +1119,7 @@ Nomor pesan adalah urutan panah di berkas `.puml`, termasuk pesan balik. Kalau V
 | Pesan | Isi | AD-1 | UCD |
 |---|---|---|---|
 | 1–2 | Membuka tab Home, `muatLapangan()` | A1 | 03-n1 |
-| 3–5 | `ambilPosisi()`, `opt` meminta izin lokasi | A2, A3 | 03-n2, 03-n3 |
+| 3–5 | `ambilPosisi()`, `opt` meminta izin lokasi (hanya bila GPS aktif) | D5, A2, A3 | 03-n2, 03-n3 |
 | 6–7 | Mengambil koordinat GPS, `HasilLokasi` | D1, A4 | 03-n4 |
 | 8–9 | `alt` lokasi tidak tersedia: "Lokasi belum aktif" | D2, A6 | 03-3b |
 | *guard* bagian kedua `alt` | "[koordinat GPS atau lokasi default tersedia]": lokasi default dipakai bila GPS tidak tersedia | D2, A5 | 03-3a |
@@ -1135,19 +1141,19 @@ Sengaja tidak digambar:
 |---|---|---|---|
 | 1–8 | Membuka tab Teman, *stream* aktivitas TERBUKA | B1, B2 | 11-pemicu, 11-n1 |
 | 9–11 | `opt` chip olahraga → `ubahFilterOlahraga()` | B3, B4 | 11-n2 |
-| 12–13 | Menekan Gabung → `kirimPermintaanGabung()` | B5 | 11-n3 |
-| 14–15 | `alt` aktivitas sendiri / sudah peserta | D2, B6 | 11-3a, 11-3b |
-| 16–19 | `batch().commit()`: permintaan MENUNGGU + notifikasi | B7 | 11-n4 |
-| 20–21 | "Permintaan gabung terkirim." | B8 | 11-n5 |
-| 22–34 | Pembuat membuka notifikasi, ditandai dibaca, membuka Detail Aktivitas | B9 | 12-pemicu |
-| 35–41 | *Stream* Permintaan Masuk | B10 | 12-n1 |
-| 42–45 | Terima → `runTransaction()` | D3, B11 | 12-n2, 12-n3 |
-| 46–49 | `alt` kuota penuh: "Slot penuh" | D4, B12 | 12-3a |
-| 50–53 | Kuota tersedia: DITERIMA, peserta bertambah, PENUH bila tercapai, notifikasi | B13, D5, B14, B16 | 12-n3, 12-n4, 12-n5 |
-| 54–61 | Tolak → `batch().commit()`: DITOLAK + notifikasi | B15 | 12-2a |
+| 12 | `alt` aktivitas sendiri / sudah peserta: tampil tanpa tombol Gabung | B5, D2, B6 | 11-3a, 11-3b |
+| 13–14 | Menekan Gabung → `kirimPermintaanGabung()` | B18 | 11-n3 |
+| 15–18 | `batch().commit()`: permintaan MENUNGGU + notifikasi | B7 | 11-n4 |
+| 19–20 | "Permintaan gabung terkirim." | B8 | 11-n5 |
+| 21–33 | Pembuat membuka notifikasi, ditandai dibaca, membuka Detail Aktivitas | B9 | 12-pemicu |
+| 34–40 | *Stream* Permintaan Masuk | B10 | 12-n1 |
+| 41–44 | Terima → `runTransaction()` | D3, B11 | 12-n2, 12-n3 |
+| 45–48 | `alt` kuota penuh: "Slot penuh" | D4, B12 | 12-3a |
+| 49–52 | Kuota tersedia: DITERIMA, peserta bertambah, PENUH bila tercapai, notifikasi | B13, D5, B14, B16 | 12-n3, 12-n4, 12-n5 |
+| 53–60 | Tolak → `batch().commit()`: DITOLAK + notifikasi | B15 | 12-2a |
 
 Sengaja tidak digambar:
-- B17 (pemohon membuka notifikasi hasil), karena polanya sama dengan pesan 22–33.
+- B17 (pemohon membuka notifikasi hasil), karena polanya sama dengan pesan 21–32.
 
 **SD-3 (dengan AD-3 dan UC-08/UC-20)**
 
@@ -1253,7 +1259,7 @@ Catatan:
 - K10–K14 digambar **berurutan ke bawah**. Pilihan lain, kalau tempatnya sempit: ke samping kiri ke kanan, tetap dengan panah dari Sprint ke Sprint.
 - K15–K17 boleh bercabang dari K14 dan menyatu di K18. Ketiganya memang pengukuran terpisah yang tidak saling menunggu, jadi percabangan di sini tidak menyesatkan.
 - Diagram ini kerangka berpikir, bukan alur program, jadi tidak memakai Mulai/Selesai maupun keputusan. Ini sama dengan gambar lama.
-- "Wawancara pengelola lapangan" di K6 **hanya ditulis bila wawancara 12–13 Desember jadi dilakukan** (B5). Per 21 Des frasa ini dihapus, karena wawancaranya belum terkonfirmasi. Bila sudah dilakukan, isi K6 menjadi "kuesioner daring 101 responden (1–25 April 2026), wawancara pengelola lapangan, dan data lapangan mitra".
+- "Wawancara pengelola lapangan" **tidak ditulis** di K6. Frasa ini dihapus 21 Des, dan pada 28 Des Galih memutuskan wawancaranya tidak dilakukan (B5).
 - Label Sprint disalin dari Tabel 3.1. Sprint 4 ditambah kata "Reservasi" karena isi Tabel 3.1 baris Sprint 4 memang mencakup reservasi. Kolom Tahapan Tabel 3.1 diubah sama di langkah 4.
 
 ### FC-2 Gambar 3.2 Flowchart Fitur Pencarian Lapangan Berbasis LBS
@@ -1282,7 +1288,7 @@ Keterangan gambar tetap. Masalah pada gambar lama, selain kotak kuning ("Harvesi
 | P5 | Proses | Mengurutkan lapangan dari jarak terdekat | O2 | A12 |
 | O2 | Input/Output | Menampilkan daftar lapangan beserta jaraknya | D3 | A13 |
 | D3 | Keputusan | Ingin melihat peta? | Ya → I3; Tidak → I5 | — |
-| I3 | Input/Output | Membuka tab Peta | O3 | (UC-04) |
+| I3 | Input/Output | Membuka tab Map | O3 | (UC-04) |
 | O3 | Input/Output | Menampilkan marker lapangan di peta | I4 | (UC-04) |
 | I4 | Input/Output | Mengetuk marker lalu menekan "Lihat" | O4 | (UC-04) |
 | I5 | Input/Output | Memilih satu lapangan | O4 | A16 |
@@ -1314,9 +1320,10 @@ Keterangan gambar tetap. Masalah pada gambar lama, selain kotak kuning ("Room", 
 | D2 | Keputusan | Ingin menyaring? | Ya → I3; Tidak → I4 | D1 |
 | I3 | Input/Output | Memilih chip olahraga | O3 | B3 |
 | O3 | Input/Output | Menampilkan aktivitas yang cocok | garis menuju D2 | B4 |
-| I4 | Input/Output | Memilih aktivitas dan menekan Gabung | D3 | B5 |
-| D3 | Keputusan | Aktivitas sendiri atau sudah menjadi peserta? | Ya → O4; Tidak → P2 | D2 |
-| O4 | Input/Output | Menampilkan pesan penolakan | T1 | B6 |
+| I4 | Input/Output | Memilih satu aktivitas | D3 | B5 |
+| D3 | Keputusan | Aktivitas sendiri atau sudah menjadi peserta? | Ya → O4; Tidak → I6 | D2 |
+| O4 | Input/Output | Menampilkan aktivitas tanpa tombol Gabung | T1 | B6 |
+| I6 | Input/Output | Menekan Gabung | P2 | B18 |
 | P2 | Proses | Menyimpan permintaan gabung berstatus MENUNGGU dan mengirim notifikasi PERMINTAAN_GABUNG | O5 | B7 |
 | O5 | Input/Output | Menampilkan "Permintaan gabung terkirim." | I5 | B8 |
 | I5 | Input/Output | Pembuat aktivitas membuka notifikasi permintaan gabung | O6 | B9 |

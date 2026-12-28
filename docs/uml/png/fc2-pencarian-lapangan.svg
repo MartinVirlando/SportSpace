@@ -268,8 +268,8 @@
 <!-- I3 -->
 <g id="node21" class="node">
 <title>I3</title>
-<polygon fill="none" stroke="black" points="236.54,-301.6 99.43,-301.6 82.8,-265.6 219.91,-265.6 236.54,-301.6"/>
-<text text-anchor="middle" x="159.67" y="-280.3" font-family="Arial" font-size="11.00">Membuka tab Peta</text>
+<polygon fill="none" stroke="black" points="236.62,-301.6 101.15,-301.6 84.72,-265.6 220.19,-265.6 236.62,-301.6"/>
+<text text-anchor="middle" x="160.67" y="-280.3" font-family="Arial" font-size="11.00">Membuka tab Map</text>
 </g>
 <!-- y_D3&#45;&gt;I3 -->
 <g id="edge22" class="edge">
@@ -299,8 +299,8 @@
 <!-- I3&#45;&gt;O3 -->
 <g id="edge25" class="edge">
 <title>I3&#45;&gt;O3</title>
-<path fill="none" stroke="black" d="M150.16,-265.46C150.16,-265.46 150.16,-252.55 150.16,-252.55"/>
-<polygon fill="black" stroke="black" points="152.61,-252.55 150.16,-245.55 147.71,-252.55 152.61,-252.55"/>
+<path fill="none" stroke="black" d="M151.14,-265.46C151.14,-265.46 151.14,-252.55 151.14,-252.55"/>
+<polygon fill="black" stroke="black" points="153.59,-252.55 151.14,-245.55 148.69,-252.55 153.59,-252.55"/>
 </g>
 <!-- I4 -->
 <g id="node23" class="node">

@@ -31,7 +31,7 @@ graph ERD {
   R_membalas         [label="membalas"];
   R_memilikiLapangan [label="memiliki"];
   R_melakukan        [label="melakukan"];
-  R_mengonfirmasi    [label="mengonfirmasi"];
+  R_mengelola    [label="mengelola"];
   R_dipesan          [label="dipesan"];
   R_mengunci         [label="mengunci"];
   R_memblokir        [label="memblokir"];
@@ -79,8 +79,8 @@ graph ERD {
   // Booking
   Users -- R_melakukan [label="1"];
   R_melakukan -- Booking [label="N", color="black:invis:black"];
-  Users -- R_mengonfirmasi [label="1"];
-  R_mengonfirmasi -- Booking [label="N", color="black:invis:black"];
+  Users -- R_mengelola [label="1"];
+  R_mengelola -- Booking [label="N", color="black:invis:black"];
   Lapangan -- R_dipesan [label="1"];
   R_dipesan -- Booking [label="N", color="black:invis:black"];
   // SlotBooking dikunci Booking atau diblokir manual oleh mitra (diblokirOleh)

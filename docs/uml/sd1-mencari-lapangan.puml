@@ -22,11 +22,11 @@ autonumber
 Pengguna -> HS: membuka tab Home
 HS -> HVM: muatLapangan(latDefault, lonDefault)
 HVM -> LS: ambilPosisi()
-opt izin lokasi belum diberikan
+opt GPS aktif dan izin lokasi belum diberikan
   LS -> Pengguna: meminta izin akses lokasi
   Pengguna --> LS: mengizinkan atau menolak
 end
-LS -> LS: [izin diberikan dan GPS aktif] mengambil koordinat GPS
+LS -> LS: [GPS aktif dan izin diberikan] mengambil koordinat GPS
 LS --> HVM: HasilLokasi
 
 alt lokasi tidak tersedia dan tanpa lokasi default

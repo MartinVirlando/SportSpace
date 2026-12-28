@@ -121,7 +121,7 @@ Setiap temuan diberi kode supaya bisa dirujuk di langkah kerja (bagian 6). Kolom
 | B2a | 1.1 hlm. 2; 3.2.1 hlm. 37; 3.2.2 hlm. 39 | **(baru, dari data mentah)** Cara mencari rekan tertulis "53,5% teman, 29,7% media sosial, 13,9% WhatsApp". Data sebenarnya: **teman 46 (45,5%), media sosial 36 (35,6%), WhatsApp 17 (16,8%)**, lainnya 2 (2,0%) | Ganti di ketiga tempat | C |
 | B3 | 2.13.4, hlm. 29 | **(baru, terkonfirmasi data)** "56 responden (55,5%)": 56/101 = 55,4%. Angka 55,5 berasal dari menjumlahkan 31,7% + 23,8% yang sudah dibulatkan | 55,4% | C |
 | B4 | 1.1, 1.5, 3.1, 3.2.2 | Bukti kuesioner hanya berupa angka di dalam kalimat dan tidak ada lampiran. **Dari data mentah:** kuesioner tidak menanyakan **usia** maupun **jenis HP**, padahal teks menyebut "101 responden aktif berolahraga berusia 17–35 tahun … pengguna Android". Selain itu, **9 responden (8,9%) menjawab "Tidak Pernah" berolahraga** | Rekap per masalah di 3.2.2 + **Lampiran** (daftar pertanyaan dan rekap). Deskripsi responden diganti dengan yang bisa dibuktikan: disebar daring **1–25 April 2026**, 101 jawaban, dan 92 responden (91,1%) berolahraga minimal 1–2 kali seminggu. Usia 17–35 dan Android disebut sebagai **sasaran penyebaran**, bukan hasil | C |
-| B5 | 1.4.2 hlm. 6; 3.2.1 hlm. 36 | Manfaat bagi pemilik lapangan dan kalimat "telepon/WA rentan miskomunikasi, double booking" belum didukung bukti. Kuesioner hanya untuk pemain, mitra masih simulasi | **Wawancara pemilik lapangan** (12–13 Des), hasilnya masuk 3.2.1 dan lampiran. Kalau gagal: lunakkan klaim menjadi manfaat yang *berpotensi* didapat dan jadikan keterbatasan di Saran | T, lalu C |
+| B5 | 1.4.2 hlm. 6; 3.2.1 hlm. 36 | Manfaat bagi pemilik lapangan dan kalimat "telepon/WA rentan miskomunikasi, double booking" belum didukung bukti. Kuesioner hanya untuk pemain, mitra masih simulasi | ~~Wawancara pemilik lapangan (12–13 Des)~~ **tidak dilakukan (keputusan Galih, 28 Des)**. Jadi: lunakkan klaim menjadi manfaat yang *berpotensi* didapat, dan jadikan keterbatasan di Saran | C |
 | B6 | 3.2.2 poin 2, hlm. 40–41 | **(baru)** Kebutuhan fungsional (8 butir) belum mencakup: autentikasi dan peran akun, notifikasi dalam aplikasi, serta pengelolaan lapangan dan konfirmasi/tolak reservasi oleh mitra. Padahal semuanya ada di Tabel 3.3, use case, dan Black Box. Akibatnya beberapa use case tidak punya kebutuhan asal | Lengkapi daftar kebutuhan fungsional | C |
 | B7 | 3.3.1, hlm. 50 | **(baru)** Teks menyebut "kebutuhan fungsional dan nonfungsional sistem", padahal kebutuhan nonfungsional tidak pernah dijabarkan. Dennis membahas keduanya | Tambah daftar singkat kebutuhan nonfungsional di 3.2.2 (operasional: Android 7.0+, paket Firebase gratis; kinerja; keamanan: Security Rules; bahasa Indonesia) | C |
 | B8 | akhir 3.2.3 | **(baru)** Belum ada satu tempat yang menunjukkan fungsi mana menjawab masalah mana, padahal ini inti permintaan dosen | **Tabel keterlacakan**: Masalah → bukti → kebutuhan fungsional → fungsi (Tabel 3.3) → use case → diagram → kasus uji Black Box → pernyataan evaluasi. Dipakai lagi di 4.3 dan Bab 5 | C |
@@ -307,7 +307,7 @@ Urutan disusun supaya pekerjaan yang paling lama (SUS dan wawancara) dimulai leb
   - [x] 1d. PDF Anantha Sekoh et al. (2025) sudah diterima dan dibaca utuh (bagian 3D2).
   - [ ] 1e. Cocokkan 9 kutipan Dennis dengan buku/PDF (A8-6): hlm. 122, 123, 132, 177, 178, 205, 206, 211, 248. Cek juga apakah ERD dibahas di buku itu.
   - [ ] 1f. Putuskan keterangan "Rancangan Halaman …" (C8).
-  - [ ] 1g. Hubungi 2–3 pengelola lapangan untuk jadwal wawancara 12–13 Desember.
+  - [x] ~~1g. Hubungi 2–3 pengelola lapangan untuk jadwal wawancara 12–13 Desember.~~ Dibatalkan 28 Des: wawancara tidak diperlukan (Galih).
 - [ ] **2. Kamus dan spesifikasi UML (Claude)**, ditulis di `docs/SPESIFIKASI-UML.md`:
   - nama aktor, daftar use case final, dan istilah baku (C24);
   - isi Use Case Description;
@@ -329,6 +329,20 @@ Urutan disusun supaya pekerjaan yang paling lama (SUS dan wawancara) dimulai leb
   - 8 Des: **VP Community Edition 18.1** (gratis, non-komersial) terpasang di laptop Galih, di `%LOCALAPPDATA%\Programs\Visual Paradigm CE 18.1`; installer dicek SHA-256 dan tanda tangan digitalnya. Hasil ekspornya bertanda *watermark* Community Edition, sama dengan 3.8 dan 3.9 yang lama.
   - ~~Cara kerja 8 Des: Claude menulis PlantUML, lalu Galih mengimpornya ke VP~~. Impor ini ternyata tidak bisa (lihat langkah 2), dan jalur XML VP penggantinya juga ditinggalkan pada 21 Des.
   - **Cara kerja sejak 21 Des.** Claude membuat 14 gambar acuan di luar VP. Galih lalu menggambar ulang semuanya di VP dengan melihat gambar itu berdampingan dengan spesifikasi. Gambar acuan bukan gambar final skripsi.
+    - **28 Des: 4 flowchart (FC-1…FC-4) dikerjakan Claude di draw.io**, bukan VP, karena flowchart bukan UML. Hasilnya di `docs/uml/drawio/`: satu berkas `.drawio` berisi 4 halaman dan 4 PNG. Label, bentuk, panah, dan cabang Ya/Tidak sudah dicocokkan dengan tabel spesifikasi bagian 6. Satu beda yang disengaja: FC-2 I3 ditulis "Membuka tab **Map**", sama dengan label di aplikasi dan UC-04 (tabel spesifikasi dan gambar acuan ikut diganti 28 Des).
+    - **28 Des: 10 diagram sisanya dibuat Claude langsung di Visual Paradigm CE** lewat plugin Open API resminya, atas permintaan Galih supaya sama dengan gambar acuan. Hasilnya di `docs/uml/vp/`: proyek `sport-space-uml.vpp` (bisa dibuka dan diedit biasa) dan 10 PNG di `png/`. **Disetujui Galih 28 Des.**
+      - Isi diagram di VP dicocokkan otomatis dengan sumber `.puml`/`.dot` (simpul, alur, *guard*, anggota kelas, multiplisitas, pesan, relasi, kardinalitas, atribut, catatan): semuanya cocok. Setiap gambar juga dibandingkan dengan acuannya, dan `.vpp`-nya sudah dicoba dibuka ulang.
+      - Beda yang berasal dari VP: batang aktor di Sequence digambar penuh, pesan *create* putus-putus, *guard* berada di bawah tab fragmen, panah Activity terbuka, nama kelas tebal, dan ada *watermark* Community Edition.
+      - Beda yang disengaja supaya terbaca: beberapa label dan ujung garis digeser agar tidak bertumpuk (termasuk "0. 10..*" di BookingModel); *lifeline* SD-1 berakhir di atas catatan penutup dan catatan itu lebih pendek; judul bagian di SD-2 dan SD-3 digeser dari *lifeline*.
+      - Di ERD, sisi pemilik pada tiga relasi lemah (Users–menyimpan, AktivitasBermain–memiliki, ForumPost–memiliki) memakai *Generic Connector*, karena VP menolak garis tunggal pada relasi lemah.
+      - Membuat ulang (VP harus tertutup): `bash docs/uml/vp/jalankan.sh`, lalu `node docs/uml/vp/periksa.js <folder hasil>`. Skrip menulis ke folder sementara, jadi suntingan tangan di `sport-space-uml.vpp` tidak tertimpa.
+    - **28 Des: diagram dicocokkan ulang dengan kode, lalu diperbaiki** atas persetujuan Galih. Perbaikannya sudah ada di gambar acuan, VP, draw.io, dan spesifikasi:
+      1. AD-2, SD-2, FC-3, UC-11: aktivitas sendiri atau yang sudah diikuti tampil **tanpa tombol Gabung**, bukan dengan pesan penolakan. "Menekan Gabung" menjadi langkah sendiri, dan SD-2 kini 60 pesan (tadinya 61).
+      2. AD-1, SD-1, UC-03: GPS diperiksa lebih dulu. Bila GPS mati, izin tidak diminta.
+      3. Class (b): enam garis ViewModel → Repository menjadi `0..*` ke `1`. HomeViewModel tetap `1` ke `1`.
+      4. FC-2: "tab Peta" di gambar acuan dan spesifikasi menjadi "tab Map". Versi draw.io sudah benar sejak awal.
+      5. ERD dan Class (a): relasi mitra ke Booking "mengonfirmasi" menjadi **"mengelola"**. Tabel 3.15 menyusul di `_8`.
+      - Kode: K7 selesai. Di Home dan Map, posisi kini dicek ulang saat pengguna **kembali** dari Pengaturan (dulu saat Pengaturan baru dibuka), sesuai UC-03 3b. Tiga test baru di `test/muat_ulang_lokasi_test.dart`. Belum dicoba di HP fisik.
     - Sumber diagram ada di `docs/uml/`. Use Case, Class, dan Sequence ditulis dengan PlantUML (`.puml`). Flowchart, Activity, dan ERD ditulis dengan Graphviz DOT (`.dot`), karena Activity PlantUML tidak bisa menggambar *merge node* dan lajur persis seperti spesifikasi.
     - Hasil gambarnya ada di `docs/uml/png/`. Cara membuat ulang: `bash docs/uml/render.sh [berkas…]`. Alat yang dipakai PlantUML 1.2026.10 di `C:\Users\galih\tools\plantuml\`, dan Chrome headless untuk mengubah SVG menjadi PNG.
     - [x] Ke-14 gambar sudah dirender dan dicocokkan dengan tabel spesifikasi:
@@ -347,7 +361,7 @@ Urutan disusun supaya pekerjaan yang paling lama (SUS dan wawancara) dimulai leb
       - Pilihan sebelumnya (dua lembar, entitas-relasi dan atribut) dibatalkan. `3.20b` tidak dipakai karena tanpa relasi ia bukan ERD.
       - Kekurangan: hasilnya lebar. Saat menggambar di VP, taruh Users di tengah supaya garisnya tidak memanjang, dan tata letak agar muat satu halaman A4 landscape.
     - [x] **Partial key (21 Des).** Key ketiga weak entity (PermintaanGabung.userId, ForumKomentar.komentarId, Favorit.lapanganId) kini bergaris bawah **putus-putus**. Ini sesuai Tabel 2.5 yang menyebut weak entity "tidak memiliki kunci primer sendiri". Akibatnya Tabel 2.5 perlu baris baru (lihat langkah 4).
-    - [x] **K6 FC-1 (21 Des).** Frasa "wawancara pengelola lapangan" dihapus, karena wawancaranya belum terkonfirmasi. Bila wawancara sudah dilakukan (langkah 5), frasa itu dikembalikan sesuai catatan di SPESIFIKASI-UML FC-1.
+    - [x] **K6 FC-1 (21 Des).** Frasa "wawancara pengelola lapangan" dihapus, karena wawancaranya belum terkonfirmasi. 28 Des: wawancara dipastikan tidak dilakukan, jadi FC-1 yang sekarang sudah final untuk butir ini.
     - Tambahan "memiliki slot" di Tabel 3.15 masuk langkah 4, karena itu perubahan docx.
     - [x] **Pemeriksaan silang mekanis (21 Des)**, dengan skrip yang membaca berkas diagram, spesifikasi, kode, dan teks `_7`:
       - AD-1…AD-3 dan FC-1…FC-4 ↔ tabel spesifikasi: setiap node, label, lajur, panah, dan *guard* cocok.
@@ -355,7 +369,7 @@ Urutan disusun supaya pekerjaan yang paling lama (SUS dan wawancara) dimulai leb
       - SD ↔ Class (b): setiap partisipan adalah kelas di (b), dan setiap pesan adalah operasi kelas penerimanya, dengan parameter yang sama.
       - Class (b) ↔ kode: 11 kelas, 49 operasi, dan 27 atribut semuanya ada di `lib/`.
       - Use Case 3.4 ↔ spesifikasi 1.3: 20 nama, asosiasi, *include*, *extend*, dan generalisasi cocok.
-      - Tabel 3.15 ↔ ERD (b) ↔ Class (a) ↔ `lib/models`: bedanya hanya yang sudah diputuskan, yaitu K5 (Favorit, `olahragaFavorit`, `lokasiDefault`), `slotTersedia`/`jarakKm` (4.2), dan K7 (`postId`/`komentarId` masih `id` di kode, tugas kode SPESIFIKASI 4.5 belum dikerjakan).
+      - Tabel 3.15 ↔ ERD (b) ↔ Class (a) ↔ `lib/models`: bedanya hanya yang sudah diputuskan, yaitu K5 (Favorit, `olahragaFavorit`, `lokasiDefault`), `slotTersedia`/`jarakKm` (4.2), dan K7 (`postId`/`komentarId` saat itu masih `id` di kode; selesai 28 Des).
     - [x] **Diperbaiki dari hasil pemeriksaan itu:**
       - Sequence: `notifyListeners()` sebelumnya digambar sebagai pesan ViewModel → Screen. Ini melanggar aturan 5.2, karena Screen tidak punya operasi itu dan di VP operasinya tidak bisa dipilih. Sekarang digambar sebagai *self-message* pada ViewModel (warisan ChangeNotifier), ditambah *note* "Screen mendengarkan ViewModel lewat Provider". Nomor pesan tidak berubah. Spesifikasi 4.3 dan 5.1 ikut diperbaiki.
       - Class (a): "AktivitasBermain *diikuti peserta* User" diganti menjadi "User **mengikuti (peserta)** AktivitasBermain", supaya namanya sama dengan relasi ERD. Multiplisitasnya tetap.
@@ -363,7 +377,7 @@ Urutan disusun supaya pekerjaan yang paling lama (SUS dan wawancara) dimulai leb
       - Di gambar acuan Class (a), dua multiplisitas di ujung BookingModel bertumpuk sehingga terbaca "0. 10..*". Isi yang benar: `0..1` untuk *merujuk (refId)* dan `0..*` untuk *dipesan*, sesuai berkas `.puml`.
 - [ ] **4. Revisi teks `_8` yang tidak menunggu data (Claude)**:
   - Bab 2: A8-1…A8-5;
-  - Bab 1–3 benang merah: B1, B3, B6–B13;
+  - Bab 1–3 benang merah: B1, B3, B5 (melunakkan klaim sisi pemilik lapangan, tanpa wawancara), B6–B13;
   - UML di teks: A2-1, A3-6, A5-4, A5-7, A7-2;
   - ERD (dari langkah 3, 21 Des):
     - Tabel 3.15 kolom Atribut dan baris baru (K5): Users ditambah `olahragaFavorit[]` dan `lokasiDefault`. Tambah baris **Favorit**: `lapanganId` (PK sekaligus FK), `namaLapangan`, `dibuatPada`, dengan relasi "Subkoleksi dari Users; disimpan oleh Users; merujuk ke Lapangan";
@@ -378,7 +392,7 @@ Urutan disusun supaya pekerjaan yang paling lama (SUS dan wawancara) dimulai leb
   - Bab 4: B11, B15, B16, kerangka 4.3.3;
   - proofreading C1–C24, kecuali yang menunggu keputusan;
   - penomoran ulang (F).
-- [ ] **5. Wawancara pemilik lapangan (Galih, 12–13 Desember).** Claude lalu menulis hasilnya ke 3.2.1 dan 1.4.2 serta lampiran (B5).
+- [x] ~~**5. Wawancara pemilik lapangan (Galih, 12–13 Desember).**~~ Dibatalkan 28 Des: tidak diperlukan (Galih). Bukti utama tetap kuesioner 101 responden. Penggantinya masuk langkah 4: klaim dari sisi pemilik lapangan di 1.4.2 dan 3.2.1 dilunakkan (B5), dan keterbatasannya ditulis di Saran. Pedoman di 5b tidak dipakai.
 - [ ] **6. Rekap kuesioner pra-penelitian (Claude, setelah 1c):** B2, B4, beserta tabel/grafik dan lampiran instrumen.
 - [ ] **7. Data lapangan (tim):**
   - SUS + PM ke 20–30 responden;
@@ -388,7 +402,7 @@ Urutan disusun supaya pekerjaan yang paling lama (SUS dan wawancara) dimulai leb
   - 4.3.1c, 4.3.2, 4.3.3 dari data;
   - Simpulan (B17) dan Saran (B18);
   - tempel diagram;
-  - lampiran (kuesioner, rekap, wawancara, bukti uji);
+  - lampiran (kuesioner, rekap, bukti uji);
   - B19;
   - Daftar Isi (dan Daftar Lampiran bila diminta template).
 - [ ] **9. Proofreading bergiliran:** Claude sebagai pembaca pertama atas `_8` lengkap, lalu tim sesuai urutan yang disepakati. Setiap pembaca bekerja dari hasil perbaikan pembaca sebelumnya.
@@ -396,8 +410,7 @@ Urutan disusun supaya pekerjaan yang paling lama (SUS dan wawancara) dimulai leb
 
 **Bahan untuk konsultasi berikutnya (opsional):**
 - "teman" vs "rekan" pada judul (C22);
-- apakah Activity/Sequence untuk tiga use case utama sudah cukup;
-- apakah satu narasumber wawancara cukup.
+- apakah Activity/Sequence untuk tiga use case utama sudah cukup.
 
 **Sumber terkait:**
 - `docs/SISA-REVISI-SKRIPSI.md` (riwayat `_2`–`_7`, kotak gambar, artikel Anantha Sekoh);

@@ -29,10 +29,14 @@ digraph AD1 {
     label="Sistem"; color=black;
     atasS [shape=point, style=invis]; bawahS [shape=point, style=invis];
     M1  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
+    D5  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
+    g_D5_A2 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[GPS aktif]"];
+    g_D5_M4 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[GPS mati]"];
+    M4  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
     A2  [label="Meminta izin akses lokasi"];
     D1  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
-    g_D1_A4 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[izin diberikan dan GPS aktif]"];
-    g_D1_D2 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[izin ditolak atau GPS mati]"];
+    g_D1_A4 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[izin diberikan]"];
+    g_D1_M4 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[izin ditolak]"];
     A4  [label="Mengambil koordinat\nGPS pengguna"];
     D2  [shape=diamond, style=solid, label="", width=0.32, height=0.32, fixedsize=true];
     g_D2_A5 [shape=plaintext, fontsize=10, margin="0.02,0.01", height=0.2, label="[ada lokasi default]"];
@@ -70,9 +74,14 @@ digraph AD1 {
   A16 -> bawahP [style=invis]; F1c -> bawahS [style=invis];
 
   // Alur
-  N0 -> A1 -> M1 -> A2 -> A3 -> D1;
+  // GPS diperiksa lebih dulu (LocationService.ambilPosisi); bila mati, izin tidak diminta.
+  N0 -> A1 -> M1 -> D5;
+  D5 -> g_D5_A2 [arrowhead=none]; g_D5_A2 -> A2;
+  D5 -> g_D5_M4 [arrowhead=none]; g_D5_M4 -> M4;
+  A2 -> A3 -> D1;
   D1 -> g_D1_A4 [arrowhead=none]; g_D1_A4 -> A4;
-  D1 -> g_D1_D2 [arrowhead=none]; g_D1_D2 -> D2;
+  D1 -> g_D1_M4 [arrowhead=none]; g_D1_M4 -> M4;
+  M4 -> D2;
   D2 -> g_D2_A5 [arrowhead=none]; g_D2_A5 -> A5;
   D2 -> g_D2_A6 [arrowhead=none]; g_D2_A6 -> A6;
   A6 -> A7;
