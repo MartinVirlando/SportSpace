@@ -122,7 +122,7 @@ class _BuatPostBodyState extends State<_BuatPostBody> {
     if (postLama != null) {
       // ---- Mode edit ----
       error = await vm.simpanEdit(
-        postId: postLama.id,
+        postId: postLama.postId,
         teks: teks,
         gambarBase64: _gambarBase64,
       );
@@ -131,7 +131,7 @@ class _BuatPostBodyState extends State<_BuatPostBody> {
         // Kembalikan versi terbaru ke layar Detail.
         Navigator.of(context).pop(
           ForumPostModel(
-            id: postLama.id,
+            postId: postLama.postId,
             userId: postLama.userId,
             namaUser: postLama.namaUser,
             teks: teks,
