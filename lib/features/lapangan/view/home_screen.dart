@@ -32,9 +32,19 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  /// Mendengarkan siklus hidup aplikasi: `onResume` dipanggil saat pengguna
+  /// kembali ke aplikasi, misalnya dari halaman Pengaturan HP.
+  late final AppLifecycleListener _pendengarSiklus;
+
+  /// `true` sejak "Buka Pengaturan" ditekan sampai pengguna kembali.
+  /// Tanpa penanda ini, dialog izin lokasi (yang juga menjeda aplikasi)
+  /// akan memicu pemuatan ulang, lalu dialognya muncul lagi berulang-ulang.
+  bool _menungguPengaturan = false;
+
   @override
   void initState() {
     super.initState();
+    _pendengarSiklus = AppLifecycleListener(onResume: _saatKembaliKeAplikasi);
 
     // `context.read` dipakai di initState karena kita hanya ingin
     // memanggil sebuah fungsi, bukan ikut membangun ulang widget.
@@ -44,6 +54,25 @@ class _HomeScreenState extends State<HomeScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _muatLapanganDenganLokasiDefault(context);
     });
+  }
+
+  @override
+  void dispose() {
+    _pendengarSiklus.dispose();
+    super.dispose();
+  }
+
+  Future<void> _bukaPengaturan() {
+    _menungguPengaturan = true;
+    return context.read<HomeViewModel>().bukaPengaturanLokasi();
+  }
+
+  /// AB-03: posisi dicek ulang setelah pengguna KEMBALI dari Pengaturan,
+  /// bukan saat Pengaturan baru dibuka (GPS-nya belum sempat dinyalakan).
+  void _saatKembaliKeAplikasi() {
+    if (!_menungguPengaturan) return;
+    _menungguPengaturan = false;
+    _muatLapanganDenganLokasiDefault(context);
   }
 
   @override
@@ -106,7 +135,7 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 14),
               if (vm.pakaiLokasiDefault) const _SpandukLokasiDefault(),
               // Expanded supaya daftar mengisi sisa layar dan bisa digulir.
-              Expanded(child: _Isi(vm: vm)),
+              Expanded(child: _Isi(vm: vm, onBukaPengaturan: _bukaPengaturan)),
             ],
           ),
         ),
@@ -133,8 +162,9 @@ Future<void> _muatLapanganDenganLokasiDefault(BuildContext context) {
 /// layar putih polos" di Definisi Selesai PRD Bagian 12 poin 5.
 class _Isi extends StatelessWidget {
   final HomeViewModel vm;
+  final VoidCallback onBukaPengaturan;
 
-  const _Isi({required this.vm});
+  const _Isi({required this.vm, required this.onBukaPengaturan});
 
   @override
   Widget build(BuildContext context) {
@@ -159,12 +189,7 @@ class _Isi extends StatelessWidget {
           judul: AppStrings.lokasiBelumAktif,
           keterangan: AppStrings.lokasiKeterangan,
           labelTombol: AppStrings.bukaPengaturan,
-          onTekan: () async {
-            await context.read<HomeViewModel>().bukaPengaturanLokasi();
-            if (context.mounted) {
-              await _muatLapanganDenganLokasiDefault(context);
-            }
-          },
+          onTekan: onBukaPengaturan,
         );
 
       case KondisiHome.kosong:

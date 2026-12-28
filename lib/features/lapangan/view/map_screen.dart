@@ -34,12 +34,41 @@ class MapScreen extends StatefulWidget {
 }
 
 class _MapScreenState extends State<MapScreen> {
+  /// Mendengarkan siklus hidup aplikasi: `onResume` dipanggil saat pengguna
+  /// kembali ke aplikasi, misalnya dari halaman Pengaturan HP.
+  late final AppLifecycleListener _pendengarSiklus;
+
+  /// `true` sejak "Buka Pengaturan" ditekan sampai pengguna kembali.
+  /// Tanpa penanda ini, dialog izin lokasi (yang juga menjeda aplikasi)
+  /// akan memicu pemuatan ulang, lalu dialognya muncul lagi berulang-ulang.
+  bool _menungguPengaturan = false;
+
   @override
   void initState() {
     super.initState();
+    _pendengarSiklus = AppLifecycleListener(onResume: _saatKembaliKeAplikasi);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _muatPetaDenganLokasiDefault(context);
     });
+  }
+
+  @override
+  void dispose() {
+    _pendengarSiklus.dispose();
+    super.dispose();
+  }
+
+  Future<void> _bukaPengaturan() {
+    _menungguPengaturan = true;
+    return context.read<MapViewModel>().bukaPengaturanLokasi();
+  }
+
+  /// AB-03: posisi dicek ulang setelah pengguna KEMBALI dari Pengaturan,
+  /// bukan saat Pengaturan baru dibuka (GPS-nya belum sempat dinyalakan).
+  void _saatKembaliKeAplikasi() {
+    if (!_menungguPengaturan) return;
+    _menungguPengaturan = false;
+    _muatPetaDenganLokasiDefault(context);
   }
 
   @override
@@ -48,7 +77,9 @@ class _MapScreenState extends State<MapScreen> {
 
     return Scaffold(
       backgroundColor: context.warna.background,
-      body: SafeArea(child: _Isi(vm: vm)),
+      body: SafeArea(
+        child: _Isi(vm: vm, onBukaPengaturan: _bukaPengaturan),
+      ),
     );
   }
 }
@@ -66,8 +97,9 @@ Future<void> _muatPetaDenganLokasiDefault(BuildContext context) {
 
 class _Isi extends StatelessWidget {
   final MapViewModel vm;
+  final VoidCallback onBukaPengaturan;
 
-  const _Isi({required this.vm});
+  const _Isi({required this.vm, required this.onBukaPengaturan});
 
   @override
   Widget build(BuildContext context) {
@@ -91,12 +123,7 @@ class _Isi extends StatelessWidget {
           judul: AppStrings.lokasiBelumAktif,
           keterangan: AppStrings.lokasiKeterangan,
           labelTombol: AppStrings.bukaPengaturan,
-          onTekan: () async {
-            await context.read<MapViewModel>().bukaPengaturanLokasi();
-            if (context.mounted) {
-              await _muatPetaDenganLokasiDefault(context);
-            }
-          },
+          onTekan: onBukaPengaturan,
         );
 
       case KondisiMap.berhasil:
