@@ -272,7 +272,7 @@ Hasil uji ditulis di sini supaya cara kerja diagram berikutnya bisa disesuaikan.
   - 3b. GPS mati (izin tidak diminta) atau izin ditolak, tanpa lokasi default: sistem menampilkan "Lokasi belum aktif" dengan tombol "Buka Pengaturan". Setelah pengguna kembali dari pengaturan, sistem mengulang dari langkah 2 (BB-06).
   - 5a. Data gagal dimuat: sistem menampilkan pesan kesalahan dengan tombol Coba Lagi.
   - 7a. Tidak ada data lapangan: sistem menampilkan "Belum ada lapangan di sekitar kamu."
-  - S-1a. Tidak ada lapangan yang cocok: sistem menampilkan "Tidak ada lapangan yang cocok dengan pencarian ini."
+  - S-1a. Tidak ada lapangan yang cocok: sistem menampilkan "Tidak ada hasil" dengan keterangan "Coba ubah kata kunci atau pilih olahraga lain."
 
 ### UC-04 Melihat Peta Lapangan
 
@@ -373,8 +373,8 @@ Hasil uji ditulis di sini supaya cara kerja diagram berikutnya bisa disesuaikan.
 - **Alur alternatif/eksepsi:**
   - 1a. *Rating* lama gagal dimuat: sistem menampilkan pesan dengan tombol Coba Lagi, dan form tidak dibuka.
   - 2a. Pengguna sudah pernah menilai lapangan ini: form berjudul "Ubah Rating" dan terisi nilai lama. Di langkah 5, `jumlahRating` tetap dan `ratingTotal` disesuaikan dengan selisih nilainya (BB-22).
+  - 3a. Ulasan mencapai 500 karakter: kolom ulasan tidak menerima karakter berikutnya.
   - 4a. Bintang belum dipilih: sistem menampilkan "Pilih rating bintang dulu."
-  - 4b. Ulasan lebih dari 500 karakter: sistem menampilkan "Ulasan maksimal 500 karakter."
   - 5a. Penyimpanan gagal: sistem menampilkan "Gagal mengirim rating. Coba lagi."
 
 ### UC-08 Mengajukan Reservasi
@@ -460,15 +460,15 @@ Hasil uji ditulis di sini supaya cara kerja diagram berikutnya bisa disesuaikan.
      - catatan (opsional).
      
      Isian pendukung lain (jenis aktivitas, biaya per orang, dan visibilitas) dijelaskan di Tabel 4.5.
-  3. Pengguna menekan Simpan.
+  3. Pengguna menekan "Buat Aktivitas".
   4. Sistem memeriksa isian.
   5. Sistem menyimpan aktivitas berstatus TERBUKA, dengan pembuat tercatat sebagai peserta pertama.
   6. Aktivitas tampil di daftar Cari Rekan (BB-14).
 - ***Subflow*:** —
 - **Alur alternatif/eksepsi:**
   - 1a. Daftar lapangan gagal dimuat: sistem menampilkan "Gagal memuat daftar lapangan."
-  - 4a. Waktu sudah lewat: sistem menampilkan "Waktu aktivitas harus di masa depan." (BB-15), lalu kembali ke langkah 2.
-  - 4b. Isian lain tidak valid ("Lapangan wajib dipilih.", "Pilih tingkat kemampuan dulu.", atau "Jumlah pemain dibutuhkan harus 2-30."): sistem menampilkan pesannya, lalu kembali ke langkah 2.
+  - 4a. Waktu sudah lewat: sistem menampilkan "Waktu harus di masa depan." (BB-15), lalu kembali ke langkah 2.
+  - 4b. Isian lain tidak valid ("Lapangan wajib dipilih.", "Pilih tingkat kemampuan dulu.", atau "Jumlah pemain antara 2 dan 30."): sistem menampilkan pesannya, lalu kembali ke langkah 2.
   - 5a. Aktivitas privat (fitur pendukung): sistem membuat kode akses 6 karakter dan menampilkannya. Aktivitas ini tidak tampil di daftar umum.
   - 5b. Penyimpanan gagal: sistem menampilkan "Gagal membuat aktivitas. Coba lagi."
 
@@ -603,7 +603,7 @@ Hasil uji ditulis di sini supaya cara kerja diagram berikutnya bisa disesuaikan.
 - ***Subflow*:**
   - S-1 Mengedit *post* (khusus pemilik):
     1. Pemilik menekan menu ⋮ lalu "Edit Post".
-    2. Pemilik mengubah isi *post* dan menekan Kirim.
+    2. Pemilik mengubah isi *post* dan menekan Simpan.
     3. Sistem menyimpan perubahan dan menandai *post* dengan "(diedit)" (BB-47).
   - S-2 Menghapus *post* (khusus pemilik):
     1. Pemilik menekan menu ⋮ lalu "Hapus Post".
@@ -638,7 +638,7 @@ Hasil uji ditulis di sini supaya cara kerja diagram berikutnya bisa disesuaikan.
 - ***Subflow*:** —
 - **Alur alternatif/eksepsi:**
   - 1a. Belum ada komentar: sistem menampilkan "Belum ada komentar. Jadilah yang pertama!"
-  - 3a. Komentar kosong: sistem menampilkan "Komentar tidak boleh kosong."
+  - 3a. Komentar kosong: sistem tidak mengirim apa pun, dan pengguna tetap di Detail Post.
   - 4a. Penyimpanan gagal: sistem menampilkan "Gagal mengirim komentar. Coba lagi."
 
 ### UC-17 Melihat Notifikasi
@@ -663,7 +663,7 @@ Hasil uji ditulis di sini supaya cara kerja diagram berikutnya bisa disesuaikan.
 - **Alur alternatif/eksepsi:**
   - 1a. Belum ada notifikasi: sistem menampilkan "Belum ada notifikasi."
   - 1b. Notifikasi gagal dimuat: sistem menampilkan "Gagal memuat notifikasi. Coba lagi."
-  - 3a. Penandaan gagal: sistem menampilkan "Gagal menandai notifikasi. Coba lagi."
+  - 3a. Penandaan gagal: halaman tujuan tidak dibuka, dan notifikasi tetap berstatus belum dibaca.
   - 4a. Tipe PESERTA_KELUAR atau AKTIVITAS_DIBATALKAN: notifikasi hanya ditandai sudah dibaca, tanpa membuka halaman lain.
 - **Kasus uji:** belum ada (B16). Usulan: "Menekan notifikasi PERMINTAAN_GABUNG → Detail Aktivitas terbuka dan notifikasi tidak lagi berstatus belum dibaca."
 
@@ -1023,7 +1023,7 @@ Relasi dan multiplisitasnya ada di berkas `.puml` dan diturunkan dari kolom Rela
 
 - [x] (28 Des) Rename `ForumPostModel.id` → `postId` dan `ForumKomentarModel.id` → `komentarId` beserta seluruh pemakainya, lalu `toMap()` → `toFirestore()` pada kedua model.
 - [x] (28 Des) Jalankan `flutter analyze` dan `flutter test`, lalu pemeriksaan lapisan (`grep … cloud_firestore`).
-- [ ] Commit di cabang tersendiri. Perubahan di `models/` hanya boleh di-merge integrator.
+- [x] (28 Des) Commit di cabang tersendiri (`perbaikan/nama-forum-dan-cek-ulang-lokasi`). Perubahan di `models/` hanya boleh di-merge integrator.
 - Nama field di dokumen Firestore **tidak** berubah, karena ID diambil dari `doc.id` dan tidak disimpan sebagai field. Jadi tidak perlu migrasi data maupun perubahan Security Rules. (Sudah dicek 8 Des: `toMap()` kedua model tidak menyimpan `id`, dan pemakainya hanya ada di `buat_post_screen.dart` dan `detail_post_screen.dart`.)
 
 ## 5. Sequence Diagram ×3
