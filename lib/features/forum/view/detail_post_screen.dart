@@ -29,7 +29,7 @@ class DetailPostScreen extends StatelessWidget {
     return ChangeNotifierProvider<DetailPostViewModel>(
       create: (context) => DetailPostViewModel(
         repository: context.read<ForumRepository>(),
-        postId: post.id,
+        postId: post.postId,
       ),
       child: _DetailPostBody(post: post),
     );

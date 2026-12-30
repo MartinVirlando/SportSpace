@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class ForumPostModel {
-  final String id;
+  final String postId;
   final String userId;
   final String namaUser;
   final String teks;
@@ -13,7 +13,7 @@ class ForumPostModel {
   final DateTime? dieditPada;
 
   const ForumPostModel({
-    required this.id,
+    required this.postId,
     required this.userId,
     required this.namaUser,
     required this.teks,
@@ -29,7 +29,7 @@ class ForumPostModel {
   ) {
     final data = doc.data() ?? {};
     return ForumPostModel(
-      id: doc.id,
+      postId: doc.id,
       userId: data['userId'] as String? ?? '',
       namaUser: data['namaUser'] as String? ?? 'Pengguna',
       teks: data['teks'] as String? ?? '',
@@ -41,8 +41,8 @@ class ForumPostModel {
   }
 
   /// Mengubah objek Dart menjadi Map untuk disimpan ke Firestore.
-  /// `id` tidak dimasukkan karena id sudah jadi nama dokumennya.
-  Map<String, dynamic> toMap() {
+  /// `postId` tidak dimasukkan karena sudah jadi nama dokumennya.
+  Map<String, dynamic> toFirestore() {
     return {
       'userId': userId,
       'namaUser': namaUser,
