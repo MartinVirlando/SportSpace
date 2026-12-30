@@ -37,17 +37,17 @@ garis	jenis=alur	dari=R17	ke=F1	titik=124,1346;124,1366
 garis	jenis=alur	dari=R2	ke=M1	titik=254,209;254,216;185,216;185,230
 garis	jenis=alur	dari=M2	ke=R4	titik=403,359;403,379
 garis	jenis=alur	dari=R4	ke=D1	titik=403,418;403,438
-garis	jenis=alur	dari=D1	ke=R5	guard=tidak ada jam tersedia	titik=403,464;403,490;427,490;427,519	label=443,490
-garis	jenis=alur	dari=D1	ke=R6	guard=ada jam tersedia	titik=390,451;329,451;329,490;264,490;264,492;181,492;181,519	label=309,490
+garis	jenis=alur	dari=D1	ke=R5	guard=tidak ada jam tersedia	titik=403,464;403,519	label=403,491	sisi=kanan
+garis	jenis=alur	dari=D1	ke=R6	guard=ada jam tersedia	titik=390,451;150,451;150,519	label=325,451	sisi=atas
 garis	jenis=alur	dari=R5	ke=M1	titik=293,533;244,533;244,242;197,242
 garis	jenis=alur	dari=R7	ke=R8	titik=224,599;149,599;149,637
 garis	jenis=alur	dari=R9	ke=D2	titik=388,747;388,791;421,791
 garis	jenis=jangkar	dari=R9	ke=nSlot	titik=393,728;426,728
-garis	jenis=alur	dari=D2	ke=R10	guard=ada slot yang sudah terisi	titik=446,791;582,791;582,830;631,830;631,865	label=582,830
-garis	jenis=alur	dari=D2	ke=R11	guard=semua slot kosong	titik=433,803;433,859	label=433,830
+garis	jenis=alur	dari=D2	ke=R10	guard=ada slot yang sudah terisi	titik=446,791;640,791;640,865	label=551,791	sisi=atas
+garis	jenis=alur	dari=D2	ke=R11	guard=semua slot kosong	titik=433,803;433,859	label=433,831	sisi=kiri
 garis	jenis=alur	dari=R10	ke=M2	titik=691,865;691,346;415,346
 garis	jenis=alur	dari=R11	ke=R12	titik=567,911;567,931
-garis	jenis=jangkar	dari=R11	ke=nSlot	titik=499,859;499,758
+garis	jenis=jangkar	dari=R11	ke=nSlot	titik=463,859;463,758
 garis	jenis=alur	dari=R12	ke=R13	titik=703,970;703,1010;927,1010
 garis	jenis=alur	dari=R14	ke=D3	titik=901,1076;957,1076;957,1109
 garis	jenis=alur	dari=R15	ke=M3	titik=334,1241;334,1261
@@ -56,5 +56,5 @@ garis	jenis=alur	dari=R16	ke=M3	titik=585,1241;585,1274;347,1274
 garis	jenis=jangkar	dari=R16	ke=nTanggap	titik=694,1216;725,1216
 garis	jenis=alur	dari=M3	ke=R17	titik=334,1287;334,1327;197,1327
 garis	jenis=alur	dari=R13	ke=R14	titik=936,1030;936,1063;901,1063
-garis	jenis=alur	dari=D3	ke=R15	guard=konfirmasi	titik=957,1134;957,1161;362,1161;362,1189	label=957,1161
-garis	jenis=alur	dari=D3	ke=R16	guard=tolak	titik=970,1121;1035,1121;1035,1170;626,1170;626,1189	label=1048,1161
+garis	jenis=alur	dari=D3	ke=R15	guard=konfirmasi	titik=957,1134;957,1150;334,1150;334,1189	label=862,1150	sisi=atas
+garis	jenis=alur	dari=D3	ke=R16	guard=tolak	titik=970,1121;1035,1121;1035,1166;585,1166;585,1189	label=1005,1121	sisi=atas

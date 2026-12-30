@@ -35,16 +35,16 @@ bentuk	id=B15	jenis=aksi	x=595	y=1331	w=222	h=52	nama=Mengubah status permintaan
 garis	jenis=alur	dari=N0	ke=B1	titik=275,91;275,110
 garis	jenis=alur	dari=B1	ke=B2	titik=312,150;312,190;352,190
 garis	jenis=alur	dari=M1	ke=D1	titik=312,255;312,287;270,287
-garis	jenis=alur	dari=D1	ke=B3	guard=ingin menyaring	titik=257,300;257,355	label=257,326
-garis	jenis=alur	dari=D1	ke=B5	guard=tidak menyaring	titik=245,287;114,287;114,355	label=114,326
+garis	jenis=alur	dari=D1	ke=B3	guard=ingin menyaring	titik=257,300;257,355	label=257,327	sisi=kiri
+garis	jenis=alur	dari=D1	ke=B5	guard=tidak menyaring	titik=245,287;89,287;89,355	label=172,287	sisi=atas
 garis	jenis=alur	dari=B3	ke=B4	titik=326,375;449,375;449,414
 garis	jenis=alur	dari=B5	ke=D2	titik=89,394;89,434;353,434
 garis	jenis=alur	dari=B18	ke=B7	titik=326,549;397,549;397,581
 garis	jenis=alur	dari=B17	ke=F3	titik=264,1487;264,1507
 garis	jenis=alur	dari=B2	ke=M1	titik=365,209;365,214;312,214;312,229
 garis	jenis=alur	dari=B4	ke=M1	titik=487,414;487,242;325,242
-garis	jenis=alur	dari=D2	ke=B6	guard=aktivitas sendiri atau\nsudah menjadi peserta	titik=378,434;394,434;394,464;660,464;660,522	label=660,487
-garis	jenis=alur	dari=D2	ke=B18	guard=boleh bergabung	titik=365,446;365,535;326,535	label=428,487
+garis	jenis=alur	dari=D2	ke=B6	guard=aktivitas sendiri atau\nsudah menjadi peserta	titik=378,434;394,434;394,468;693,468;693,522	label=693,494	sisi=kiri
+garis	jenis=alur	dari=D2	ke=B18	guard=boleh bergabung	titik=365,446;365,535;326,535	label=365,494	sisi=kanan
 garis	jenis=alur	dari=B6	ke=F1	titik=744,561;744,607;760,607
 garis	jenis=alur	dari=B7	ke=B8	titik=546,633;546,653
 garis	jenis=jangkar	dari=B7	ke=nB7	titik=574,608;605,608
@@ -52,12 +52,12 @@ garis	jenis=alur	dari=B8	ke=B9	titik=680,674;858,674;858,713
 garis	jenis=alur	dari=B10	ke=D3	titik=817,799;873,799;873,832
 garis	jenis=alur	dari=B11	ke=D4	titik=516,963;516,993
 garis	jenis=jangkar	dari=B11	ke=nTrx	titik=568,944;599,944
-garis	jenis=alur	dari=D4	ke=B12	guard=kuota penuh	titik=516,1019;516,1045;492,1045;492,1080	label=492,1045
-garis	jenis=alur	dari=D4	ke=B13	guard=kuota tersedia	titik=529,1006;636,1006;636,1045;635,1045;635,1074	label=635,1045
+garis	jenis=alur	dari=D4	ke=B12	guard=kuota penuh	titik=516,1019;516,1080	label=516,1048	sisi=kiri
+garis	jenis=alur	dari=D4	ke=B13	guard=kuota tersedia	titik=529,1006;699,1006;699,1074	label=600,1006	sisi=atas
 garis	jenis=alur	dari=B12	ke=F2	titik=466,1120;466,1148
 garis	jenis=alur	dari=B13	ke=D5	titik=663,1126;663,1146
-garis	jenis=alur	dari=D5	ke=B14	guard=jumlah pemain tercapai	titik=651,1158;584,1158;584,1198;527,1198;527,1226	label=527,1198
-garis	jenis=alur	dari=D5	ke=M2	guard=belum tercapai	titik=663,1171;663,1298;524,1298	label=663,1245
+garis	jenis=alur	dari=D5	ke=B14	guard=jumlah pemain tercapai	titik=651,1158;512,1158;512,1226	label=580,1158	sisi=atas
+garis	jenis=alur	dari=D5	ke=M2	guard=belum tercapai	titik=663,1171;663,1298;524,1298	label=663,1235	sisi=kanan
 garis	jenis=alur	dari=B14	ke=M2	titik=512,1266;512,1285
 garis	jenis=alur	dari=M2	ke=B16	titik=512,1311;512,1337
 garis	jenis=alur	dari=B16	ke=M3	titik=482,1377;482,1403
@@ -65,5 +65,5 @@ garis	jenis=jangkar	dari=B16	ke=nTrx	titik=400,1357;371,1357;371,969;599,969
 garis	jenis=alur	dari=B15	ke=M3	titik=706,1383;706,1415;494,1415
 garis	jenis=alur	dari=M3	ke=B17	titik=482,1428;482,1462;326,1462
 garis	jenis=alur	dari=B9	ke=B10	titik=852,752;852,786;817,786
-garis	jenis=alur	dari=D3	ke=B11	guard=terima	titik=873,857;873,884;543,884;543,923	label=873,884
-garis	jenis=alur	dari=D3	ke=B15	guard=tolak	titik=886,844;919,844;919,1357;817,1357	label=919,1297
+garis	jenis=alur	dari=D3	ke=B11	guard=terima	titik=873,857;873,886;516,886;516,923	label=873,872	sisi=kanan
+garis	jenis=alur	dari=D3	ke=B15	guard=tolak	titik=886,844;960,844;960,1357;817,1357	label=925,844	sisi=atas

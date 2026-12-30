@@ -34,7 +34,7 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
   private void galat(String apa, Throwable t) {
     System.out.println("GAGAL " + apa + ": " + t);
     StackTraceElement[] s = t.getStackTrace();
-    for (int i = 0; i < Math.min(8, s.length); i++) System.out.println("   " + s[i]);
+    for (int i = 0; i < s.length; i++) if (i < 8 || s[i].getClassName().startsWith("BuatDiagram")) System.out.println("   " + s[i]);
   }
 
   private void jalan(String berkasAtur) throws Exception {
@@ -67,10 +67,13 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
       for (IModelElement m : p.toAllLevelModelElementArray(jenis)) { try { m.delete(); } catch (RuntimeException sudahTerhapus) { /* ikut terhapus bersama induknya */ } }
   }
 
-  private void ekspor(IDiagramUIModel d, File berkas, float skala) {
+  /** Mesin gambar ERD belum siap di detik-detik awal dan ekspornya gagal tanpa galat, jadi diulang sampai berkasnya ada. */
+  private void ekspor(IDiagramUIModel d, File berkas, float skala) throws Exception {
     ExportDiagramAsImageOption o = new ExportDiagramAsImageOption(ExportDiagramAsImageOption.IMAGE_TYPE_PNG);
     o.setScale(skala); o.setTextAntiAliasing(true); o.setGraphicAntiAliasing(true);
-    ApplicationManager.instance().getModelConvertionManager().exportDiagramAsImage(d, berkas, o);
+    berkas.delete();
+    for (int i = 0; i < 40 && !berkas.exists(); i++) { if (i > 0) Thread.sleep(500); try { ApplicationManager.instance().getModelConvertionManager().exportDiagramAsImage(d, berkas, o); } catch (NullPointerException belumSiap) { if (i == 39) throw belumSiap; } }
+    if (!berkas.exists()) throw new IOException("ekspor gagal: " + berkas);
   }
 
   // ---------- Membaca data ----------
@@ -97,7 +100,10 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
     return p;
   }
 
-  // ---------- Gaya: hitam-putih, Arial 11, garis hitam tipis ----------
+  // ---------- Gaya: sama dengan diagram lama di naskah _7, yaitu isi biru bawaan VP, garis hitam, Arial 11 ----------
+  private static final Color BIRU_VP = new Color(122, 207, 245);
+  /** Bentuk pembungkus dan catatan tetap putih, supaya isi biru hanya menandai elemen diagramnya. */
+  private static final Set<String> PUTIH = new HashSet<>(Arrays.asList("NOTE", "CombinedFragment", "InteractionOperand", "Rectangle", "ActivityPartition", "ActivitySwimlane2Compartment"));
   private int huruf = 11;   // Class diagram memakai huruf lebih besar supaya kotak kelas terisi seperti gambar acuan
   private static final FontRenderContext FRC = new FontRenderContext(null, true, true);
   private static int lebarTeks(String s, int gaya, int ukuran) { double w = 0; for (String l : s.split("\n")) w = Math.max(w, new Font("Arial", gaya, ukuran).getStringBounds(l, FRC).getWidth()); return (int) Math.ceil(w); }
@@ -105,7 +111,7 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
   private <T extends IDiagramElement> T gaya(T u) {
     u.getElementFont().setValues("Arial", false, false, huruf, Color.BLACK);
     u.getLineModel().setColor(Color.BLACK);
-    if (u instanceof IShapeUIModel) { ((IShapeUIModel) u).getFillColor().setType(1); ((IShapeUIModel) u).getFillColor().setColor1(Color.WHITE); }
+    if (u instanceof IShapeUIModel) { ((IShapeUIModel) u).getFillColor().setType(1); ((IShapeUIModel) u).getFillColor().setColor1(PUTIH.contains(u.getShapeType()) ? Color.WHITE : BIRU_VP); }
     return u;
   }
 
@@ -120,11 +126,18 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
   }
 
   /** Meletakkan label garis dengan titik tengah tertentu. */
-  private void label(IConnectorUIModel c, String teks, int cx, int cy) {
-    c.resetCaption(); ICaptionUIModel k = c.getCaptionUIModel(); int w = lebarTeks(teks, Font.PLAIN, huruf) + 22, h = (huruf + 2) * teks.split("\n").length;
+  private void label(IConnectorUIModel c, String teks, int cx, int cy) { label(c, teks, cx, cy, 22); }
+  private void label(IConnectorUIModel c, String teks, int cx, int cy, int longgar) {
+    c.resetCaption(); ICaptionUIModel k = c.getCaptionUIModel(); int w = lebarTeks(teks, Font.PLAIN, huruf) + longgar, h = (huruf + 2) * teks.split("\n").length;
     k.setSide(ICaptionUIModel.SIDE_FREEMOVE); k.setBounds(cx - w / 2, cy - h / 2, w, h); c.setRequestResetCaption(false);
   }
   private void label(IConnectorUIModel c, String teks, String posisi) { if (posisi == null) return; String[] q = posisi.split(","); label(c, teks, Integer.parseInt(q[0]), Integer.parseInt(q[1])); }
+
+  /** Label di sebelah garis: kanan/kiri dari titik itu, atau berpusat di atasnya. */
+  private void labelSisi(IConnectorUIModel c, String teks, Baris b) {
+    String[] q = b.get("label").split(","); int x = Integer.parseInt(q[0]), y = Integer.parseInt(q[1]), geser = (lebarTeks(teks, Font.PLAIN, huruf) + 23) / 2 + 2, baris = teks.split("\n").length;
+    switch (b.get("sisi")) { case "kanan": label(c, teks, x + geser, y); break; case "kiri": label(c, teks, x - geser, y); break; default: label(c, teks, x, y - 2 - (huruf + 2) * baris / 2); }
+  }
 
   private IShapeUIModel catatan(IDiagramUIModel d, Baris b, boolean rataTengah) {
     INOTE n = f.createNOTE(); n.setName(b.get("id"));
@@ -140,6 +153,7 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
   private IDiagramUIModel buat(Path berkas) throws Exception {
     List<Baris> isi = baca(berkas); Baris kepala = isi.get(0); String jenis = kepala.get("jenis");
     elemen = new HashMap<>(); model = new HashMap<>(); huruf = jenis.equals("ClassDiagram") ? 12 : 11;
+    if (jenis.equals("ERDiagram")) panaskanErd();
     IDiagramUIModel d = dm.createDiagram(jenis); d.setName(kepala.get("nama"));
     d.setAlignToGrid(false); d.setAutoFitShapesSize(false); d.setConnectorLineJumps(IConnectorUIModel.CLJ_OFF); d.setDiagramBackground(Color.WHITE);
     IModel wadah = f.createModel(); wadah.setName(kepala.get("nama"));
@@ -148,6 +162,7 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
       case "UseCaseDiagram": useCase(d, isi); break;
       case "ClassDiagram": kelas(d, isi); break;
       case "InteractionDiagram": sequence((IInteractionDiagramUIModel) d, isi); break;
+      case "ERDiagram": erdTabel((IERDiagramUIModel) d, isi, wadah); break;
       default: erd(d, isi, wadah);
     }
     if (wadah.childCount() == 0) wadah.delete();
@@ -157,7 +172,7 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
   // ---------- Activity ----------
   private void activity(IDiagramUIModel d, List<Baris> isi, IModel wadah) {
     ((IActivityDiagramUIModel) d).setDecisionMergeNodeConnectionPointStyle(IActivityDiagramUIModel.DECISION_MERGE_NODE_CONNECTION_POINT_STYLE_DEFAULT);
-    List<IShapeUIModel> lajur = new ArrayList<>(); List<IActivityPartition> bagian = new ArrayList<>(); final int judul = 28;
+    List<IShapeUIModel> lajur = new ArrayList<>(); List<IActivityPartition> bagian = new ArrayList<>(); final int judul = 20;   // judul lajur kecil dan garis lajur tebal, seperti Gambar 3.5 dan 3.6 di naskah _7
     for (Baris b : isi) if (b.macam.equals("lajur")) {
       IActivitySwimlane2 sw = f.createActivitySwimlane2(); wadah.addChild(sw);
       IActivitySwimlane2NewUIModel us = (IActivitySwimlane2NewUIModel) dm.createDiagramElement(d, sw); us.setBounds(b.i("x"), b.i("y"), b.i("w"), b.i("h"));
@@ -165,9 +180,9 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
       for (int k = 0; k < kolom.length; k++) {
         String[] q = kolom[k].split("\\|"); int x = Integer.parseInt(q[1]), w = Integer.parseInt(q[2]) - x;
         IActivityPartition p = f.createActivityPartition(); sw.addVerticalPartition(p); p.setName(q[0]); bagian.add(p);
-        IShapeUIModel h = (IShapeUIModel) dm.createDiagramElement(d, p); h.setBounds(x, b.i("y"), w, judul); gaya(h).getElementFont().setSize(14); h.getLineModel().setWeight(1f); us.addChild(h); h.setRequestResetCaption(true);
+        IShapeUIModel h = (IShapeUIModel) dm.createDiagramElement(d, p); h.setBounds(x, b.i("y"), w, judul); gaya(h).getLineModel().setWeight(2f); us.addChild(h); h.setRequestResetCaption(true);
         IActivitySwimlane2CompartmentUIModel c = (IActivitySwimlane2CompartmentUIModel) dm.createDiagramElement(d, IShapeTypeConstants.SHAPE_TYPE_ACTIVITY_SWIMLANE2_COMPARTMENT);
-        c.setVerticalPartitionId(h.getId()); c.setBounds(x, b.i("y") + judul, w, b.i("h") - judul); gaya(c).getLineModel().setWeight(1f); us.addChild(c);
+        c.setVerticalPartitionId(h.getId()); c.setBounds(x, b.i("y") + judul, w, b.i("h") - judul); gaya(c).getLineModel().setWeight(2f); us.addChild(c);
         idJudul[k] = h.getId(); idKolom[k] = c.getId(); lajur.add(c);
       }
       us.setVerticalPartitionIds(idJudul); us.setCompartmentIds(idKolom);
@@ -195,7 +210,7 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
       if (b.get("jenis").equals("jangkar")) { jangkar(d, b); continue; }
       IControlFlow c = f.createControlFlow(); c.setFrom(model.get(b.get("dari"))); c.setTo(model.get(b.get("ke"))); if (b.ada("guard")) c.setGuard(b.get("guard"));
       IConnectorUIModel u = garis(d, c, elemen.get(b.get("dari")), elemen.get(b.get("ke")), titik(b), false);
-      if (b.ada("guard")) label(u, "[" + b.get("guard") + "]", b.get("label"));
+      if (b.ada("guard")) labelSisi(u, "[" + b.get("guard") + "]", b);
     }
   }
 
@@ -211,7 +226,7 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
     for (Baris b : isi) if (b.macam.equals("bentuk")) {
       IModelElement m; int x = b.i("x"), y = b.i("y"), w = b.i("w"), h = b.i("h"); IShapeUIModel u;
       switch (b.get("jenis")) {
-        case "sistem": sistem = f.createSystem(); m = sistem; m.setName(b.get("nama")); u = us = bentuk(d, m, x, y, w, h); u.getElementFont().setBold(true); break;
+        case "sistem": sistem = f.createSystem(); m = sistem; m.setName(b.get("nama")); u = us = bentuk(d, m, x, y, w, h); break;
         case "aktor": IActor a = f.createActor(); a.setName(b.get("nama")); aktor.put(b.get("nama"), a); m = a; u = bentuk(d, m, x, y, w, h); break;
         case "catatan": u = catatan(d, b, false); m = u.getModelElement(); us.addChild(u); break;
         default: IUseCase c = f.createUseCase(); sistem.addChild(c); c.setName(b.get("nama")); m = c;
@@ -249,7 +264,7 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
       IShapeUIModel u;
       if (b.get("jenis").equals("catatan")) { u = catatan(d, b, false); model.put(b.get("id"), u.getModelElement()); }
       else {
-        IClass c = kelas.get(b.get("nama")); u = bentuk(d, c, b.i("x"), b.i("y"), Math.max(b.i("w"), lebar.getOrDefault(b.get("nama"), 0)), b.i("h")); u.getElementFont().setSize(13); IClassUIModel k = (IClassUIModel) u; k.setShowEmptyCompartments(2); k.setShowEllipsisForUnshownMembers(2); k.setWrapMembers(false); k.setAttributeSortType(IClassUIModel.SORT_TYPE_NO_SORTING); k.setOperationSortType(IClassUIModel.SORT_TYPE_NO_SORTING);
+        IClass c = kelas.get(b.get("nama")); u = bentuk(d, c, b.i("x"), b.i("y"), b.ada("bungkus") ? b.i("w") : Math.max(b.i("w"), lebar.getOrDefault(b.get("nama"), 0)), b.i("h")); u.getElementFont().setSize(13); IClassUIModel k = (IClassUIModel) u; k.setShowEmptyCompartments(2); k.setShowEllipsisForUnshownMembers(2); k.setWrapMembers(b.ada("bungkus")); k.setAttributeSortType(IClassUIModel.SORT_TYPE_NO_SORTING); k.setOperationSortType(IClassUIModel.SORT_TYPE_NO_SORTING);
         if (b.ada("ringkas")) { k.setShowAttributeType(IClassUIModel.ATTR_SHOW_TYPE_NONE); k.setShowOperationType(IClassUIModel.OP_SHOW_TYPE_NONE); }
         model.put(b.get("id"), c);
       }
@@ -282,7 +297,7 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
 
   // ---------- Sequence ----------
   private void sequence(IInteractionDiagramUIModel d, List<Baris> isi) {
-    d.setSequenceNumberHandling(IInteractionDiagramUIModel.MANUAL); d.setSequenceNumbering(IInteractionDiagramUIModel.SINGLE_LEVEL); d.setShowSequenceNumbers(true); d.setShowActivations(false); d.setAutoExtendActivations(false);
+    d.setSequenceNumberHandling(IInteractionDiagramUIModel.MANUAL); d.setSequenceNumbering(IInteractionDiagramUIModel.SINGLE_LEVEL); d.setShowSequenceNumbers(true); d.setShowActivations(true); d.setAutoExtendActivations(false);
     IFrame bingkai = d.getRootFrame(true); Map<String, Integer> pusat = new HashMap<>(), kiri = new HashMap<>(); Map<String, IInteractionOperand> operan = new HashMap<>(); List<IShapeUIModel> depan = new ArrayList<>();
     // Objek dulu, supaya fragmen dan pesan berada di atasnya
     for (Baris b : isi) if (b.macam.equals("bentuk")) {
@@ -297,6 +312,11 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
       for (int k = 0; k < bag.length; k++) { String[] q = bag[k].split("\\|"); int y = Integer.parseInt(q[1]), y2 = k + 1 < bag.length ? Integer.parseInt(bag[k + 1].split("\\|")[1]) : bawah; IInteractionOperand o = f.createInteractionOperand(); cf.addOperand(o); IInteractionConstraint c = f.createInteractionConstraint(); c.setConstraint(q[0]); o.setGuard(c); int atas = k == 0 ? y + 16 : y; IShapeUIModel uo = bentuk(d, o, b.i("x"), atas, b.i("w"), y2 - atas); u.addChild(uo); operan.put(b.get("id") + ":" + k, o); }
       u.setBounds(b.i("x"), b.i("y"), b.i("w"), b.i("h")); elemen.put(b.get("id"), u); model.put(b.get("id"), cf);
     }
+    Map<String, IActivation> batang = new HashMap<>();
+    for (Baris b : isi) if (b.macam.equals("bentuk") && b.get("jenis").equals("aktivasi")) {
+      IActivation a = f.createActivation(); ((IInteractionLifeLine) model.get(b.get("lifeline"))).addActivation(a);
+      IShapeUIModel u = bentuk(d, a, b.i("x"), b.i("y"), b.i("w"), b.i("h")); ((IShapeUIModel) elemen.get(b.get("lifeline"))).addChild(u); u.setBounds(b.i("x"), b.i("y"), b.i("w"), b.i("h")); batang.put(b.get("id"), a); elemen.put(b.get("id"), u);
+    }
     for (Baris b : isi) {
       if (b.macam.equals("bentuk") && b.get("jenis").equals("catatan")) { elemen.put(b.get("id"), catatan(d, b, false)); }
       if (b.macam.equals("bentuk") && b.get("jenis").equals("pemisah")) {
@@ -306,12 +326,13 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
       }
       if (!b.macam.equals("garis")) continue;
       String a = b.get("dari"), c = b.get("ke"), tipe = b.get("tipe"); int y = b.i("y"), xa = pusat.get(a), xc = pusat.get(c);
-      IMessage m = f.createMessage(); m.setName(b.get("nama")); m.setFrom(model.get(a)); m.setTo(model.get(c)); m.setSequenceNumber(b.get("no")); Point[] p = {new Point(xa, y), new Point(xc, y)};
+      IMessage m = f.createMessage(); m.setName(b.get("nama")); m.setFrom(model.get(a)); m.setTo(model.get(c)); m.setSequenceNumber(b.get("no"));
+      IDiagramElement ua = elemen.get(b.getOrDefault("batangA", a)), uc = elemen.get(b.getOrDefault("batangB", c)); if (b.ada("batangA")) m.setFromActivation(batang.get(b.get("batangA"))); if (b.ada("batangB")) m.setToActivation(batang.get(b.get("batangB")));
+      int arah = xa <= xc ? 1 : -1, tepi = 4; Point[] p = {new Point(xa + arah * tepi, y), new Point(xc - arah * tepi, y)};   // panah berhenti di tepi batang
       if (tipe.equals("balik")) m.setActionType(f.createActionTypeReturn());
-      if (tipe.equals("diri")) { m.setType(IMessage.TYPE_SELF_MESSAGE); int sx = b.i("sx"); p = new Point[]{new Point(xa, y), new Point(sx, y), new Point(sx, b.i("y2")), new Point(xa, b.i("y2"))}; }
+      if (tipe.equals("diri")) { m.setType(IMessage.TYPE_SELF_MESSAGE); int sx = b.i("sx"); p = new Point[]{new Point(xa + 4, y), new Point(sx, y), new Point(sx, b.i("y2")), new Point(xa + 4, b.i("y2"))}; }
       if (tipe.equals("buat")) { m.setType(IMessage.TYPE_CREATE_MESSAGE); m.addStereotype("create"); p[1].x = kiri.get(c); }
-      IConnectorUIModel u = garis(d, m, elemen.get(a), elemen.get(c), p, false); String teks = b.get("no") + ": " + b.get("nama");
-      int lebar = lebarTeks(teks, Font.PLAIN, huruf); if (tipe.equals("diri")) label(u, teks, xa + 8 + lebar / 2 + 11, y - 8); else if (!tipe.equals("buat")) label(u, teks, Math.min(xa, xc) + 14 + lebar / 2 + (xa > xc ? 6 : model.get(a) instanceof IInteractionActor ? 3 : 0), y - 8);
+      IConnectorUIModel u = garis(d, m, ua, uc, p, false); if (b.ada("label")) { String[] q = b.get("label").split(","); label(u, b.get("no") + ": " + b.get("nama"), Integer.parseInt(q[0]), Integer.parseInt(q[1]), 12); }
       if (b.ada("grup")) operan.get(b.get("grup")).addMessage(m);
       elemen.put(b.get("id"), u); model.put(b.get("id"), m);
     }
@@ -351,6 +372,42 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
     }
   }
 
+  // ---------- ERD (bentuk tabel, notasi crow's foot bawaan Visual Paradigm) ----------
+  /** Sebagian opsi tampilan ERD tidak didukung Community Edition; yang ditolak dicatat lalu dilewati. */
+  private static void coba(Runnable opsi) { try { opsi.run(); } catch (UnsupportedOperationException e) { System.out.println("  dilewati: " + e.getMessage()); } }
+  /** Tipe Firestore (string, number, map, ...) tidak ada di daftar tipe SQL, jadi ditulis sebagai user type. */
+  private void tipe(IDBColumn k, String nama) { IDBColumnUserType t = f.createDBColumnUserType(); t.setDbType(1); t.setType(nama); k.addUserType(t); }
+  /** Mesin gambar ERD perlu waktu untuk siap. Ditunggu lewat diagram sementara, karena diagram yang sudah pernah digambar tidak memunculkan garis barunya. */
+  private void panaskanErd() throws Exception {
+    IDiagramUIModel d = dm.createDiagram("ERDiagram"); IDBTable t = f.createDBTable(); t.setName("Sementara"); IDBColumn k = t.createDBColumn(); k.setName("id"); tipe(k, "string"); dm.createDiagramElement(d, t);
+    File g = File.createTempFile("erd", ".png"); ekspor(d, g, 0.3f); g.delete(); d.delete(); t.delete();
+  }
+  private void erdTabel(IERDiagramUIModel d, List<Baris> isi, IModel wadah) throws Exception {
+    coba(() -> d.setDataModel(IDBTable.DATA_MODEL_PHYSICAL)); coba(() -> d.setShowColumnTypes(true)); coba(() -> d.setShowExtraColumnProperties(false)); coba(() -> d.setShowConnectorName(IDiagramUIModel.SHOW_CONNECTOR_NAME_YES));
+    coba(() -> d.setAlignColumnProperties(true)); coba(() -> d.setPointForeignKeyEndToColumn(false)); coba(() -> d.setShowColumnStereotypes(true)); coba(() -> d.setColumnConstraintsDisplayOption(IERDiagramUIModel.CDO_ICON));
+    Map<String, IDBTable> tabel = new HashMap<>(); Set<String> asli = new HashSet<>(); for (Baris b : isi) if (b.macam.equals("kolom")) asli.add(b.get("tabel") + "." + b.get("nama"));
+    for (Baris b : isi) if (b.macam.equals("bentuk")) { IDBTable t = f.createDBTable(); wadah.addChild(t); t.setName(b.get("nama")); t.setDataModel(IDBTable.DATA_MODEL_PHYSICAL); tabel.put(b.get("id"), t); model.put(b.get("id"), t); }
+    for (Baris b : isi) if (b.macam.equals("kolom")) {
+      IDBColumn k = tabel.get(b.get("tabel")).createDBColumn(); k.setName(b.get("nama")); k.setPrimaryKey(b.ada("pk")); k.setNullable(false); if (b.ada("turunan")) k.addStereotype("turunan");
+    }
+    for (Baris b : isi) if (b.macam.equals("bentuk")) {
+      IDBTableUIModel u = (IDBTableUIModel) dm.createDiagramElement(d, tabel.get(b.get("id"))); u.setBounds(b.i("x"), b.i("y"), b.i("w"), b.i("h")); u.getElementFont().setValues("Arial", true, false, 11, Color.BLACK); u.getLineModel().setColor(Color.BLACK);
+      u.getFillColor().setType(1); u.getFillColor().setColor1(BIRU_VP); u.setRequestResetCaption(true); elemen.put(b.get("id"), u);
+    }
+    for (Baris b : isi) if (b.macam.equals("garis")) {
+      IDBTable a = tabel.get(b.get("dari")), c = tabel.get(b.get("ke")); IDBForeignKey r = f.createDBForeignKey(); r.setFrom(a); r.setTo(c); r.setName(b.get("nama")); r.setFromMultiplicity(b.get("mulA")); r.setToMultiplicity(b.get("mulB"));
+      IConnectorUIModel u = (IConnectorUIModel) dm.createConnector(d, r, elemen.get(b.get("dari")), elemen.get(b.get("ke")), titik(b)); u.getElementFont().setValues("Arial", false, false, 11, Color.BLACK); u.getLineModel().setColor(Color.BLACK); u.setConnectorStyle(IConnectorUIModel.CS_OBLIQUE);
+      // VP menambah kolom FK sendiri di tabel anak saat setTo(). Kolom itu dibuang setelah garis dibuat (kalau sebelumnya, garisnya ikut hilang), lalu FK diikat ke kolom yang ada di Tabel 3.15.
+      for (IDBColumn k : c.toDBColumnArray()) if (!asli.contains(b.get("ke") + "." + k.getName())) { c.removeDBColumn(k); k.delete(); }
+      if (b.ada("fk")) { IDBForeignKeyConstraint q = f.createDBForeignKeyConstraint(); q.setForeignKey(r); for (IDBColumn k : a.toDBColumnArray()) if (k.isPrimaryKey()) q.setRefColumn(k); c.getDBColumnByName(b.get("fk")).addForeignKeyConstraint(q); }
+      r.setIdentifying(b.ada("milik"));
+      if (b.ada("label")) label(u, b.get("nama"), b.get("label")); else u.setRequestResetCaption(true);
+    }
+    // Tipe diisi paling akhir: kolom FK otomatis mewarisi user type yang tidak lengkap dan membuat VP galat saat menggambar.
+    for (Baris b : isi) if (b.macam.equals("kolom")) tipe(tabel.get(b.get("tabel")).getDBColumnByName(b.get("nama")), b.get("tipe"));
+    coba(() -> d.setShowColumnUserType(true));
+  }
+
   // ---------- Laporan isi diagram yang benar-benar tersimpan, untuk dicocokkan periksa.js ----------
   private static String bersih(String s) { return s == null ? "" : s.replace("\t", " ").replace("\r", "").replace("\n", "\\n"); }
   private void lapor(String nama, IDiagramUIModel d) {
@@ -363,16 +420,20 @@ public class BuatDiagram implements VPPlugin, VPPluginCommandLineSupport {
         if (m instanceof IControlFlow) lain = bersih(((IControlFlow) m).getGuard());
         if (m instanceof IAssociation) { IAssociationEnd a = (IAssociationEnd) ((IAssociation) m).getFromEnd(), b = (IAssociationEnd) ((IAssociation) m).getToEnd(); lain = a.getMultiplicity() + "|" + b.getMultiplicity() + "|" + a.getAggregationKind() + "|" + b.getNavigable(); }
         if (m instanceof IChenERDTotalParticipation) lain = "" + ((IChenERDTotalParticipation) m).getCardinality(); if (m instanceof IChenERDOptionalParticipation) lain = "" + ((IChenERDOptionalParticipation) m).getCardinality();
+        if (m instanceof IDBForeignKey) lain = ((IDBForeignKey) m).getFromMultiplicity() + "|" + ((IDBForeignKey) m).getToMultiplicity() + "|" + ((IDBForeignKey) m).isIdentifying();
         if (m instanceof IMessage) lain = ((IMessage) m).getSequenceNumber() + "|" + ((IMessage) m).getType() + "|" + (((IMessage) m).getActionType() == null ? "" : ((IMessage) m).getActionType().getModelType());
         StringBuilder st = new StringBuilder(); if (m != null) { IStereotype[] daftar = m.toStereotypeModelArray(); if (daftar != null) for (IStereotype s : daftar) st.append(s.getName()); }
         laporan.println(nama + "\tgaris\t" + jenis + "\t" + isi + "\t" + namaUjung(c.getFromShape()) + "\t" + namaUjung(c.getToShape()) + "\t" + lain + "\t" + st);
       } else {
         StringBuilder ang = new StringBuilder(); if (m instanceof IClass) { IClass k = (IClass) m; for (IAttribute a : k.toAttributeArray()) ang.append(tanda(a.getVisibility()) + a.getName() + ": " + a.getTypeAsString() + "~"); for (IOperation o : k.toOperationArray()) { ang.append(tanda(o.getVisibility()) + o.getName() + "("); int n = 0; for (IParameter p : o.toParameterArray()) ang.append((n++ > 0 ? ", " : "") + p.getName() + ": " + p.getTypeAsString()); ang.append("): " + o.getReturnTypeAsString() + "~"); } }
+        if (m instanceof IDBTable) for (IDBColumn k : ((IDBTable) m).toDBColumnArray()) ang.append(k.getName() + ":" + (k.userTypeCount() > 0 ? k.getUserTypeByIndex(0).getType() : k.getTypeInText()) + (k.isPrimaryKey() ? " PK" : "") + (k.foreignKeyConstraintCount() > 0 ? " FK" + k.foreignKeyConstraintCount() : "") + "~");
         if (m instanceof IInteractionOperand) isi = bersih(((IInteractionOperand) m).getGuard().getConstraint()); if (m instanceof ICombinedFragment) isi = ((ICombinedFragment) m).getInteractionOperator();
         laporan.println(nama + "\tbentuk\t" + jenis + "\t" + isi + "\t" + u.getX() + "," + u.getY() + "," + u.getWidth() + "," + u.getHeight() + "\t" + ang);
       }
     }
   }
   private static String tanda(String v) { return "private".equals(v) ? "- " : "+ "; }
-  private static String namaUjung(IShapeUIModel u) { return u == null ? "?" : u.getShapeType() + ":" + bersih(u.getModelElement() == null ? "" : u.getModelElement().getName()) + "@" + u.getX() + "," + u.getY(); }
+  private static String namaUjung(IShapeUIModel u) {
+    if (u != null && u.getModelElement() instanceof IActivation) { IDiagramElement induk = u.getParent(); return u.getShapeType() + ":" + bersih(induk == null || induk.getModelElement() == null ? "" : induk.getModelElement().getName()) + "@" + u.getX() + "," + u.getY(); }   // batang aktivasi: tulis objek pemiliknya
+    return u == null ? "?" : u.getShapeType() + ":" + bersih(u.getModelElement() == null ? "" : u.getModelElement().getName()) + "@" + u.getX() + "," + u.getY(); }
 }

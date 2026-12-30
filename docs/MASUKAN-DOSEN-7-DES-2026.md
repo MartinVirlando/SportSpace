@@ -360,7 +360,19 @@ Urutan disusun supaya pekerjaan yang paling lama (SUS dan wawancara) dimulai leb
       - Alasannya: ERD tanpa atribut sama sekali tidak memakai notasi atribut di Tabel 2.5, padahal kotak kuning 3.20 meminta atributnya.
       - Pilihan sebelumnya (dua lembar, entitas-relasi dan atribut) dibatalkan. `3.20b` tidak dipakai karena tanpa relasi ia bukan ERD.
       - Kekurangan: hasilnya lebar. Saat menggambar di VP, taruh Users di tengah supaya garisnya tidak memanjang, dan tata letak agar muat satu halaman A4 landscape.
-    - [x] **Partial key (21 Des).** Key ketiga weak entity (PermintaanGabung.userId, ForumKomentar.komentarId, Favorit.lapanganId) kini bergaris bawah **putus-putus**. Ini sesuai Tabel 2.5 yang menyebut weak entity "tidak memiliki kunci primer sendiri". Akibatnya Tabel 2.5 perlu baris baru (lihat langkah 4).
+    - [x] **ERD diganti ke bentuk tabel (28 Des sore, permintaan Galih; menggantikan keputusan 22 Des).** Gambar 3.20 kini memakai jenis diagram ERD bawaan VP (notasi *crow's foot*) dengan warna dan gaya diagram lama di `_7`: isi biru RGB(122,207,245), garis hitam, judul tebal.
+      - Isinya 11 entitas, 23 relasi, dan **semua** 106 atribut beserta PK, FK, dan tipe data Firestore. `node docs/uml/vp/periksa.js` mencocokkannya dengan `3.20a`, `3.20b`, dan `3.7a`.
+      - Berkas: `docs/uml/vp/png/3.20-erd.png` (siap tempel) dan `docs/uml/vp/sport-space-uml-biru.vpp` (bisa diedit; versi ERD saja: `sport-space-erd.vpp`). ERD di dalam `sport-space-uml.vpp` dan `docs/uml/png/` masih versi Chen lama, jangan dipakai.
+      - Garis utuh = subkoleksi (*identifying*), garis putus-putus = relasi biasa. `<<turunan>>` = atribut turunan.
+      - Alasannya: Gambar 2.8 di Bab 2 juga berbentuk tabel, dan semua atribut terbaca. Akibatnya Tabel 2.5 harus diganti (langkah 4).
+    - [x] **9 diagram VP lain disamakan dengan template lama (28 Des sore, permintaan Galih).** Warna dan desain gambar lama di `_7` dipelajari dulu, lalu ditiru. Isi diagram tidak berubah. Menunggu ditinjau Galih.
+      - Yang ditiru: isi biru RGB(122,207,245), garis hitam, latar putih; Use Case dengan garis siku, aktor di kiri dan kanan, dan kotak sistem biru; lajur Activity bergaris tebal dengan label di samping garis; Class dalam kolom dengan garis siku; Sequence dengan kepala dan batang aktivasi biru serta label di tengah panah.
+      - Yang sengaja **tidak** ditiru karena masukan dosen (A5-3, A8-2): aktor tetap figur orang, nomor pesan tetap datar (1, 2, 3, …), dan *guard* tetap berkurung siku tunggal.
+      - Berkas: 10 PNG siap tempel di `docs/uml/vp/png/` dan `docs/uml/vp/sport-space-uml-biru.vpp` (ke-10 diagram, termasuk ERD tabel). `sport-space-uml.vpp` adalah versi putih lama.
+      - Pemeriksaan: `periksa.js` mencocokkan semua kelompok isi dengan sumbernya, termasuk ujung pesan di batang aktivasi; `.vpp`-nya dicoba dibuka ulang dan ke-10 diagramnya bisa diekspor. Tata letaknya dibuat oleh `docs/uml/vp/gaya-lama.js`, yang dipanggil `jalankan.sh`.
+      - Diputuskan 28 Des (jawaban yang disampaikan Galih): SD-2 dan SD-3 tetap satu gambar utuh walau tulisannya kecil di halaman cetak (sekitar 1,7 pt, halaman rebah). File `.vpp` dicantumkan di berkas skripsi supaya bisa dibuka dan diperbesar.
+      - **Tata letak Gambar 3.4 diubah (30 Des, dipilih Galih dari pratinjau).** Use case Mitra tadinya berada di tengah use case Pengguna, sehingga membingungkan. Sekarang Mitra di kiri, di bawah Pengguna, dan "Mengelola Lapangan" serta "Menanggapi Reservasi" menjadi kelompok sendiri di paling bawah. Panah generalisasinya lurus ke atas. Isinya tidak berubah: 2 aktor, 20 use case, 22 relasi. Letak ini sengaja berbeda dari gambar lama di `_7`.
+    - [x] **Partial key (21 Des).** (Tidak berlaku lagi sejak ERD berbentuk tabel.) Key ketiga weak entity (PermintaanGabung.userId, ForumKomentar.komentarId, Favorit.lapanganId) kini bergaris bawah **putus-putus**. Ini sesuai Tabel 2.5 yang menyebut weak entity "tidak memiliki kunci primer sendiri". Akibatnya Tabel 2.5 perlu baris baru (lihat langkah 4).
     - [x] **K6 FC-1 (21 Des).** Frasa "wawancara pengelola lapangan" dihapus, karena wawancaranya belum terkonfirmasi. 28 Des: wawancara dipastikan tidak dilakukan, jadi FC-1 yang sekarang sudah final untuk butir ini.
     - Tambahan "memiliki slot" di Tabel 3.15 masuk langkah 4, karena itu perubahan docx.
     - [x] **Pemeriksaan silang mekanis (21 Des)**, dengan skrip yang membaca berkas diagram, spesifikasi, kode, dan teks `_7`:
@@ -386,9 +398,9 @@ Urutan disusun supaya pekerjaan yang paling lama (SUS dan wawancara) dimulai leb
       - Lapangan "memiliki banyak Booking" menjadi "**dipesan** melalui banyak Booking", sama dengan ERD dan Class (a);
       - Users ditambah "**mengikuti** banyak AktivitasBermain sebagai peserta (M:N, lewat atribut `peserta[]`)";
       - Users ditambah "menyimpan banyak Favorit";
-    - kotak kuning dan keterangan Gambar 3.20 disesuaikan: hanya atribut kunci, *multivalued*, dan *derived* yang digambar, atribut lengkap di Tabel 3.15;
+    - kotak kuning Gambar 3.20 dihapus, karena gambarnya sudah memuat semua atribut di Tabel 3.15;
     - kalimat "sepuluh entitas" menjadi sebelas (Favorit, K5);
-    - Tabel 2.5: tambah baris "Partial Key (elips dengan nama bergaris bawah putus-putus): atribut yang membedakan *instance* weak entity di dalam entitas pemiliknya". Sumbernya harus bisa dicek (kaitkan dengan 1e). Bila tidak ditemukan sumber, kembalikan ke garis bawah biasa;
+    - Tabel 2.5: ganti notasi Chen (elips, belah ketupat) menjadi notasi *crow's foot* yang dipakai Gambar 3.20 dan Gambar 2.8: entitas (tabel), atribut (baris), PK (ikon kunci), FK (ikon panah), tepat satu, nol atau satu, satu atau banyak, nol atau banyak, garis utuh, garis putus-putus. Sumbernya harus bisa dicek (kaitkan dengan 1e). Baris Partial Key tidak diperlukan lagi;
   - Bab 4: B11, B15, B16, kerangka 4.3.3;
   - proofreading C1–C24, kecuali yang menunggu keputusan;
   - penomoran ulang (F).

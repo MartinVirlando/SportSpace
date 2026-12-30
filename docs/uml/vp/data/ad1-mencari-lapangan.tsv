@@ -37,28 +37,28 @@ garis	jenis=alur	dari=A1	ke=M1	titik=348,131;388,131;388,170
 garis	jenis=alur	dari=A3	ke=D1	titik=279,375;637,375;637,414
 garis	jenis=alur	dari=A7	ke=M1	titik=302,693;302,182;376,182
 garis	jenis=alur	dari=M3	ke=D4	titik=336,1096;336,1128;284,1128
-garis	jenis=alur	dari=D4	ke=A14	guard=ingin menyaring	titik=272,1141;272,1196	label=272,1168
-garis	jenis=alur	dari=D4	ke=A16	guard=tidak menyaring	titik=259,1128;141,1128;141,1168;122,1168;122,1196	label=123,1168
+garis	jenis=alur	dari=D4	ke=A14	guard=ingin menyaring	titik=272,1141;272,1196	label=272,1168	sisi=kiri
+garis	jenis=alur	dari=D4	ke=A16	guard=tidak menyaring	titik=259,1128;92,1128;92,1196	label=180,1128	sisi=atas
 garis	jenis=alur	dari=A14	ke=A15	titik=348,1217;622,1217;622,1256
 garis	jenis=alur	dari=A16	ke=A17	titik=129,1236;129,1276;375,1276
 garis	jenis=alur	dari=M1	ke=D5	titik=401,182;453,182;453,215
-garis	jenis=alur	dari=D5	ke=A2	guard=GPS aktif	titik=453,240;453,295	label=453,267
-garis	jenis=alur	dari=D5	ke=M4	guard=GPS mati	titik=466,228;804,228;804,507;675,507	label=804,314
+garis	jenis=alur	dari=D5	ke=A2	guard=GPS aktif	titik=453,240;453,295	label=453,266	sisi=kanan
+garis	jenis=alur	dari=D5	ke=M4	guard=GPS mati	titik=466,228;804,228;804,507;675,507	label=530,228	sisi=atas
 garis	jenis=alur	dari=M4	ke=D2	titik=662,520;662,547
 garis	jenis=alur	dari=A2	ke=A3	titik=375,316;249,316;249,355
 garis	jenis=jangkar	dari=A2	ke=nA2	titik=531,316;564,316
-garis	jenis=alur	dari=D1	ke=A4	guard=izin diberikan	titik=650,427;721,427;721,466;750,466;750,539	label=735,466
-garis	jenis=alur	dari=D1	ke=M4	guard=izin ditolak	titik=637,439;637,466;662,466;662,494	label=637,466
+garis	jenis=alur	dari=D1	ke=A4	guard=izin diberikan	titik=650,427;750,427;750,539	label=702,427	sisi=atas
+garis	jenis=alur	dari=D1	ke=M4	guard=izin ditolak	titik=637,439;637,466;662,466;662,494	label=637,458	sisi=kiri
 garis	jenis=alur	dari=A4	ke=M2	titik=816,579;816,701
-garis	jenis=alur	dari=D2	ke=A5	guard=ada lokasi default	titik=662,572;662,606;679,606;679,634	label=679,606
-garis	jenis=alur	dari=D2	ke=A6	guard=tidak ada lokasi default	titik=650,559;546,559;546,606;499,606;499,634	label=499,606
+garis	jenis=alur	dari=D2	ke=A5	guard=ada lokasi default	titik=662,572;662,634	label=662,602	sisi=kanan
+garis	jenis=alur	dari=D2	ke=A6	guard=tidak ada lokasi default	titik=650,559;476,559;476,634	label=566,559	sisi=atas
 garis	jenis=alur	dari=A5	ke=M2	titik=695,674;695,713;804,713
 garis	jenis=alur	dari=A6	ke=A7	titik=375,655;325,655;325,693
 garis	jenis=alur	dari=M2	ke=A8	titik=816,726;816,753
 garis	jenis=alur	dari=A8	ke=D3	titik=873,792;873,812
-garis	jenis=alur	dari=D3	ke=A9	guard=gagal dimuat	titik=873,838;873,864;931,864;931,893	label=931,864
-garis	jenis=alur	dari=D3	ke=A10	guard=data kosong	titik=886,825;1090,825;1090,864;1107,864;1107,893	label=1090,864
-garis	jenis=alur	dari=D3	ke=A11	guard=data tersedia	titik=861,825;816,825;816,866;476,866;476,893	label=816,864
+garis	jenis=alur	dari=D3	ke=A9	guard=gagal dimuat	titik=873,838;873,866;966,866;966,893	label=924,866	sisi=atas
+garis	jenis=alur	dari=D3	ke=A10	guard=data kosong	titik=886,825;1171,825;1171,893	label=945,825	sisi=atas
+garis	jenis=alur	dari=D3	ke=A11	guard=data tersedia	titik=861,825;476,825;476,893	label=800,825	sisi=atas
 garis	jenis=alur	dari=A9	ke=F1a	titik=966,932;966,961
 garis	jenis=alur	dari=A10	ke=F1b	titik=1172,932;1172,961
 garis	jenis=alur	dari=A11	ke=A12	titik=473,932;473,952

@@ -19,6 +19,8 @@ if tasklist | grep -qi "visual paradigm"; then echo "Tutup Visual Paradigm dulu.
 # 1. Koordinat dari gambar acuan (hanya bila sumbernya berubah), lalu data/*.tsv
 for p in ../*.puml ../gaya.iuml; do if [ "$p" -nt "$KELUAR/svg/3.4-use-case.svg" ]; then cp ../*.puml ../gaya.iuml "$KELUAR/svg/"; (cd "$KELUAR/svg" && java -DPLANTUML_LIMIT_SIZE=16384 -jar "$JAR" -charset UTF-8 -tsvg ./*.puml); break; fi; done
 ACUAN_SVG="$(cygpath -m "$KELUAR/svg")" node siapkan-data.js > "$KELUAR/data.log" || { cat "$KELUAR/data.log"; exit 1; }
+node siapkan-erd.js || exit 1   # ERD bentuk tabel, menggantikan data ERD Chen dari siapkan-data.js
+node gaya-lama.js > "$KELUAR/gaya.log" || { cat "$KELUAR/gaya.log"; exit 1; }   # letak dan garis seperti diagram lama di naskah _7
 
 # 2. Kompilasi plugin
 rm -f "$KELUAR"/kelas/*.class
@@ -34,6 +36,6 @@ trap cabut EXIT
 mkdir -p "$TUJUAN/classes"; cp plugin.xml "$TUJUAN/"; cp "$KELUAR"/kelas/*.class "$TUJUAN/classes/"
 cd "$VP/bin"
 CP=".;$(ls ../lib/*.jar | tr '\n' ';')../ormlib/orm.jar;../ormlib/orm-core.jar"
-timeout "${BATAS:-90}" ../jre/bin/java.exe -Xmx2g -cp "$CP" com.vp.cmd.Plugin -project "$(cygpath -m "$KELUAR/dasar.vpp")" -pluginid acuan.sportspace -pluginargs "$(cygpath -m "$KELUAR/atur.properties")" > "$KELUAR/vp.log" 2>&1 < /dev/null
+timeout "${BATAS:-240}" ../jre/bin/java.exe -Xmx2g -cp "$CP" com.vp.cmd.Plugin -project "$(cygpath -m "$KELUAR/dasar.vpp")" -pluginid acuan.sportspace -pluginargs "$(cygpath -m "$KELUAR/atur.properties")" > "$KELUAR/vp.log" 2>&1 < /dev/null
 echo "kode keluar VP: $?"
 grep -E "^(SELESAI|GAGAL|Simpan|  |   )" "$KELUAR/vp.log" | cut -c1-300

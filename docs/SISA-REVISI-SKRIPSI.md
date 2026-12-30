@@ -44,7 +44,7 @@ Ke-14 diagram sudah dibuat sebagai **gambar acuan** dan sudah dicocokkan dengan 
 | `sd1-mencari-lapangan.png` | 3.8 Sequence Diagram Use Case Mencari Lapangan Terdekat | Mengganti |
 | `sd2-bergabung-aktivitas.png` | 3.9 Sequence Diagram Use Case Bergabung ke Aktivitas Bermain dan Menanggapi Permintaan Gabung | Mengganti |
 | `sd3-reservasi.png` | Sequence Diagram Use Case Mengajukan Reservasi dan Menanggapi Reservasi | **Baru**, sesudah 3.9 |
-| `3.20-erd.png` | 3.20 Entity Relationship Diagram (ERD) Aplikasi | Mengganti. Satu gambar: 11 entitas, 23 relasi, dan atribut penting (key, *multivalued*, *derived*) |
+| `3.20-erd.png` | 3.20 Entity Relationship Diagram (ERD) Aplikasi | Mengganti. **Pakai `docs/uml/vp/png/3.20-erd.png`** (28 Des, bentuk tabel biru): 11 entitas, 23 relasi, dan semua atribut. Gambar acuan di folder ini masih versi Chen lama |
 
 Nomor gambar di tabel ini masih nomor `_7`. Karena ada gambar baru, nomor gambar Bab 3 akan bergeser mulai Use Case Diagram. Nomor akhirnya ditetapkan sekaligus saat penomoran ulang (temuan F).
 
@@ -60,15 +60,14 @@ Catatan saat menggambar ulang di VP:
 Galih dan tim:
 - [ ] **Menggambar ulang 14 diagram di VP** (langkah 3), memakai gambar acuan di atas. Ekspor PNG berlatar putih.
   - 28 Des: **4 flowchart (3.1, 3.2, 3.3, dan Solusi 3) tidak lagi digambar di VP.** Atas permintaan Galih, Claude membuatnya di draw.io: `docs/uml/drawio/flowchart-sportspace.drawio` (4 halaman, bisa diedit) beserta PNG siap tempel di folder yang sama. Menunggu ditinjau Galih. Sisa yang digambar di VP: 10 diagram.
-  - 28 Des: **10 diagram sisanya sudah dibuat Claude langsung di VP**, mengikuti gambar acuan: `docs/uml/vp/sport-space-uml.vpp` (bisa diedit di VP) dan 10 PNG siap tempel di `docs/uml/vp/png/`. Nama berkasnya sama dengan tabel di atas. **Disetujui Galih 28 Des.** Butir ini dicentang sesudah 4 flowchart juga disetujui dan ke-14 gambar ditempel ke docx.
+  - 28 Des: **10 diagram sisanya sudah dibuat Claude langsung di VP**, mengikuti gambar acuan: `docs/uml/vp/sport-space-uml-biru.vpp` (bisa diedit di VP) dan 10 PNG siap tempel di `docs/uml/vp/png/`. Nama berkasnya sama dengan tabel di atas. **Disetujui Galih 28 Des.** Butir ini dicentang sesudah 4 flowchart juga disetujui dan ke-14 gambar ditempel ke docx.
 - [ ] **Membaca draf SPESIFIKASI-UML bagian 2–6**, lalu memutuskan A6-4 (perlu tidaknya subbab teori flowchart di Bab 2) (langkah 2).
 - [ ] **Meninjau ulang keputusan 21 Desember** yang diambil mengikuti saran Claude:
-  - ERD satu gambar berisi entitas, relasi, dan atribut penting saja (key, *multivalued*, *derived*); atribut lengkap di Tabel 3.15;
-  - key weak entity digambar sebagai *partial key* (garis bawah putus-putus);
+  - ~~ERD Chen dengan atribut penting saja dan *partial key*.~~ Diganti 28 Des menjadi ERD bentuk tabel dengan semua atribut;
   - frasa "wawancara pengelola lapangan" dihapus dari Gambar 3.1.
 - [x] ~~**Wawancara pemilik lapangan** (1g, langkah 5).~~ Dibatalkan 28 Des: tidak diperlukan (Galih). Gantinya, Claude melunakkan klaim dari sisi pemilik lapangan di 1.4.2 dan 3.2.1 saat membuat `_8`. Gambar 3.1 tetap tanpa frasa wawancara.
 - [ ] **1b:** hapus *post* forum foto SSD. Akun "andri Sw" **jangan dihapus**.
-- [ ] **1e:** cocokkan 9 kutipan Dennis dengan bukunya (hlm. 122, 123, 132, 177, 178, 205, 206, 211, 248). Cek juga apakah buku itu membahas ERD dan *partial key*; sumber ini dibutuhkan untuk baris baru di Tabel 2.5.
+- [ ] **1e:** cocokkan 9 kutipan Dennis dengan bukunya (hlm. 122, 123, 132, 177, 178, 205, 206, 211, 248). Cek juga apakah buku itu membahas ERD dan notasi *crow's foot*; sumber ini dibutuhkan untuk Tabel 2.5 yang baru.
 - [ ] **1f:** putuskan keterangan gambar "Rancangan Halaman …" (C8).
 - [ ] **Data lapangan** (langkah 7):
   - SUS dan pernyataan pemecahan masalah ke 20–30 responden;
@@ -79,8 +78,12 @@ Claude:
 - [ ] **Revisi teks menjadi `_8`** (langkah 4): Bab 2, benang merah Bab 1–3, teks UML, Bab 4 (B11, B15, B16), proofreading C1–C24, dan penomoran ulang. Termasuk perubahan ERD yang ditemukan saat membuat gambar acuan:
   - Tabel 3.15: tambah entitas Favorit dan atribut `olahragaFavorit`/`lokasiDefault` di Users;
   - Tabel 3.15 kolom Relasi: tambah "memiliki slot", "mengikuti", dan "menyimpan", lalu ganti "memiliki banyak Booking" menjadi "dipesan". Kalimat pengganti untuk relasi mitra–Booking ada di bagian C;
-  - kalimat "sepuluh entitas" menjadi "sebelas", dan kotak kuning/keterangan Gambar 3.20 disesuaikan (hanya atribut penting yang digambar; atribut lengkap di Tabel 3.15);
-  - Tabel 2.5: tambah baris *Partial Key* (menunggu sumber dari 1e).
+  - kalimat "sepuluh entitas" menjadi "sebelas", dan kotak kuning Gambar 3.20 dihapus;
+  - Tabel 2.5: ganti notasi Chen menjadi *crow's foot* (rinciannya di langkah 4 MASUKAN; sumbernya menunggu 1e).
+- [x] **Warna dan desain 9 diagram VP lain** (28 Des sore): disamakan dengan template lama di `_7` (isi biru RGB(122,207,245), garis hitam, latar putih, tata letak lama) dengan isi yang terbaru. Menunggu ditinjau Galih. Yang ditempel ke `_8`: 10 PNG di `docs/uml/vp/png/`. Yang diedit di VP: `docs/uml/vp/sport-space-uml-biru.vpp` (berisi ke-10 diagram, termasuk ERD tabel). `sport-space-uml.vpp` adalah versi putih lama, jangan dipakai lagi.
+- [x] **Tata letak Gambar 3.4** (30 Des, disetujui Galih): Mitra dipindah ke kiri di bawah Pengguna, dan dua use case-nya dikelompokkan di paling bawah. PNG dan `.vpp` di `docs/uml/vp/` sudah diperbarui. Di Word, pasang selebar sekitar 12 cm (tinggi sekitar 16 cm).
+- [x] **Ukuran SD-2 dan SD-3** (diputuskan 28 Des, jawaban yang disampaikan Galih): tetap **satu gambar utuh** per diagram, tidak dipecah. Tulisannya kecil di halaman cetak, jadi file `.vpp` ikut dicantumkan di berkas skripsi.
+- [ ] **Menyiapkan file diagram untuk berkas skripsi** (setelah nomor gambar `_8` final): serahkan `docs/uml/vp/sport-space-uml-biru.vpp` (10 diagram) dan, untuk 4 flowchart, `docs/uml/drawio/flowchart-sportspace.drawio`. Nama diagram di dalam `.vpp` masih memakai nomor `_7` (misalnya "Gambar 3.4"), jadi samakan dulu dengan nomor `_8`.
 - [ ] **Rekap kuesioner pra-penelitian** (langkah 6): B2 dan B4, beserta tabel/grafik dan lampiran instrumen.
 - [ ] **Melengkapi Bab 4–5** setelah data lapangan masuk (langkah 8).
 - [x] **Tugas kode K7** (28 Des): ganti nama `id` menjadi `postId`/`komentarId` di model Forum, dan `toMap()` menjadi `toFirestore()` (SPESIFIKASI-UML 4.5). Tanpa ini, Class Diagram tidak sama dengan kode. Di-commit di cabang sendiri, dan merge-nya oleh integrator.

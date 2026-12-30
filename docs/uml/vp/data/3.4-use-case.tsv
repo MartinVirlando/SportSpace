@@ -1,47 +1,47 @@
 diagram	jenis=UseCaseDiagram	nama=Gambar 3.4 Use Case Diagram Sport Space	berkas=3.4-use-case
-bentuk	id=SISTEM	jenis=sistem	x=216	y=25	w=747	h=1416	nama=Sport Space
-bentuk	id=UC01	jenis=usecase	x=278	y=210	w=127	h=31	nama=Mendaftar Akun
-bentuk	id=UC02	jenis=usecase	x=273	y=279	w=137	h=33	nama=Masuk ke Aplikasi
-bentuk	id=UC03	jenis=usecase	x=247	y=508	w=188	h=43	nama=Mencari Lapangan Terdekat
-bentuk	id=UC04	jenis=usecase	x=260	y=590	w=162	h=38	nama=Melihat Peta Lapangan
-bentuk	id=UC05	jenis=usecase	x=751	y=547	w=190	h=43	nama=Menghitung Jarak Lapangan
-bentuk	id=UC06	jenis=usecase	x=747	y=288	w=198	h=100	nama=Melihat Detail Lapangan	ekstensi=Beri Rating;Ajukan Reservasi
-bentuk	id=UC07	jenis=usecase	x=251	y=351	w=180	h=41	nama=Memberi Rating Lapangan
-bentuk	id=UC08	jenis=usecase	x=261	y=431	w=161	h=37	nama=Mengajukan Reservasi
-bentuk	id=UC09	jenis=usecase	x=257	y=735	w=167	h=39	nama=Membatalkan Reservasi
-bentuk	id=UC10	jenis=usecase	x=249	y=813	w=184	h=42	nama=Membuat Aktivitas Bermain
-bentuk	id=UC11	jenis=usecase	x=237	y=894	w=209	h=47	nama=Bergabung ke Aktivitas Bermain
-bentuk	id=UC12	jenis=usecase	x=233	y=980	w=215	h=48	nama=Menanggapi Permintaan Gabung
-bentuk	id=UC13	jenis=usecase	x=248	y=1067	w=187	h=43	nama=Membatalkan Keikutsertaan
-bentuk	id=UC14	jenis=usecase	x=238	y=1149	w=206	h=47	nama=Membatalkan Aktivitas Bermain
-bentuk	id=UC15	jenis=usecase	x=261	y=1234	w=160	h=37	nama=Mengelola Post Forum
-bentuk	id=UC16	jenis=usecase	x=251	y=1310	w=180	h=41	nama=Mengomentari Post Forum
-bentuk	id=UC17	jenis=usecase	x=275	y=1391	w=132	h=32	nama=Melihat Notifikasi
-bentuk	id=UC18	jenis=usecase	x=277	y=665	w=128	h=31	nama=Mengelola Profil
-bentuk	id=UC19	jenis=usecase	x=265	y=136	w=151	h=36	nama=Mengelola Lapangan
-bentuk	id=UC20	jenis=usecase	x=260	y=60	w=161	h=38	nama=Menanggapi Reservasi
-bentuk	id=Pengguna	jenis=aktor	x=22	y=762	w=29	h=64	nama=Pengguna
-bentuk	id=Mitra	jenis=aktor	x=135	y=114	w=29	h=64	nama=Mitra
-garis	id=GEN	jenis=generalisasi	dari=Pengguna	ke=Mitra	titik=36,761;39,659;45,577;54,495;65,413;81,332;101,252;112,214;122,184;134,152	lengkung=1
-garis	jenis=asosiasi	dari=Pengguna	ke=UC01	titik=47,761;54,684;64,608;80,532;100,458;128,386;160,315;209,258;281,231	lengkung=1
-garis	jenis=asosiasi	dari=Pengguna	ke=UC02	titik=55,761;61,684;72,607;90,532;116,460;155,392;206,333;276,301	lengkung=1
-garis	jenis=asosiasi	dari=Pengguna	ke=UC03	titik=64,761;101,692;145,629;201,576;271,543	lengkung=1
-garis	jenis=asosiasi	dari=Pengguna	ke=UC04	titik=67,764;112,717;160,673;217,641;279,620	lengkung=1
-garis	jenis=asosiasi	dari=Pengguna	ke=UC06	titik=26,761;38,615;54,469;71,325;99,181;169,57;308,16;450,41;581,105;698,192;804,292	lengkung=1
-garis	jenis=asosiasi	dari=Pengguna	ke=UC09	titik=67,794;132,781;198,771;264,762	lengkung=1
-garis	jenis=asosiasi	dari=Pengguna	ke=UC10	titik=67,805;257,825	lengkung=0
-garis	jenis=asosiasi	dari=Pengguna	ke=UC11	titik=67,815;119,838;171,860;224,881;277,898	lengkung=1
-garis	jenis=asosiasi	dari=Pengguna	ke=UC12	titik=67,837;111,883;158,925;209,962;267,986	lengkung=1
-garis	jenis=asosiasi	dari=Pengguna	ke=UC13	titik=55,843;85,900;119,955;160,1006;208,1049;266,1076	lengkung=1
-garis	jenis=asosiasi	dari=Pengguna	ke=UC14	titik=47,843;70,918;101,992;141,1060;194,1119;263,1157	lengkung=1
-garis	jenis=asosiasi	dari=Pengguna	ke=UC15	titik=41,843;54,923;74,1002;103,1078;143,1149;198,1209;271,1244	lengkung=1
-garis	jenis=asosiasi	dari=Pengguna	ke=UC16	titik=43,843;55,921;71,998;92,1074;119,1148;151,1220;197,1284;267,1319	lengkung=1
-garis	jenis=asosiasi	dari=Pengguna	ke=UC17	titik=42,843;52,922;64,1002;81,1080;101,1158;126,1234;156,1309;206,1371;280,1401	lengkung=1
-garis	jenis=asosiasi	dari=Pengguna	ke=UC18	titik=67,778;119,747;175,724;232,705;291,691	lengkung=1
-garis	jenis=asosiasi	dari=Mitra	ke=UC19	titik=164,154;265,154	lengkung=0
-garis	jenis=asosiasi	dari=Mitra	ke=UC20	titik=164,143;200,120;240,104;281,92	lengkung=1
-garis	jenis=include	dari=UC03	ke=UC05	titik=430,536;756,562	lengkung=0	label=598,534
-garis	jenis=include	dari=UC04	ke=UC05	titik=420,604;761,578	lengkung=0	label=598,576
-garis	id=EXT_UC07	jenis=extend	dari=UC06	ke=UC07	titik=747,344;427,366	lengkung=0	label=598,341	titikEkstensi=Beri Rating
-garis	id=EXT_UC08	jenis=extend	dari=UC06	ke=UC08	titik=801,383;742,426;679,449;612,462;544,467;477,466;409,460	lengkung=1	label=598,379	titikEkstensi=Ajukan Reservasi	syarat=[lapangan mitra]
-bentuk	id=CATATAN	jenis=catatan	x=475	y=392	w=245	h=41	nama=condition: [lapangan mitra]\nextension point: Ajukan Reservasi
+bentuk	id=SISTEM	jenis=sistem	x=250	y=34	w=730	h=1296	nama=Sport Space
+bentuk	id=UC01	jenis=usecase	x=293	y=57	w=214	h=46	nama=Mendaftar Akun
+bentuk	id=UC02	jenis=usecase	x=293	y=119	w=214	h=46	nama=Masuk ke Aplikasi
+bentuk	id=UC03	jenis=usecase	x=293	y=181	w=214	h=46	nama=Mencari Lapangan Terdekat
+bentuk	id=UC04	jenis=usecase	x=293	y=295	w=214	h=46	nama=Melihat Peta Lapangan
+bentuk	id=UC05	jenis=usecase	x=718	y=238	w=214	h=46	nama=Menghitung Jarak Lapangan
+bentuk	id=UC06	jenis=usecase	x=293	y=372	w=214	h=104	nama=Melihat Detail Lapangan	ekstensi=Beri Rating;Ajukan Reservasi
+bentuk	id=UC07	jenis=usecase	x=718	y=366	w=214	h=46	nama=Memberi Rating Lapangan
+bentuk	id=UC08	jenis=usecase	x=718	y=436	w=214	h=46	nama=Mengajukan Reservasi
+bentuk	id=UC09	jenis=usecase	x=293	y=517	w=214	h=46	nama=Membatalkan Reservasi
+bentuk	id=UC10	jenis=usecase	x=293	y=579	w=214	h=46	nama=Membuat Aktivitas Bermain
+bentuk	id=UC11	jenis=usecase	x=293	y=641	w=214	h=46	nama=Bergabung ke Aktivitas Bermain
+bentuk	id=UC12	jenis=usecase	x=293	y=703	w=214	h=46	nama=Menanggapi Permintaan Gabung
+bentuk	id=UC13	jenis=usecase	x=293	y=765	w=214	h=46	nama=Membatalkan Keikutsertaan
+bentuk	id=UC14	jenis=usecase	x=293	y=827	w=214	h=46	nama=Membatalkan Aktivitas Bermain
+bentuk	id=UC15	jenis=usecase	x=293	y=951	w=214	h=46	nama=Mengelola Post Forum
+bentuk	id=UC16	jenis=usecase	x=293	y=1013	w=214	h=46	nama=Mengomentari Post Forum
+bentuk	id=UC17	jenis=usecase	x=293	y=1075	w=214	h=46	nama=Melihat Notifikasi
+bentuk	id=UC18	jenis=usecase	x=293	y=889	w=214	h=46	nama=Mengelola Profil
+bentuk	id=UC19	jenis=usecase	x=293	y=1167	w=214	h=46	nama=Mengelola Lapangan
+bentuk	id=UC20	jenis=usecase	x=293	y=1229	w=214	h=46	nama=Menanggapi Reservasi
+bentuk	id=Pengguna	jenis=aktor	x=30	y=522	w=100	h=200	nama=Pengguna
+bentuk	id=Mitra	jenis=aktor	x=30	y=1110	w=100	h=200	nama=Mitra
+garis	id=GEN	jenis=generalisasi	dari=Pengguna	ke=Mitra	titik=80,742;80,1110	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC01	titik=130,602;190,602;190,80;293,80	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC02	titik=130,602;190,602;190,142;293,142	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC03	titik=130,602;190,602;190,204;293,204	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC04	titik=130,602;190,602;190,318;293,318	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC06	titik=130,602;190,602;190,424;293,424	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC09	titik=130,602;190,602;190,540;293,540	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC10	titik=130,602;293,602	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC11	titik=130,602;190,602;190,664;293,664	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC12	titik=130,602;190,602;190,726;293,726	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC13	titik=130,602;190,602;190,788;293,788	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC14	titik=130,602;190,602;190,850;293,850	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC15	titik=130,602;190,602;190,974;293,974	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC16	titik=130,602;190,602;190,1036;293,1036	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC17	titik=130,602;190,602;190,1098;293,1098	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC18	titik=130,602;190,602;190,912;293,912	lengkung=0
+garis	jenis=asosiasi	dari=Mitra	ke=UC19	titik=130,1190;293,1190	lengkung=0
+garis	jenis=asosiasi	dari=Mitra	ke=UC20	titik=130,1190;190,1190;190,1252;293,1252	lengkung=0
+garis	jenis=include	dari=UC03	ke=UC05	titik=507,204;825,204;825,238	lengkung=0	label=646,194
+garis	jenis=include	dari=UC04	ke=UC05	titik=507,318;825,318;825,284	lengkung=0	label=646,308
+garis	id=EXT_UC07	jenis=extend	dari=UC06	ke=UC07	titik=479,389;718,389	lengkung=0	label=613,379	titikEkstensi=Beri Rating
+garis	id=EXT_UC08	jenis=extend	dari=UC06	ke=UC08	titik=479,459;718,459	lengkung=0	label=613,449	titikEkstensi=Ajukan Reservasi	syarat=[lapangan mitra]
+bentuk	id=CATATAN	jenis=catatan	x=520	y=490	w=245	h=41	nama=condition: [lapangan mitra]\nextension point: Ajukan Reservasi
