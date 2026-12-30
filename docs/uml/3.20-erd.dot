@@ -1,0 +1,155 @@
+// Gambar 3.20 ERD Aplikasi (satu gambar): entitas, relasi, dan atribut penting.
+// DIBUAT OTOMATIS dari 3.20a-erd-relasi.dot oleh alat/buat-erd-gabungan.js; ubah sumbernya, bukan berkas ini.
+// Notasi Chen sesuai Tabel 2.5:
+//   persegi = entity; persegi ganda = weak entity;
+//   belah ketupat = relationship; belah ketupat ganda = identifying relationship (milik weak entity);
+//   1 / N / M pada garis = cardinality (dibaca di ujung entitas tempat garis itu menempel);
+//   GARIS GANDA = total participation (setiap anggota entitas pasti ikut relasi); garis tunggal = partial.
+// Sumber: Tabel 3.15 kolom Relasi + K5 (Favorit) di docs/SPESIFIKASI-UML.md bagian 4.0.
+// Relasi Lapangan-SlotBooking ("memiliki slot") belum tertulis di kolom Relasi Tabel 3.15, padahal
+// SlotBooking menyimpan lapanganId (FK): tambahkan ke tabel di langkah 4.
+graph ERD {
+  graph [rankdir=TB, nodesep=0.35, ranksep=0.7, splines=true, bgcolor=white, fontname="Arial"];
+  node  [fontname="Arial", fontsize=12];
+  edge  [fontname="Arial", fontsize=12];
+
+  // Entity
+  node [shape=box, width=1.3, height=0.45];
+  Users; Lapangan; AktivitasBermain; Rating; Booking; SlotBooking; Notifikasi; ForumPost;
+  // Weak entity
+  node [shape=box, peripheries=2];
+  PermintaanGabung; ForumKomentar; Favorit;
+
+  // Relationship (label = nama relasi; ID unik karena beberapa nama dipakai lebih dari sekali)
+  node [shape=diamond, peripheries=1, fontsize=10, width=1.2, height=0.6, margin=0.02];
+  R_membuatAktivitas [label="membuat"];
+  R_mengikuti        [label="mengikuti"];
+  R_lokasi           [label="menjadi\nlokasi"];
+  R_mengajukan       [label="mengajukan"];
+  R_memberikan       [label="memberikan"];
+  R_menerimaRating   [label="menerima"];
+  R_membalas         [label="membalas"];
+  R_memilikiLapangan [label="memiliki"];
+  R_melakukan        [label="melakukan"];
+  R_mengelola    [label="mengelola"];
+  R_dipesan          [label="dipesan"];
+  R_mengunci         [label="mengunci"];
+  R_memblokir        [label="memblokir"];
+  R_memilikiSlot     [label="memiliki\nslot"];
+  R_menerimaNotif    [label="menerima"];
+  R_merujukAktivitas [label="merujuk"];
+  R_merujukBooking   [label="merujuk"];
+  R_membuatPost      [label="membuat"];
+  R_menulis          [label="menulis"];
+  R_merujukFavorit   [label="merujuk"];
+  // Identifying relationship
+  node [peripheries=2];
+  R_memilikiPermintaan [label="memiliki"];
+  R_memilikiKomentar   [label="memiliki"];
+  R_menyimpan          [label="menyimpan"];
+
+  // Garis ganda = total participation
+  edge [color="black"];
+
+  // Users membuat banyak AktivitasBermain
+  Users -- R_membuatAktivitas [label="1"];
+  R_membuatAktivitas -- AktivitasBermain [label="N", color="black:invis:black"];
+  // Users mengikuti banyak AktivitasBermain (M:N lewat atribut peserta[])
+  Users -- R_mengikuti [label="M"];
+  R_mengikuti -- AktivitasBermain [label="N", color="black:invis:black"];
+  // AktivitasBermain berlokasi di Lapangan
+  Lapangan -- R_lokasi [label="1"];
+  R_lokasi -- AktivitasBermain [label="N", color="black:invis:black"];
+  // AktivitasBermain memiliki banyak PermintaanGabung (subkoleksi)
+  AktivitasBermain -- R_memilikiPermintaan [label="1"];
+  R_memilikiPermintaan -- PermintaanGabung [label="N", color="black:invis:black"];
+  // Users mengajukan banyak PermintaanGabung
+  Users -- R_mengajukan [label="1"];
+  R_mengajukan -- PermintaanGabung [label="N", color="black:invis:black"];
+  // Users memberikan Rating; Lapangan menerima Rating; mitra membalas Rating (balasanMitra)
+  Users -- R_memberikan [label="1"];
+  R_memberikan -- Rating [label="N", color="black:invis:black"];
+  Lapangan -- R_menerimaRating [label="1"];
+  R_menerimaRating -- Rating [label="N", color="black:invis:black"];
+  Users -- R_membalas [label="1"];
+  R_membalas -- Rating [label="N"];
+  // Users ber-role mitra memiliki Lapangan (lapangan hasil seed tidak punya pemilik: partial)
+  Users -- R_memilikiLapangan [label="1"];
+  R_memilikiLapangan -- Lapangan [label="N"];
+  // Booking
+  Users -- R_melakukan [label="1"];
+  R_melakukan -- Booking [label="N", color="black:invis:black"];
+  Users -- R_mengelola [label="1"];
+  R_mengelola -- Booking [label="N", color="black:invis:black"];
+  Lapangan -- R_dipesan [label="1"];
+  R_dipesan -- Booking [label="N", color="black:invis:black"];
+  // SlotBooking dikunci Booking atau diblokir manual oleh mitra (diblokirOleh)
+  Booking -- R_mengunci [label="1"];
+  R_mengunci -- SlotBooking [label="N"];
+  Users -- R_memblokir [label="1"];
+  R_memblokir -- SlotBooking [label="N"];
+  Lapangan -- R_memilikiSlot [label="1"];
+  R_memilikiSlot -- SlotBooking [label="N", color="black:invis:black"];
+  // Notifikasi ditujukan kepada Users; merujuk AktivitasBermain atau Booking lewat refId
+  Users -- R_menerimaNotif [label="1"];
+  R_menerimaNotif -- Notifikasi [label="N", color="black:invis:black"];
+  AktivitasBermain -- R_merujukAktivitas [label="1"];
+  R_merujukAktivitas -- Notifikasi [label="N"];
+  Booking -- R_merujukBooking [label="1"];
+  R_merujukBooking -- Notifikasi [label="N"];
+  // Forum
+  Users -- R_membuatPost [label="1"];
+  R_membuatPost -- ForumPost [label="N", color="black:invis:black"];
+  ForumPost -- R_memilikiKomentar [label="1"];
+  R_memilikiKomentar -- ForumKomentar [label="N", color="black:invis:black"];
+  Users -- R_menulis [label="1"];
+  R_menulis -- ForumKomentar [label="N", color="black:invis:black"];
+  // Favorit (subkoleksi users/{userId}/favorit, ID dokumen = lapanganId)
+  Users -- R_menyimpan [label="1"];
+  R_menyimpan -- Favorit [label="N", color="black:invis:black"];
+  Lapangan -- R_merujukFavorit [label="1"];
+  R_merujukFavorit -- Favorit [label="N", color="black:invis:black"];
+
+  // ---- Atribut penting (dibuat otomatis oleh alat/buat-erd-gabungan.js) ----
+  edge [color="black", label=""];
+  A_Users_userId [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=1, label=<<u>userId</u>>];
+  Users -- A_Users_userId;
+  A_Users_olahragaFavorit [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=2, label="olahragaFavorit"];
+  Users -- A_Users_olahragaFavorit;
+  A_Lapangan_lapanganId [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=1, label=<<u>lapanganId</u>>];
+  Lapangan -- A_Lapangan_lapanganId;
+  A_Lapangan_jenisOlahraga [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=2, label="jenisOlahraga"];
+  Lapangan -- A_Lapangan_jenisOlahraga;
+  A_Lapangan_fasilitas [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=2, label="fasilitas"];
+  Lapangan -- A_Lapangan_fasilitas;
+  A_Lapangan_fotoURL [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=2, label="fotoURL"];
+  Lapangan -- A_Lapangan_fotoURL;
+  A_Lapangan_produkTambahan [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=2, label="produkTambahan"];
+  Lapangan -- A_Lapangan_produkTambahan;
+  A_Lapangan_ratingRata2 [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=1, style=dashed, label="ratingRata2"];
+  Lapangan -- A_Lapangan_ratingRata2;
+  A_Lapangan_slotTersedia [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=1, style=dashed, label="slotTersedia"];
+  Lapangan -- A_Lapangan_slotTersedia;
+  A_AktivitasBermain_aktivitasId [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=1, label=<<u>aktivitasId</u>>];
+  AktivitasBermain -- A_AktivitasBermain_aktivitasId;
+  A_AktivitasBermain_peserta [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=2, label="peserta"];
+  AktivitasBermain -- A_AktivitasBermain_peserta;
+  A_PermintaanGabung_userId [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=1, label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="0" CELLSPACING="0"><TR><TD BORDER="1" SIDES="B" STYLE="dashed">userId</TD></TR></TABLE>>];
+  PermintaanGabung -- A_PermintaanGabung_userId;
+  A_Rating_ratingId [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=1, label=<<u>ratingId</u>>];
+  Rating -- A_Rating_ratingId;
+  A_Booking_bookingId [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=1, label=<<u>bookingId</u>>];
+  Booking -- A_Booking_bookingId;
+  A_Booking_produkTambahan [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=2, label="produkTambahan"];
+  Booking -- A_Booking_produkTambahan;
+  A_SlotBooking_slotId [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=1, label=<<u>slotId</u>>];
+  SlotBooking -- A_SlotBooking_slotId;
+  A_Notifikasi_notifikasiId [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=1, label=<<u>notifikasiId</u>>];
+  Notifikasi -- A_Notifikasi_notifikasiId;
+  A_ForumPost_postId [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=1, label=<<u>postId</u>>];
+  ForumPost -- A_ForumPost_postId;
+  A_ForumKomentar_komentarId [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=1, label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="0" CELLSPACING="0"><TR><TD BORDER="1" SIDES="B" STYLE="dashed">komentarId</TD></TR></TABLE>>];
+  ForumKomentar -- A_ForumKomentar_komentarId;
+  A_Favorit_lapanganId [margin="0.04,0.02", width=0.3, height=0.3, fontsize=10, shape=ellipse, peripheries=1, label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="0" CELLSPACING="0"><TR><TD BORDER="1" SIDES="B" STYLE="dashed">lapanganId</TD></TR></TABLE>>];
+  Favorit -- A_Favorit_lapanganId;
+}

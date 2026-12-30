@@ -1,0 +1,141 @@
+diagram	jenis=ERDiagram	nama=Gambar 3.20 ERD Aplikasi	berkas=3.20-erd
+bentuk	id=Users	jenis=tabel	x=420	y=200	w=190	h=180	nama=Users
+kolom	tabel=Users	nama=userId	tipe=string	pk=1
+kolom	tabel=Users	nama=nama	tipe=string
+kolom	tabel=Users	nama=surel	tipe=string
+kolom	tabel=Users	nama=nomorTelepon	tipe=string
+kolom	tabel=Users	nama=fotoProfilBase64	tipe=string
+kolom	tabel=Users	nama=role	tipe=string
+kolom	tabel=Users	nama=tanggalDaftar	tipe=timestamp
+kolom	tabel=Users	nama=olahragaFavorit	tipe=array
+kolom	tabel=Users	nama=lokasiDefault	tipe=map
+bentuk	id=Lapangan	jenis=tabel	x=20	y=600	w=212	h=432	nama=Lapangan
+kolom	tabel=Lapangan	nama=lapanganId	tipe=string	pk=1
+kolom	tabel=Lapangan	nama=nama	tipe=string
+kolom	tabel=Lapangan	nama=alamat	tipe=string
+kolom	tabel=Lapangan	nama=latitude	tipe=number
+kolom	tabel=Lapangan	nama=longitude	tipe=number
+kolom	tabel=Lapangan	nama=jenisOlahraga	tipe=array
+kolom	tabel=Lapangan	nama=harga	tipe=number
+kolom	tabel=Lapangan	nama=hargaSlot	tipe=map
+kolom	tabel=Lapangan	nama=jamBuka	tipe=string
+kolom	tabel=Lapangan	nama=jamTutup	tipe=string
+kolom	tabel=Lapangan	nama=fasilitas	tipe=array
+kolom	tabel=Lapangan	nama=fotoURL	tipe=array
+kolom	tabel=Lapangan	nama=nomorTelepon	tipe=string
+kolom	tabel=Lapangan	nama=tautanMaps	tipe=string
+kolom	tabel=Lapangan	nama=isMitra	tipe=boolean
+kolom	tabel=Lapangan	nama=sumberData	tipe=string
+kolom	tabel=Lapangan	nama=diskonPersen	tipe=number
+kolom	tabel=Lapangan	nama=produkTambahan	tipe=array
+kolom	tabel=Lapangan	nama=pemilikId	tipe=string
+kolom	tabel=Lapangan	nama=ratingTotal	tipe=number
+kolom	tabel=Lapangan	nama=jumlahRating	tipe=number
+kolom	tabel=Lapangan	nama=ratingRata2	tipe=number	turunan=1
+kolom	tabel=Lapangan	nama=slotTersedia	tipe=array	turunan=1
+bentuk	id=AktivitasBermain	jenis=tabel	x=830	y=165	w=222	h=342	nama=AktivitasBermain
+kolom	tabel=AktivitasBermain	nama=aktivitasId	tipe=string	pk=1
+kolom	tabel=AktivitasBermain	nama=jenisOlahraga	tipe=string
+kolom	tabel=AktivitasBermain	nama=jumlahPemainDibutuhkan	tipe=number
+kolom	tabel=AktivitasBermain	nama=jumlahPemainSaatIni	tipe=number
+kolom	tabel=AktivitasBermain	nama=waktu	tipe=timestamp
+kolom	tabel=AktivitasBermain	nama=lapanganId	tipe=string
+kolom	tabel=AktivitasBermain	nama=namaLapangan	tipe=string
+kolom	tabel=AktivitasBermain	nama=pembuatId	tipe=string
+kolom	tabel=AktivitasBermain	nama=namaPembuat	tipe=string
+kolom	tabel=AktivitasBermain	nama=status	tipe=string
+kolom	tabel=AktivitasBermain	nama=peserta	tipe=array
+kolom	tabel=AktivitasBermain	nama=catatan	tipe=string
+kolom	tabel=AktivitasBermain	nama=dibuatPada	tipe=timestamp
+kolom	tabel=AktivitasBermain	nama=jenisAktivitas	tipe=string
+kolom	tabel=AktivitasBermain	nama=tingkatKemampuan	tipe=string
+kolom	tabel=AktivitasBermain	nama=biayaPerOrang	tipe=number
+kolom	tabel=AktivitasBermain	nama=visibilitas	tipe=string
+kolom	tabel=AktivitasBermain	nama=kodeAkses	tipe=string
+bentuk	id=PermintaanGabung	jenis=tabel	x=830	y=20	w=222	h=90	nama=PermintaanGabung
+kolom	tabel=PermintaanGabung	nama=userId	tipe=string	pk=1
+kolom	tabel=PermintaanGabung	nama=status	tipe=string
+kolom	tabel=PermintaanGabung	nama=dibuatPada	tipe=timestamp
+kolom	tabel=PermintaanGabung	nama=namaUser	tipe=string
+bentuk	id=Rating	jenis=tabel	x=420	y=640	w=190	h=180	nama=Rating
+kolom	tabel=Rating	nama=ratingId	tipe=string	pk=1
+kolom	tabel=Rating	nama=userId	tipe=string
+kolom	tabel=Rating	nama=namaUser	tipe=string
+kolom	tabel=Rating	nama=lapanganId	tipe=string
+kolom	tabel=Rating	nama=nilaiRating	tipe=number
+kolom	tabel=Rating	nama=ulasanTeks	tipe=string
+kolom	tabel=Rating	nama=tanggal	tipe=timestamp
+kolom	tabel=Rating	nama=balasanMitra	tipe=string
+kolom	tabel=Rating	nama=balasanPada	tipe=timestamp
+bentuk	id=Booking	jenis=tabel	x=830	y=779	w=222	h=252	nama=Booking
+kolom	tabel=Booking	nama=bookingId	tipe=string	pk=1
+kolom	tabel=Booking	nama=userId	tipe=string
+kolom	tabel=Booking	nama=namaUser	tipe=string
+kolom	tabel=Booking	nama=lapanganId	tipe=string
+kolom	tabel=Booking	nama=namaLapangan	tipe=string
+kolom	tabel=Booking	nama=pemilikId	tipe=string
+kolom	tabel=Booking	nama=tanggal	tipe=string
+kolom	tabel=Booking	nama=jamMulai	tipe=string
+kolom	tabel=Booking	nama=jamSelesai	tipe=string
+kolom	tabel=Booking	nama=status	tipe=string
+kolom	tabel=Booking	nama=totalHarga	tipe=number
+kolom	tabel=Booking	nama=produkTambahan	tipe=array
+kolom	tabel=Booking	nama=dibuatPada	tipe=timestamp
+bentuk	id=SlotBooking	jenis=tabel	x=420	y=937	w=190	h=126	nama=SlotBooking
+kolom	tabel=SlotBooking	nama=slotId	tipe=string	pk=1
+kolom	tabel=SlotBooking	nama=lapanganId	tipe=string
+kolom	tabel=SlotBooking	nama=bookingId	tipe=string
+kolom	tabel=SlotBooking	nama=tanggal	tipe=string
+kolom	tabel=SlotBooking	nama=jam	tipe=number
+kolom	tabel=SlotBooking	nama=diblokirOleh	tipe=string
+bentuk	id=Notifikasi	jenis=tabel	x=830	y=562	w=222	h=162	nama=Notifikasi
+kolom	tabel=Notifikasi	nama=notifikasiId	tipe=string	pk=1
+kolom	tabel=Notifikasi	nama=untukUserId	tipe=string
+kolom	tabel=Notifikasi	nama=tipe	tipe=string
+kolom	tabel=Notifikasi	nama=judul	tipe=string
+kolom	tabel=Notifikasi	nama=pesan	tipe=string
+kolom	tabel=Notifikasi	nama=refId	tipe=string
+kolom	tabel=Notifikasi	nama=sudahDibaca	tipe=boolean
+kolom	tabel=Notifikasi	nama=dibuatPada	tipe=timestamp
+bentuk	id=ForumPost	jenis=tabel	x=20	y=20	w=212	h=162	nama=ForumPost
+kolom	tabel=ForumPost	nama=postId	tipe=string	pk=1
+kolom	tabel=ForumPost	nama=userId	tipe=string
+kolom	tabel=ForumPost	nama=namaUser	tipe=string
+kolom	tabel=ForumPost	nama=teks	tipe=string
+kolom	tabel=ForumPost	nama=gambarBase64	tipe=string
+kolom	tabel=ForumPost	nama=jumlahKomentar	tipe=number
+kolom	tabel=ForumPost	nama=createdAt	tipe=timestamp
+kolom	tabel=ForumPost	nama=dieditPada	tipe=timestamp
+bentuk	id=ForumKomentar	jenis=tabel	x=20	y=237	w=212	h=108	nama=ForumKomentar
+kolom	tabel=ForumKomentar	nama=komentarId	tipe=string	pk=1
+kolom	tabel=ForumKomentar	nama=userId	tipe=string
+kolom	tabel=ForumKomentar	nama=namaUser	tipe=string
+kolom	tabel=ForumKomentar	nama=teks	tipe=string
+kolom	tabel=ForumKomentar	nama=createdAt	tipe=timestamp
+bentuk	id=Favorit	jenis=tabel	x=20	y=400	w=212	h=72	nama=Favorit
+kolom	tabel=Favorit	nama=lapanganId	tipe=string	pk=1
+kolom	tabel=Favorit	nama=namaLapangan	tipe=string
+kolom	tabel=Favorit	nama=dibuatPada	tipe=timestamp
+garis	dari=Users	ke=ForumPost	nama=membuat	mulA=1	mulB=0..*	fk=userId	titik=420,222;325,222;325,100;232,100	label=373,212
+garis	dari=Users	ke=ForumKomentar	nama=menulis	mulA=1	mulB=0..*	fk=userId	titik=420,291;232,291	label=325,281
+garis	dari=Users	ke=Favorit	nama=menyimpan	mulA=1	mulB=0..*	milik=1	titik=420,350;325,350;325,436;232,436	label=373,340
+garis	dari=Users	ke=Lapangan	nama=memiliki	mulA=0..1	mulB=0..*	fk=pemilikId	titik=435,380;435,622;232,622	label=325,612
+garis	dari=Users	ke=Rating	nama=memberikan	mulA=1	mulB=0..*	fk=userId	titik=465,380;465,640	label=514,560
+garis	dari=Users	ke=Rating	nama=membalas	mulA=0..1	mulB=0..*	titik=558,380;558,640	label=602,560
+garis	dari=Users	ke=PermintaanGabung	nama=mengajukan	mulA=1	mulB=0..*	fk=userId	titik=610,212;746,212;746,65;830,65	label=678,202
+garis	dari=Users	ke=AktivitasBermain	nama=membuat	mulA=1	mulB=0..*	fk=pembuatId	titik=610,237;830,237	label=678,227
+garis	dari=Users	ke=AktivitasBermain	nama=mengikuti	mulA=1..*	mulB=0..*	titik=610,262;830,262	label=678,252
+garis	dari=Users	ke=Notifikasi	nama=menerima	mulA=1	mulB=0..*	fk=untukUserId	titik=610,287;794,287;794,643;830,643	label=678,277
+garis	dari=Users	ke=Booking	nama=melakukan	mulA=1	mulB=0..*	fk=userId	titik=610,312;770,312;770,812;830,812	label=678,302
+garis	dari=Users	ke=Booking	nama=mengelola	mulA=1	mulB=0..*	fk=pemilikId	titik=610,337;746,337;746,845;830,845	label=678,327
+garis	dari=Users	ke=SlotBooking	nama=memblokir	mulA=0..1	mulB=0..*	fk=diblokirOleh	titik=610,362;638,362;638,965;610,965	label=687,430
+garis	dari=Lapangan	ke=Favorit	nama=merujuk	mulA=1	mulB=0..*	fk=lapanganId	titik=100,600;100,472	label=142,545
+garis	dari=Lapangan	ke=AktivitasBermain	nama=menjadi lokasi	mulA=1	mulB=0..*	fk=lapanganId	titik=212,600;212,490;830,490	label=325,480
+garis	dari=Lapangan	ke=Rating	nama=menerima	mulA=1	mulB=0..*	fk=lapanganId	titik=232,730;420,730	label=325,720
+garis	dari=Lapangan	ke=Booking	nama=dipesan	mulA=1	mulB=0..*	fk=lapanganId	titik=232,880;830,880	label=325,870
+garis	dari=Lapangan	ke=SlotBooking	nama=memiliki slot	mulA=1	mulB=0..*	fk=lapanganId	titik=232,990;420,990	label=325,980
+garis	dari=AktivitasBermain	ke=PermintaanGabung	nama=memiliki	mulA=1	mulB=0..*	milik=1	titik=910,165;910,110	label=953,138
+garis	dari=AktivitasBermain	ke=Notifikasi	nama=merujuk	mulA=0..1	mulB=0..*	fk=refId	titik=910,507;910,562	label=952,535
+garis	dari=Booking	ke=Notifikasi	nama=merujuk	mulA=0..1	mulB=0..*	fk=refId	titik=910,779;910,724	label=952,752
+garis	dari=Booking	ke=SlotBooking	nama=mengunci	mulA=0..1	mulB=0..*	fk=bookingId	titik=830,1005;610,1005	label=720,995
+garis	dari=ForumPost	ke=ForumKomentar	nama=memiliki	mulA=1	mulB=0..*	milik=1	titik=100,182;100,237	label=143,210

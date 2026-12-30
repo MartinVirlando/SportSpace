@@ -1,0 +1,166 @@
+diagram	jenis=ClassDiagram	nama=Gambar 3.7 (a) Class Diagram Sport Space - Model	berkas=3.7a-class-model
+bentuk	id=UserModel	jenis=kelas	x=620	y=240	w=388	h=224	nama=UserModel	stereotip=Model
+anggota	kelas=UserModel	isi=+ userId: String
+anggota	kelas=UserModel	isi=+ nama: String
+anggota	kelas=UserModel	isi=+ surel: String
+anggota	kelas=UserModel	isi=+ nomorTelepon: String
+anggota	kelas=UserModel	isi=+ fotoProfilBase64: String
+anggota	kelas=UserModel	isi=+ role: String
+anggota	kelas=UserModel	isi=+ tanggalDaftar: DateTime
+anggota	kelas=UserModel	isi=+ olahragaFavorit: List<String>
+anggota	kelas=UserModel	isi=+ lokasiDefault: Map<String, dynamic>
+anggota	kelas=UserModel	isi=+ fromFirestore(doc: DocumentSnapshot): UserModel
+anggota	kelas=UserModel	isi=+ toFirestore(): Map<String, dynamic>
+anggota	kelas=UserModel	isi=+ salinDengan(): UserModel
+bentuk	id=LapanganModel	jenis=kelas	x=20	y=690	w=400	h=434	nama=LapanganModel	stereotip=Model
+anggota	kelas=LapanganModel	isi=+ lapanganId: String
+anggota	kelas=LapanganModel	isi=+ nama: String
+anggota	kelas=LapanganModel	isi=+ alamat: String
+anggota	kelas=LapanganModel	isi=+ latitude: double
+anggota	kelas=LapanganModel	isi=+ longitude: double
+anggota	kelas=LapanganModel	isi=+ jenisOlahraga: List<String>
+anggota	kelas=LapanganModel	isi=+ harga: int
+anggota	kelas=LapanganModel	isi=+ hargaSlot: Map<String, int>
+anggota	kelas=LapanganModel	isi=+ jamBuka: String
+anggota	kelas=LapanganModel	isi=+ jamTutup: String
+anggota	kelas=LapanganModel	isi=+ fasilitas: List<String>
+anggota	kelas=LapanganModel	isi=+ fotoURL: List<String>
+anggota	kelas=LapanganModel	isi=+ nomorTelepon: String
+anggota	kelas=LapanganModel	isi=+ tautanMaps: String
+anggota	kelas=LapanganModel	isi=+ isMitra: bool
+anggota	kelas=LapanganModel	isi=+ sumberData: String
+anggota	kelas=LapanganModel	isi=+ diskonPersen: int
+anggota	kelas=LapanganModel	isi=+ produkTambahan: List<ProdukTambahanModel>
+anggota	kelas=LapanganModel	isi=+ pemilikId: String
+anggota	kelas=LapanganModel	isi=+ ratingTotal: int
+anggota	kelas=LapanganModel	isi=+ jumlahRating: int
+anggota	kelas=LapanganModel	isi=+ ratingRata2: double
+anggota	kelas=LapanganModel	isi=+ jarakKm: double
+anggota	kelas=LapanganModel	isi=+ fromFirestore(doc: DocumentSnapshot): LapanganModel
+anggota	kelas=LapanganModel	isi=+ toFirestore(): Map<String, dynamic>
+anggota	kelas=LapanganModel	isi=+ salinDenganJarak(jarak: double): LapanganModel
+bentuk	id=ProdukTambahanModel	jenis=kelas	x=20	y=1186	w=400	h=104	nama=ProdukTambahanModel	stereotip=Model
+anggota	kelas=ProdukTambahanModel	isi=+ nama: String
+anggota	kelas=ProdukTambahanModel	isi=+ harga: int
+anggota	kelas=ProdukTambahanModel	isi=+ fromMap(data: Map<String, dynamic>): ProdukTambahanModel
+anggota	kelas=ProdukTambahanModel	isi=+ toMap(): Map<String, dynamic>
+bentuk	id=AktivitasBermainModel	jenis=kelas	x=1238	y=236	w=412	h=344	nama=AktivitasBermainModel	stereotip=Model
+anggota	kelas=AktivitasBermainModel	isi=+ aktivitasId: String
+anggota	kelas=AktivitasBermainModel	isi=+ jenisOlahraga: String
+anggota	kelas=AktivitasBermainModel	isi=+ jumlahPemainDibutuhkan: int
+anggota	kelas=AktivitasBermainModel	isi=+ jumlahPemainSaatIni: int
+anggota	kelas=AktivitasBermainModel	isi=+ waktu: DateTime
+anggota	kelas=AktivitasBermainModel	isi=+ lapanganId: String
+anggota	kelas=AktivitasBermainModel	isi=+ namaLapangan: String
+anggota	kelas=AktivitasBermainModel	isi=+ pembuatId: String
+anggota	kelas=AktivitasBermainModel	isi=+ namaPembuat: String
+anggota	kelas=AktivitasBermainModel	isi=+ status: String
+anggota	kelas=AktivitasBermainModel	isi=+ peserta: List<String>
+anggota	kelas=AktivitasBermainModel	isi=+ catatan: String
+anggota	kelas=AktivitasBermainModel	isi=+ dibuatPada: DateTime
+anggota	kelas=AktivitasBermainModel	isi=+ jenisAktivitas: String
+anggota	kelas=AktivitasBermainModel	isi=+ tingkatKemampuan: String
+anggota	kelas=AktivitasBermainModel	isi=+ biayaPerOrang: int
+anggota	kelas=AktivitasBermainModel	isi=+ visibilitas: String
+anggota	kelas=AktivitasBermainModel	isi=+ kodeAkses: String
+anggota	kelas=AktivitasBermainModel	isi=+ fromFirestore(doc: DocumentSnapshot): AktivitasBermainModel
+anggota	kelas=AktivitasBermainModel	isi=+ toFirestore(): Map<String, dynamic>
+bentuk	id=PermintaanGabungModel	jenis=kelas	x=1238	y=40	w=412	h=134	nama=PermintaanGabungModel	stereotip=Model
+anggota	kelas=PermintaanGabungModel	isi=+ userId: String
+anggota	kelas=PermintaanGabungModel	isi=+ namaUser: String
+anggota	kelas=PermintaanGabungModel	isi=+ status: String
+anggota	kelas=PermintaanGabungModel	isi=+ dibuatPada: DateTime
+anggota	kelas=PermintaanGabungModel	isi=+ fromFirestore(doc: DocumentSnapshot): PermintaanGabungModel
+anggota	kelas=PermintaanGabungModel	isi=+ toFirestore(): Map<String, dynamic>
+bentuk	id=RatingModel	jenis=kelas	x=620	y=768	w=388	h=209	nama=RatingModel	stereotip=Model
+anggota	kelas=RatingModel	isi=+ ratingId: String
+anggota	kelas=RatingModel	isi=+ userId: String
+anggota	kelas=RatingModel	isi=+ namaUser: String
+anggota	kelas=RatingModel	isi=+ lapanganId: String
+anggota	kelas=RatingModel	isi=+ nilaiRating: int
+anggota	kelas=RatingModel	isi=+ ulasanTeks: String
+anggota	kelas=RatingModel	isi=+ tanggal: DateTime
+anggota	kelas=RatingModel	isi=+ balasanMitra: String
+anggota	kelas=RatingModel	isi=+ balasanPada: DateTime
+anggota	kelas=RatingModel	isi=+ fromFirestore(doc: DocumentSnapshot): RatingModel
+anggota	kelas=RatingModel	isi=+ toFirestore(): Map<String, dynamic>
+bentuk	id=BookingModel	jenis=kelas	x=1238	y=898	w=412	h=269	nama=BookingModel	stereotip=Model
+anggota	kelas=BookingModel	isi=+ bookingId: String
+anggota	kelas=BookingModel	isi=+ userId: String
+anggota	kelas=BookingModel	isi=+ namaUser: String
+anggota	kelas=BookingModel	isi=+ lapanganId: String
+anggota	kelas=BookingModel	isi=+ namaLapangan: String
+anggota	kelas=BookingModel	isi=+ pemilikId: String
+anggota	kelas=BookingModel	isi=+ tanggal: String
+anggota	kelas=BookingModel	isi=+ jamMulai: String
+anggota	kelas=BookingModel	isi=+ jamSelesai: String
+anggota	kelas=BookingModel	isi=+ status: String
+anggota	kelas=BookingModel	isi=+ totalHarga: int
+anggota	kelas=BookingModel	isi=+ produkTambahan: List<ProdukPesananModel>
+anggota	kelas=BookingModel	isi=+ dibuatPada: DateTime
+anggota	kelas=BookingModel	isi=+ fromFirestore(doc: DocumentSnapshot): BookingModel
+anggota	kelas=BookingModel	isi=+ toFirestore(): Map<String, dynamic>
+bentuk	id=ProdukPesananModel	jenis=kelas	x=620	y=1062	w=388	h=119	nama=ProdukPesananModel	stereotip=Model
+anggota	kelas=ProdukPesananModel	isi=+ nama: String
+anggota	kelas=ProdukPesananModel	isi=+ harga: int
+anggota	kelas=ProdukPesananModel	isi=+ jumlah: int
+anggota	kelas=ProdukPesananModel	isi=+ fromMap(data: Map<String, dynamic>): ProdukPesananModel
+anggota	kelas=ProdukPesananModel	isi=+ toMap(): Map<String, dynamic>
+bentuk	id=NotifikasiModel	jenis=kelas	x=1238	y=642	w=412	h=194	nama=NotifikasiModel	stereotip=Model
+anggota	kelas=NotifikasiModel	isi=+ notifikasiId: String
+anggota	kelas=NotifikasiModel	isi=+ untukUserId: String
+anggota	kelas=NotifikasiModel	isi=+ tipe: String
+anggota	kelas=NotifikasiModel	isi=+ judul: String
+anggota	kelas=NotifikasiModel	isi=+ pesan: String
+anggota	kelas=NotifikasiModel	isi=+ refId: String
+anggota	kelas=NotifikasiModel	isi=+ sudahDibaca: bool
+anggota	kelas=NotifikasiModel	isi=+ dibuatPada: DateTime
+anggota	kelas=NotifikasiModel	isi=+ fromFirestore(doc: DocumentSnapshot): NotifikasiModel
+anggota	kelas=NotifikasiModel	isi=+ toFirestore(): Map<String, dynamic>
+bentuk	id=ForumPostModel	jenis=kelas	x=20	y=20	w=400	h=194	nama=ForumPostModel	stereotip=Model
+anggota	kelas=ForumPostModel	isi=+ postId: String
+anggota	kelas=ForumPostModel	isi=+ userId: String
+anggota	kelas=ForumPostModel	isi=+ namaUser: String
+anggota	kelas=ForumPostModel	isi=+ teks: String
+anggota	kelas=ForumPostModel	isi=+ gambarBase64: String
+anggota	kelas=ForumPostModel	isi=+ jumlahKomentar: int
+anggota	kelas=ForumPostModel	isi=+ createdAt: DateTime
+anggota	kelas=ForumPostModel	isi=+ dieditPada: DateTime
+anggota	kelas=ForumPostModel	isi=+ fromFirestore(doc: DocumentSnapshot): ForumPostModel
+anggota	kelas=ForumPostModel	isi=+ toFirestore(): Map<String, dynamic>
+bentuk	id=ForumKomentarModel	jenis=kelas	x=20	y=276	w=400	h=149	nama=ForumKomentarModel	stereotip=Model
+anggota	kelas=ForumKomentarModel	isi=+ komentarId: String
+anggota	kelas=ForumKomentarModel	isi=+ userId: String
+anggota	kelas=ForumKomentarModel	isi=+ namaUser: String
+anggota	kelas=ForumKomentarModel	isi=+ teks: String
+anggota	kelas=ForumKomentarModel	isi=+ createdAt: DateTime
+anggota	kelas=ForumKomentarModel	isi=+ fromFirestore(doc: DocumentSnapshot): ForumKomentarModel
+anggota	kelas=ForumKomentarModel	isi=+ toFirestore(): Map<String, dynamic>
+bentuk	id=FavoritModel	jenis=kelas	x=20	y=487	w=400	h=119	nama=FavoritModel	stereotip=Model
+anggota	kelas=FavoritModel	isi=+ lapanganId: String
+anggota	kelas=FavoritModel	isi=+ namaLapangan: String
+anggota	kelas=FavoritModel	isi=+ dibuatPada: DateTime
+anggota	kelas=FavoritModel	isi=+ fromFirestore(doc: DocumentSnapshot): FavoritModel
+anggota	kelas=FavoritModel	isi=+ toFirestore(): Map<String, dynamic>
+garis	jenis=asosiasi	dari=UserModel	ke=AktivitasBermainModel	nama=membuat	mulA=1	mulB=0..*	titik=1008,298;1238,298	lengkung=0	label=1086,289	labelA=1018,289	labelB=1222,289
+garis	jenis=asosiasi	dari=UserModel	ke=AktivitasBermainModel	nama=mengikuti (peserta)	mulA=1..*	mulB=0..*	titik=1008,334;1238,334	lengkung=0	label=1101,325	labelA=1024,325	labelB=1222,325
+garis	jenis=asosiasi	dari=LapanganModel	ke=AktivitasBermainModel	nama=menjadi lokasi	mulA=1	mulB=0..*	titik=420,712;468,712;468,562;1238,562	lengkung=0	label=822,553	labelA=430,703	labelB=1222,553
+garis	jenis=komposisi	dari=AktivitasBermainModel	ke=PermintaanGabungModel	nama=memiliki	mulA=1	mulB=0..*	titik=1328,236;1328,174	lengkung=0	label=1374,205	labelA=1314,225	labelB=1312,185
+garis	jenis=asosiasi	dari=UserModel	ke=PermintaanGabungModel	nama=mengajukan	mulA=1	mulB=0..*	titik=1008,262;1152,262;1152,105;1238,105	lengkung=0	label=1086,253	labelA=1018,253	labelB=1222,96
+garis	jenis=asosiasi	dari=UserModel	ke=RatingModel	nama=memberikan	mulA=1	mulB=0..*	titik=750,464;750,768	lengkung=0	label=798,650	labelA=742,476	labelB=734,756
+garis	jenis=asosiasi	dari=LapanganModel	ke=RatingModel	nama=menerima	mulA=1	mulB=0..*	titik=420,870;620,870	lengkung=0	label=520,861	labelA=430,861	labelB=604,861
+garis	jenis=asosiasi	dari=UserModel	ke=LapanganModel	nama=memiliki (mitra)	mulA=0..1	mulB=0..*	titik=650,464;650,742;420,742	lengkung=0	label=520,733	labelA=634,476	labelB=438,733
+garis	jenis=asosiasi	dari=UserModel	ke=BookingModel	nama=melakukan	mulA=1	mulB=0..*	titik=1008,406;1178,406;1178,930;1238,930	lengkung=0	label=1086,397	labelA=1018,397	labelB=1222,921
+garis	jenis=asosiasi	dari=UserModel	ke=BookingModel	nama=mengelola (mitra)	mulA=1	mulB=0..*	titik=1008,442;1152,442;1152,966;1238,966	lengkung=0	label=1092,433	labelA=1018,433	labelB=1222,957
+garis	jenis=asosiasi	dari=LapanganModel	ke=BookingModel	nama=dipesan	mulA=1	mulB=0..*	titik=420,1020;1238,1020	lengkung=0	label=520,1011	labelA=430,1011	labelB=1222,1011
+garis	jenis=komposisi	dari=LapanganModel	ke=ProdukTambahanModel	nama=menyediakan	mulA=1	mulB=0..5	titik=110,1124;110,1186	lengkung=0	label=168,1155	labelA=96,1135	labelB=94,1175
+garis	jenis=komposisi	dari=BookingModel	ke=ProdukPesananModel	nama=memuat	mulA=1	mulB=0..*	titik=1238,1115;1008,1115	lengkung=0	label=1125,1106	labelA=1226,1102	labelB=1026,1106
+garis	jenis=asosiasi	dari=UserModel	ke=RatingModel	nama=membalas (mitra)	mulA=0..1	mulB=0..*	titik=895,464;895,768	lengkung=0	label=957,650	labelA=879,476	labelB=879,756
+garis	jenis=asosiasi	dari=UserModel	ke=NotifikasiModel	nama=menerima	mulA=1	mulB=0..*	titik=1008,370;1204,370;1204,742;1238,742	lengkung=0	label=1086,361	labelA=1018,361	labelB=1222,733
+garis	jenis=asosiasi	dari=NotifikasiModel	ke=AktivitasBermainModel	nama=merujuk (refId)	mulA=0..*	mulB=0..1	titik=1328,642;1328,580	lengkung=0	label=1390,611	labelA=1312,631	labelB=1312,591
+garis	jenis=asosiasi	dari=NotifikasiModel	ke=BookingModel	nama=merujuk (refId)	mulA=0..*	mulB=0..1	titik=1328,836;1328,898	lengkung=0	label=1390,867	labelA=1312,847	labelB=1312,887
+garis	jenis=asosiasi	dari=UserModel	ke=ForumPostModel	nama=membuat	mulA=1	mulB=0..*	titik=620,262;520,262;520,110;420,110	lengkung=0	label=566,253	labelA=608,253	labelB=438,101
+garis	jenis=komposisi	dari=ForumPostModel	ke=ForumKomentarModel	nama=memiliki	mulA=1	mulB=0..*	titik=110,214;110,276	lengkung=0	label=156,245	labelA=96,225	labelB=94,265
+garis	jenis=asosiasi	dari=UserModel	ke=ForumKomentarModel	nama=menulis	mulA=1	mulB=0..*	titik=620,345;420,345	lengkung=0	label=520,336	labelA=608,336	labelB=438,336
+garis	jenis=komposisi	dari=UserModel	ke=FavoritModel	nama=menyimpan	mulA=1	mulB=0..*	titik=620,420;520,420;520,540;420,540	lengkung=0	label=560,411	labelA=608,407	labelB=438,531
+garis	jenis=asosiasi	dari=FavoritModel	ke=LapanganModel	nama=merujuk	mulA=0..*	mulB=1	titik=110,606;110,690	lengkung=0	label=154,648	labelA=94,617	labelB=101,679

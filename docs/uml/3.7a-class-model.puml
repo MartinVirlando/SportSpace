@@ -1,0 +1,198 @@
+@startuml
+!include gaya.iuml
+' Gambar 3.7 (a) Class Diagram Sport Space: kelas Model (cermin ERD Tabel 3.15)
+' Sumber: lib/models/*.dart dan docs/SPESIFIKASI-UML.md bagian 4 (keputusan 8 Desember 2026).
+' Acuan menggambar ulang di Visual Paradigm.
+' ForumPostModel/ForumKomentarModel ditulis dengan nama SETELAH rename (postId, komentarId, toFirestore).
+
+class UserModel <<Model>> {
+  + userId: String
+  + nama: String
+  + surel: String
+  + nomorTelepon: String
+  + fotoProfilBase64: String
+  + role: String
+  + tanggalDaftar: DateTime
+  + olahragaFavorit: List<String>
+  + lokasiDefault: Map<String, dynamic>
+  + fromFirestore(doc: DocumentSnapshot): UserModel
+  + toFirestore(): Map<String, dynamic>
+  + salinDengan(): UserModel
+}
+
+class LapanganModel <<Model>> {
+  + lapanganId: String
+  + nama: String
+  + alamat: String
+  + latitude: double
+  + longitude: double
+  + jenisOlahraga: List<String>
+  + harga: int
+  + hargaSlot: Map<String, int>
+  + jamBuka: String
+  + jamTutup: String
+  + fasilitas: List<String>
+  + fotoURL: List<String>
+  + nomorTelepon: String
+  + tautanMaps: String
+  + isMitra: bool
+  + sumberData: String
+  + diskonPersen: int
+  + produkTambahan: List<ProdukTambahanModel>
+  + pemilikId: String
+  + ratingTotal: int
+  + jumlahRating: int
+  + ratingRata2: double
+  + jarakKm: double
+  + fromFirestore(doc: DocumentSnapshot): LapanganModel
+  + toFirestore(): Map<String, dynamic>
+  + salinDenganJarak(jarak: double): LapanganModel
+}
+
+class ProdukTambahanModel <<Model>> {
+  + nama: String
+  + harga: int
+  + fromMap(data: Map<String, dynamic>): ProdukTambahanModel
+  + toMap(): Map<String, dynamic>
+}
+
+class AktivitasBermainModel <<Model>> {
+  + aktivitasId: String
+  + jenisOlahraga: String
+  + jumlahPemainDibutuhkan: int
+  + jumlahPemainSaatIni: int
+  + waktu: DateTime
+  + lapanganId: String
+  + namaLapangan: String
+  + pembuatId: String
+  + namaPembuat: String
+  + status: String
+  + peserta: List<String>
+  + catatan: String
+  + dibuatPada: DateTime
+  + jenisAktivitas: String
+  + tingkatKemampuan: String
+  + biayaPerOrang: int
+  + visibilitas: String
+  + kodeAkses: String
+  + fromFirestore(doc: DocumentSnapshot): AktivitasBermainModel
+  + toFirestore(): Map<String, dynamic>
+}
+
+class PermintaanGabungModel <<Model>> {
+  + userId: String
+  + namaUser: String
+  + status: String
+  + dibuatPada: DateTime
+  + fromFirestore(doc: DocumentSnapshot): PermintaanGabungModel
+  + toFirestore(): Map<String, dynamic>
+}
+
+class RatingModel <<Model>> {
+  + ratingId: String
+  + userId: String
+  + namaUser: String
+  + lapanganId: String
+  + nilaiRating: int
+  + ulasanTeks: String
+  + tanggal: DateTime
+  + balasanMitra: String
+  + balasanPada: DateTime
+  + fromFirestore(doc: DocumentSnapshot): RatingModel
+  + toFirestore(): Map<String, dynamic>
+}
+
+class BookingModel <<Model>> {
+  + bookingId: String
+  + userId: String
+  + namaUser: String
+  + lapanganId: String
+  + namaLapangan: String
+  + pemilikId: String
+  + tanggal: String
+  + jamMulai: String
+  + jamSelesai: String
+  + status: String
+  + totalHarga: int
+  + produkTambahan: List<ProdukPesananModel>
+  + dibuatPada: DateTime
+  + fromFirestore(doc: DocumentSnapshot): BookingModel
+  + toFirestore(): Map<String, dynamic>
+}
+
+class ProdukPesananModel <<Model>> {
+  + nama: String
+  + harga: int
+  + jumlah: int
+  + fromMap(data: Map<String, dynamic>): ProdukPesananModel
+  + toMap(): Map<String, dynamic>
+}
+
+class NotifikasiModel <<Model>> {
+  + notifikasiId: String
+  + untukUserId: String
+  + tipe: String
+  + judul: String
+  + pesan: String
+  + refId: String
+  + sudahDibaca: bool
+  + dibuatPada: DateTime
+  + fromFirestore(doc: DocumentSnapshot): NotifikasiModel
+  + toFirestore(): Map<String, dynamic>
+}
+
+class ForumPostModel <<Model>> {
+  + postId: String
+  + userId: String
+  + namaUser: String
+  + teks: String
+  + gambarBase64: String
+  + jumlahKomentar: int
+  + createdAt: DateTime
+  + dieditPada: DateTime
+  + fromFirestore(doc: DocumentSnapshot): ForumPostModel
+  + toFirestore(): Map<String, dynamic>
+}
+
+class ForumKomentarModel <<Model>> {
+  + komentarId: String
+  + userId: String
+  + namaUser: String
+  + teks: String
+  + createdAt: DateTime
+  + fromFirestore(doc: DocumentSnapshot): ForumKomentarModel
+  + toFirestore(): Map<String, dynamic>
+}
+
+class FavoritModel <<Model>> {
+  + lapanganId: String
+  + namaLapangan: String
+  + dibuatPada: DateTime
+  + fromFirestore(doc: DocumentSnapshot): FavoritModel
+  + toFirestore(): Map<String, dynamic>
+}
+
+' ---------- Relasi (multiplisitas dari ERD Tabel 3.15) ----------
+UserModel "1" -- "0..*" AktivitasBermainModel : membuat >
+UserModel "1..*" -- "0..*" AktivitasBermainModel : mengikuti (peserta) >
+LapanganModel "1" -- "0..*" AktivitasBermainModel : menjadi lokasi >
+AktivitasBermainModel "1" *-- "0..*" PermintaanGabungModel : memiliki >
+UserModel "1" -- "0..*" PermintaanGabungModel : mengajukan >
+UserModel "1" -- "0..*" RatingModel : memberikan >
+LapanganModel "1" -- "0..*" RatingModel : menerima >
+UserModel "0..1" -- "0..*" LapanganModel : memiliki (mitra) >
+UserModel "1" -- "0..*" BookingModel : melakukan >
+UserModel "1" -- "0..*" BookingModel : mengelola (mitra) >
+LapanganModel "1" -- "0..*" BookingModel : dipesan >
+LapanganModel "1" *-- "0..5" ProdukTambahanModel : menyediakan >
+BookingModel "1" *-- "0..*" ProdukPesananModel : memuat >
+UserModel "0..1" -- "0..*" RatingModel : membalas (mitra) >
+UserModel "1" -- "0..*" NotifikasiModel : menerima >
+NotifikasiModel "0..*" -- "0..1" AktivitasBermainModel : merujuk (refId) >
+NotifikasiModel "0..*" -- "0..1" BookingModel : merujuk (refId) >
+UserModel "1" -- "0..*" ForumPostModel : membuat >
+ForumPostModel "1" *-- "0..*" ForumKomentarModel : memiliki >
+UserModel "1" -- "0..*" ForumKomentarModel : menulis >
+UserModel "1" *-- "0..*" FavoritModel : menyimpan >
+FavoritModel "0..*" -- "1" LapanganModel : merujuk >
+@enduml

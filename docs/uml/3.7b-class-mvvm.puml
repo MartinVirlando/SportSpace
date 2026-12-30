@@ -1,0 +1,210 @@
+@startuml
+!include gaya.iuml
+' Gambar 3.7 (b) Class Diagram Sport Space: kelas MVVM yang terlibat pada ketiga Sequence Diagram
+' Acuan menggambar ulang di Visual Paradigm.
+' Sumber: lib/features/**, lib/repositories/**, lib/core/services/location_service.dart, dan docs/SPESIFIKASI-UML.md bagian 4.
+' Getter Dart (mis. streamAktivitas) digambar sebagai operasi tanpa parameter.
+' Tipe String? berarti boleh null: null = berhasil, berisi teks = pesan kesalahan.
+' Operasi fitur pendukung (Tabel 4.5) tidak ditampilkan.
+
+' ---------- Flutter ----------
+class ChangeNotifier <<Flutter>> {
+  + notifyListeners(): void
+}
+
+' ---------- View ----------
+class HomeScreen <<View>> {
+  + build(context: BuildContext): Widget
+}
+class CariRekanScreen <<View>> {
+  + build(context: BuildContext): Widget
+}
+class DetailAktivitasScreen <<View>> {
+  + build(context: BuildContext): Widget
+}
+class AjukanReservasiScreen <<View>> {
+  + build(context: BuildContext): Widget
+}
+class DashboardMitraScreen <<View>> {
+  + build(context: BuildContext): Widget
+}
+class NotifikasiScreen <<View>> {
+  + build(context: BuildContext): Widget
+}
+
+' ---------- ViewModel ----------
+class HomeViewModel <<ViewModel>> {
+  - _repository: LapanganRepository
+  - _locationService: LocationService
+  - _kondisi: KondisiHome
+  - _pesanError: String
+  - _semuaLapangan: List<LapanganModel>
+  - _filterOlahraga: String
+  - _kataKunci: String
+  + muatLapangan(latDefault: double, lonDefault: double): Future<void>
+  + ubahFilterOlahraga(kode: String): void
+  + ubahKataKunci(kunci: String): void
+  + bukaPengaturanLokasi(): Future<void>
+}
+class AktivitasViewModel <<ViewModel>> {
+  - _repository: AktivitasRepository
+  - _filterOlahraga: String
+  + ubahFilterOlahraga(kode: String): void
+  + streamAktivitas(): Stream<List<AktivitasBermainModel>>
+  + kirimPermintaanGabung(aktivitas: AktivitasBermainModel, userId: String, namaUser: String): Future<String?>
+}
+class DetailAktivitasViewModel <<ViewModel>> {
+  - _repository: AktivitasRepository
+  - _sedangProses: bool
+  - _pesanError: String
+  + aktivitasId: String
+  + streamAktivitas(): Stream<AktivitasBermainModel>
+  + streamPermintaan(): Stream<List<PermintaanGabungModel>>
+  + kirimPermintaanGabung(aktivitas: AktivitasBermainModel, userId: String, namaUser: String): Future<bool>
+  + terimaPermintaan(userId: String, namaUser: String): Future<String?>
+  + tolakPermintaan(userId: String, namaUser: String, namaLapangan: String): Future<String?>
+  + batalkanKeikutsertaan(userId: String, namaUser: String): Future<String?>
+  + batalkanAktivitas(aktivitas: AktivitasBermainModel): Future<String?>
+}
+class BookingViewModel <<ViewModel>> {
+  - _repository: BookingRepository
+  - _kondisiSlot: KondisiSlot
+  - _slotTerisi: Set<int>
+  - _sedangProses: bool
+  - _pesanError: String
+  + muatSlotTerisi(lapanganId: String, tanggal: String): Future<void>
+  + hitungRincian(lapangan: LapanganModel, daftarJam: List<int>): RincianHarga
+  + ajukanReservasi(lapanganId: String, namaLapangan: String, pemilikId: String, userId: String, namaUser: String, tanggal: String, jamMulai: String, jamSelesai: String, totalHarga: int, produkTambahan: List<ProdukPesananModel>): Future<BookingModel?>
+}
+class DashboardMitraViewModel <<ViewModel>> {
+  - _lapanganRepository: LapanganRepository
+  - _bookingRepository: BookingRepository
+  + pemilikId: String
+  + streamLapanganMitra(): Stream<List<LapanganModel>>
+  + streamBookingMasuk(): Stream<List<BookingModel>>
+  + konfirmasiBooking(booking: BookingModel): Future<String?>
+  + tolakBooking(booking: BookingModel): Future<String?>
+}
+class NotifikasiViewModel <<ViewModel>> {
+  - _repository: NotifikasiRepository
+  + userId: String
+  + streamNotifikasi(): Stream<List<NotifikasiModel>>
+  + tandaiSudahDibaca(notifikasiId: String): Future<void>
+}
+
+' ---------- Repository dan Service ----------
+class LapanganRepository <<Repository>> {
+  - _db: FirebaseFirestore
+  + ambilSemuaLapangan(): Future<List<LapanganModel>>
+  + ambilSatuLapangan(lapanganId: String): Future<LapanganModel>
+  + streamLapanganMitra(pemilikId: String): Stream<List<LapanganModel>>
+  + tambahLapangan(): Future<LapanganModel>
+  + perbaruiLapangan(): Future<void>
+}
+class AktivitasRepository <<Repository>> {
+  - _db: FirebaseFirestore
+  + streamAktivitasTerbuka(olahraga: String): Stream<List<AktivitasBermainModel>>
+  + streamDetailAktivitas(aktivitasId: String): Stream<AktivitasBermainModel>
+  + streamPermintaan(aktivitasId: String): Stream<List<PermintaanGabungModel>>
+  + buatAktivitas(): Future<AktivitasBermainModel>
+  + kirimPermintaanGabung(aktivitasId: String, pembuatId: String, userId: String, namaUser: String): Future<void>
+  + terimaPermintaan(aktivitasId: String, userId: String, namaUser: String): Future<void>
+  + tolakPermintaan(aktivitasId: String, userId: String, namaUser: String, namaLapangan: String): Future<void>
+  + batalkanKeikutsertaan(aktivitasId: String, userId: String, namaUser: String): Future<void>
+  + batalkanAktivitas(aktivitas: AktivitasBermainModel): Future<void>
+}
+class BookingRepository <<Repository>> {
+  - _db: FirebaseFirestore
+  + ambilSlotTerisi(lapanganId: String, tanggal: String): Future<Set<int>>
+  + ajukanReservasi(lapanganId: String, namaLapangan: String, pemilikId: String, userId: String, namaUser: String, tanggal: String, jamMulai: String, jamSelesai: String, totalHarga: int, produkTambahan: List<ProdukPesananModel>): Future<BookingModel>
+  + streamBookingMasuk(pemilikId: String): Stream<List<BookingModel>>
+  + konfirmasiBooking(booking: BookingModel): Future<void>
+  + tolakBooking(booking: BookingModel): Future<void>
+  + batalkanBooking(booking: BookingModel): Future<void>
+  + streamRiwayatBooking(userId: String): Stream<List<BookingModel>>
+  + tandaiBookingSelesai(bookingId: String): Future<void>
+}
+class NotifikasiRepository <<Repository>> {
+  - _db: FirebaseFirestore
+  + streamNotifikasi(userId: String): Stream<List<NotifikasiModel>>
+  + tandaiSudahDibaca(notifikasiId: String): Future<void>
+}
+class LocationService <<Service>> {
+  + ambilPosisi(): Future<HasilLokasi>
+  + bukaPengaturanLokasi(): Future<void>
+}
+class HasilLokasi {
+  + status: StatusLokasi
+  + latitude: double
+  + longitude: double
+}
+
+' ---------- Firebase (pustaka cloud_firestore) ----------
+class FirebaseFirestore <<Firebase>> {
+  + collection(path: String): CollectionReference
+  + runTransaction(aksi: Function): Future
+  + batch(): WriteBatch
+}
+
+' ---------- Model (rincian di Gambar 3.7 a) ----------
+class LapanganModel <<Model>>
+class AktivitasBermainModel <<Model>>
+class PermintaanGabungModel <<Model>>
+class BookingModel <<Model>>
+class NotifikasiModel <<Model>>
+
+' ---------- Relasi ----------
+' View memakai ViewModel (didapat lewat Provider, bukan disimpan di atribut): dependency
+HomeScreen ..> HomeViewModel : <<use>>
+CariRekanScreen ..> AktivitasViewModel : <<use>>
+DetailAktivitasScreen ..> DetailAktivitasViewModel : <<use>>
+AjukanReservasiScreen ..> BookingViewModel : <<use>>
+DashboardMitraScreen ..> DashboardMitraViewModel : <<use>>
+NotifikasiScreen ..> NotifikasiViewModel : <<use>>
+
+' Navigasi antar-View
+CariRekanScreen ..> DetailAktivitasScreen : <<navigate>>
+NotifikasiScreen ..> DetailAktivitasScreen : <<navigate>>
+NotifikasiScreen ..> DashboardMitraScreen : <<navigate>>
+
+' ViewModel mewarisi ChangeNotifier
+ChangeNotifier <|-- HomeViewModel
+ChangeNotifier <|-- AktivitasViewModel
+ChangeNotifier <|-- DetailAktivitasViewModel
+ChangeNotifier <|-- BookingViewModel
+ChangeNotifier <|-- DashboardMitraViewModel
+ChangeNotifier <|-- NotifikasiViewModel
+
+' ViewModel menyimpan Repository/Service di atribut: association berarah
+HomeViewModel "1" --> "1" LapanganRepository
+HomeViewModel "1" --> "1" LocationService
+AktivitasViewModel "0..*" --> "1" AktivitasRepository
+DetailAktivitasViewModel "0..*" --> "1" AktivitasRepository
+BookingViewModel "0..*" --> "1" BookingRepository
+DashboardMitraViewModel "0..*" --> "1" LapanganRepository
+DashboardMitraViewModel "0..*" --> "1" BookingRepository
+NotifikasiViewModel "0..*" --> "1" NotifikasiRepository
+
+' Repository menyimpan FirebaseFirestore di atribut _db: association berarah.
+' Satu objek FirebaseFirestore.instance dipakai bersama oleh semua Repository.
+LapanganRepository "0..*" --> "1" FirebaseFirestore
+AktivitasRepository "0..*" --> "1" FirebaseFirestore
+BookingRepository "0..*" --> "1" FirebaseFirestore
+NotifikasiRepository "0..*" --> "1" FirebaseFirestore
+
+' Repository/Service membuat objek Model: dependency
+LocationService ..> HasilLokasi : <<create>>
+LapanganRepository ..> LapanganModel : <<create>>
+AktivitasRepository ..> AktivitasBermainModel : <<create>>
+AktivitasRepository ..> PermintaanGabungModel : <<create>>
+AktivitasRepository ..> NotifikasiModel : <<create>>
+BookingRepository ..> BookingModel : <<create>>
+BookingRepository ..> NotifikasiModel : <<create>>
+NotifikasiRepository ..> NotifikasiModel : <<create>>
+
+note right of HomeViewModel
+  muatLapangan() memanggil fungsi
+  hitungJarakHaversine() di
+  core/utils/haversine.dart (UC-05)
+end note
+@enduml

@@ -1,0 +1,69 @@
+diagram	jenis=ActivityDiagram	nama=Gambar 3.6 Activity Diagram Use Case Bergabung ke Aktivitas Bermain dan Menanggapi Permintaan Gabung	berkas=ad2-bergabung-aktivitas
+lajur	id=LAJUR	x=13	y=13	w=1047	h=1547	kolom=Pengguna (Pemohon)|13|339;Sistem|339|831;Pengguna (Pembuat Aktivitas)|831|1060
+bentuk	id=N0	jenis=awal	x=266	y=73	w=18	h=18	lajur=0
+bentuk	id=B1	jenis=aksi	x=191	y=110	w=134	h=40	nama=Membuka tab Teman	lajur=0
+bentuk	id=B2	jenis=aksi	x=352	y=170	w=173	h=40	nama=Menampilkan daftar aktivitas\nberstatus TERBUKA	lajur=1
+bentuk	id=M1	jenis=merge	x=300	y=229	w=25	h=25	lajur=0
+bentuk	id=D1	jenis=decision	x=245	y=274	w=25	h=25	lajur=0
+bentuk	id=B3	jenis=aksi	x=189	y=355	w=137	h=40	nama=Memilih chip olahraga	lajur=0
+bentuk	id=B5	jenis=aksi	x=22	y=355	w=134	h=40	nama=Memilih satu aktivitas	lajur=0
+bentuk	id=B4	jenis=aksi	x=410	y=414	w=139	h=40	nama=Menampilkan aktivitas\nyang cocok	lajur=1
+bentuk	id=D2	jenis=decision	x=353	y=421	w=25	h=25	lajur=1
+bentuk	id=B18	jenis=aksi	x=209	y=522	w=116	h=40	nama=Menekan Gabung	lajur=0
+bentuk	id=B7	jenis=aksi	x=352	y=581	w=222	h=52	nama=Menyimpan permintaan gabung\nberstatus MENUNGGU dan mengirim\nnotifikasi PERMINTAAN_GABUNG	lajur=1
+bentuk	id=B17	jenis=aksi	x=202	y=1448	w=123	h=40	nama=Membuka notifikasi\nhasil permintaan	lajur=0
+bentuk	id=F3	jenis=akhir	x=254	y=1507	w=21	h=21	lajur=0
+bentuk	id=B6	jenis=aksi	x=624	y=522	w=139	h=40	nama=Menampilkan aktivitas\ntanpa tombol Gabung	lajur=1
+bentuk	id=F1	jenis=akhir	x=760	y=597	w=21	h=21	lajur=1
+bentuk	id=B8	jenis=aksi	x=519	y=653	w=161	h=40	nama=Menampilkan "Permintaan\ngabung terkirim."	lajur=1
+bentuk	id=nB7	jenis=catatan	x=605	y=588	w=123	h=40	nama=Disimpan dalam satu\noperasi batch.	lajur=1
+bentuk	id=B9	jenis=aksi	x=843	y=713	w=124	h=40	nama=Membuka notifikasi\npermintaan gabung	lajur=2
+bentuk	id=B10	jenis=aksi	x=692	y=772	w=126	h=40	nama=Menampilkan daftar\nPermintaan Masuk	lajur=1
+bentuk	id=D3	jenis=decision	x=861	y=832	w=25	h=25	lajur=2
+bentuk	id=B11	jenis=aksi	x=464	y=923	w=104	h=40	nama=Memeriksa sisa\nkuota pemain	lajur=1
+bentuk	id=D4	jenis=decision	x=503	y=993	w=25	h=25	lajur=1
+bentuk	id=nTrx	jenis=catatan	x=599	y=912	w=219	h=62	nama=Langkah "Memeriksa sisa kuota pemain"\nsampai "Mengirim notifikasi\nPERMINTAAN_DITERIMA" dijalankan\ndalam satu Firestore Transaction.	lajur=1
+bentuk	id=B12	jenis=aksi	x=386	y=1080	w=161	h=40	nama=Menampilkan "Slot penuh"	lajur=1
+bentuk	id=B13	jenis=aksi	x=580	y=1074	w=238	h=52	nama=Mengubah status permintaan menjadi\nDITERIMA dan menambahkan pemohon\nke daftar peserta	lajur=1
+bentuk	id=F2	jenis=akhir	x=456	y=1148	w=21	h=21	lajur=1
+bentuk	id=D5	jenis=decision	x=651	y=1146	w=25	h=25	lajur=1
+bentuk	id=B14	jenis=aksi	x=432	y=1226	w=160	h=40	nama=Mengubah status aktivitas\nmenjadi PENUH	lajur=1
+bentuk	id=M2	jenis=merge	x=499	y=1285	w=25	h=25	lajur=1
+bentuk	id=B16	jenis=aksi	x=400	y=1337	w=163	h=40	nama=Mengirim notifikasi\nPERMINTAAN_DITERIMA	lajur=1
+bentuk	id=M3	jenis=merge	x=469	y=1403	w=25	h=25	lajur=1
+bentuk	id=B15	jenis=aksi	x=595	y=1331	w=222	h=52	nama=Mengubah status permintaan menjadi\nDITOLAK dan mengirim notifikasi\nPERMINTAAN_DITOLAK	lajur=1
+garis	jenis=alur	dari=N0	ke=B1	titik=275,91;275,110
+garis	jenis=alur	dari=B1	ke=B2	titik=312,150;312,190;352,190
+garis	jenis=alur	dari=M1	ke=D1	titik=312,255;312,287;270,287
+garis	jenis=alur	dari=D1	ke=B3	guard=ingin menyaring	titik=257,300;257,355	label=257,327	sisi=kiri
+garis	jenis=alur	dari=D1	ke=B5	guard=tidak menyaring	titik=245,287;89,287;89,355	label=172,287	sisi=atas
+garis	jenis=alur	dari=B3	ke=B4	titik=326,375;449,375;449,414
+garis	jenis=alur	dari=B5	ke=D2	titik=89,394;89,434;353,434
+garis	jenis=alur	dari=B18	ke=B7	titik=326,549;397,549;397,581
+garis	jenis=alur	dari=B17	ke=F3	titik=264,1487;264,1507
+garis	jenis=alur	dari=B2	ke=M1	titik=365,209;365,214;312,214;312,229
+garis	jenis=alur	dari=B4	ke=M1	titik=487,414;487,242;325,242
+garis	jenis=alur	dari=D2	ke=B6	guard=aktivitas sendiri atau\nsudah menjadi peserta	titik=378,434;394,434;394,468;693,468;693,522	label=693,494	sisi=kiri
+garis	jenis=alur	dari=D2	ke=B18	guard=boleh bergabung	titik=365,446;365,535;326,535	label=365,494	sisi=kanan
+garis	jenis=alur	dari=B6	ke=F1	titik=744,561;744,607;760,607
+garis	jenis=alur	dari=B7	ke=B8	titik=546,633;546,653
+garis	jenis=jangkar	dari=B7	ke=nB7	titik=574,608;605,608
+garis	jenis=alur	dari=B8	ke=B9	titik=680,674;858,674;858,713
+garis	jenis=alur	dari=B10	ke=D3	titik=817,799;873,799;873,832
+garis	jenis=alur	dari=B11	ke=D4	titik=516,963;516,993
+garis	jenis=jangkar	dari=B11	ke=nTrx	titik=568,944;599,944
+garis	jenis=alur	dari=D4	ke=B12	guard=kuota penuh	titik=516,1019;516,1080	label=516,1048	sisi=kiri
+garis	jenis=alur	dari=D4	ke=B13	guard=kuota tersedia	titik=529,1006;699,1006;699,1074	label=600,1006	sisi=atas
+garis	jenis=alur	dari=B12	ke=F2	titik=466,1120;466,1148
+garis	jenis=alur	dari=B13	ke=D5	titik=663,1126;663,1146
+garis	jenis=alur	dari=D5	ke=B14	guard=jumlah pemain tercapai	titik=651,1158;512,1158;512,1226	label=580,1158	sisi=atas
+garis	jenis=alur	dari=D5	ke=M2	guard=belum tercapai	titik=663,1171;663,1298;524,1298	label=663,1235	sisi=kanan
+garis	jenis=alur	dari=B14	ke=M2	titik=512,1266;512,1285
+garis	jenis=alur	dari=M2	ke=B16	titik=512,1311;512,1337
+garis	jenis=alur	dari=B16	ke=M3	titik=482,1377;482,1403
+garis	jenis=jangkar	dari=B16	ke=nTrx	titik=400,1357;371,1357;371,969;599,969
+garis	jenis=alur	dari=B15	ke=M3	titik=706,1383;706,1415;494,1415
+garis	jenis=alur	dari=M3	ke=B17	titik=482,1428;482,1462;326,1462
+garis	jenis=alur	dari=B9	ke=B10	titik=852,752;852,786;817,786
+garis	jenis=alur	dari=D3	ke=B11	guard=terima	titik=873,857;873,886;516,886;516,923	label=873,872	sisi=kanan
+garis	jenis=alur	dari=D3	ke=B15	guard=tolak	titik=886,844;960,844;960,1357;817,1357	label=925,844	sisi=atas

@@ -1,0 +1,131 @@
+@startuml
+!include gaya.iuml
+' SD-2 Sequence Diagram Use Case Bergabung ke Aktivitas Bermain dan Menanggapi Permintaan Gabung
+' (mengganti Gambar 3.9)
+' Sumber: AktivitasViewModel, DetailAktivitasViewModel, AktivitasRepository,
+' NotifikasiViewModel, NotifikasiRepository, NotifikasiScreen.
+' Spesifikasi: docs/SPESIFIKASI-UML.md bagian 5. Pasangan Activity: AD-2.
+' Acuan menggambar ulang di VP. Penomoran datar (1, 2, 3, ...), termasuk pesan balik, sama dengan tabel 5.4.
+' Di VP: klik kanan latar diagram -> Sequence Number -> Single Level.
+' notifyListeners() digambar sebagai self-message pada ViewModel (21 Des): operasinya milik ViewModel
+' (warisan ChangeNotifier), bukan milik Screen, sesuai aturan 5.2 "pesan = operasi kelas penerima".
+' Guard pada opt/alt/loop ditulis TANPA kurung siku: PlantUML (dan VP) menambahkannya sendiri.
+' Kurung yang diketik manual menjadi ganda "[[...]]" (temuan A5-3).
+
+actor "Pengguna (Pemohon)" as Pemohon
+participant ":CariRekanScreen" as CRS
+participant ":AktivitasViewModel" as AVM
+participant ":AktivitasRepository" as AR
+participant ":FirebaseFirestore" as DB
+participant ":NotifikasiRepository" as NR
+participant ":NotifikasiViewModel" as NVM
+participant ":NotifikasiScreen" as NS
+participant ":DetailAktivitasViewModel" as DAVM
+participant ":DetailAktivitasScreen" as DAS
+actor "Pengguna (Pembuat Aktivitas)" as Pembuat
+
+== Pemohon mencari aktivitas dan mengirim permintaan gabung (UC-11) ==
+autonumber
+Pemohon -> CRS: membuka tab Teman
+CRS -> AVM: streamAktivitas()
+AVM -> AR: streamAktivitasTerbuka(olahraga)
+AR -> DB: collection("aktivitasBermain").where(status == TERBUKA, waktu > sekarang).snapshots()
+DB --> AR: dokumen aktivitas (real-time)
+AR --> AVM: Stream<List<AktivitasBermainModel>>
+AVM --> CRS: Stream<List<AktivitasBermainModel>>
+CRS --> Pemohon: daftar aktivitas TERBUKA
+
+opt memilih chip olahraga
+  Pemohon -> CRS: memilih chip olahraga
+  CRS -> AVM: ubahFilterOlahraga(kode)
+  AVM -> AVM: notifyListeners()
+  note right of AVM
+    CariRekanScreen mendengarkan AktivitasViewModel lewat Provider.
+    notifyListeners() (warisan ChangeNotifier) membuat
+    CariRekanScreen membangun ulang tampilannya.
+  end note
+  note right of CRS
+    pesan streamAktivitas() sampai daftar aktivitas
+    diulang dengan olahraga terpilih
+  end note
+end
+
+alt aktivitas sendiri atau sudah menjadi peserta
+  CRS --> Pemohon: aktivitas tanpa tombol Gabung
+else boleh bergabung
+  Pemohon -> CRS: menekan Gabung pada sebuah aktivitas
+  CRS -> AVM: kirimPermintaanGabung(aktivitas, userId, namaUser)
+  AVM -> AR: kirimPermintaanGabung(aktivitasId, pembuatId, userId, namaUser)
+  AR -> DB: batch().commit()
+  note right of DB
+    satu operasi batch:
+    permintaan (status MENUNGGU) dan
+    notifikasi PERMINTAAN_GABUNG untuk pembuat
+  end note
+  DB --> AR: berhasil
+  AR --> AVM: selesai
+  AVM --> CRS: null (berhasil)
+  CRS --> Pemohon: "Permintaan gabung terkirim."
+end
+
+== Pembuat menerima notifikasi dan menanggapi (UC-12) ==
+Pembuat -> NS: membuka halaman Notifikasi
+NS -> NVM: streamNotifikasi()
+NVM -> NR: streamNotifikasi(userId)
+NR -> DB: collection("notifikasi").where(untukUserId == userId).snapshots()
+DB --> NR: notifikasi PERMINTAAN_GABUNG (real-time)
+NR --> NVM: Stream<List<NotifikasiModel>>
+NVM --> NS: Stream<List<NotifikasiModel>>
+NS --> Pembuat: daftar notifikasi
+Pembuat -> NS: menekan notifikasi PERMINTAAN_GABUNG
+NS -> NVM: tandaiSudahDibaca(notifikasiId)
+NVM -> NR: tandaiSudahDibaca(notifikasiId)
+NR -> DB: collection("notifikasi").doc(notifikasiId).update(sudahDibaca: true)
+create DAS
+NS -> DAS: <<create>> DetailAktivitasScreen(aktivitasId)
+DAS -> DAVM: streamPermintaan()
+DAVM -> AR: streamPermintaan(aktivitasId)
+AR -> DB: collection("aktivitasBermain").doc(aktivitasId).collection("permintaan").snapshots()
+DB --> AR: dokumen permintaan (real-time)
+AR --> DAVM: Stream<List<PermintaanGabungModel>>
+DAVM --> DAS: Stream<List<PermintaanGabungModel>>
+DAS --> Pembuat: daftar Permintaan Masuk
+
+alt terima
+  Pembuat -> DAS: menekan Terima
+  DAS -> DAVM: terimaPermintaan(userId, namaUser)
+  DAVM -> AR: terimaPermintaan(aktivitasId, userId, namaUser)
+  AR -> DB: runTransaction()
+  note right of DB
+    membaca aktivitas dan permintaan;
+    bila kuota tersedia: peserta + userId,
+    jumlahPemainSaatIni + 1, status PENUH bila
+    kuota tercapai, permintaan DITERIMA, dan
+    notifikasi PERMINTAAN_DITERIMA untuk pemohon
+  end note
+  alt kuota penuh
+    DB --> AR: transaksi dibatalkan
+    AR --> DAVM: Exception("Slot penuh")
+    DAVM --> DAS: "Slot penuh"
+    DAS --> Pembuat: "Slot penuh"
+  else kuota tersedia
+    DB --> AR: transaksi berhasil
+    AR --> DAVM: selesai
+    DAVM --> DAS: null (berhasil)
+    DAS --> Pembuat: "<nama> diterima bergabung."
+  end
+else tolak
+  Pembuat -> DAS: menekan Tolak
+  DAS -> DAVM: tolakPermintaan(userId, namaUser, namaLapangan)
+  DAVM -> AR: tolakPermintaan(aktivitasId, userId, namaUser, namaLapangan)
+  AR -> DB: batch().commit()
+  note right of DB
+    permintaan DITOLAK dan
+    notifikasi PERMINTAAN_DITOLAK untuk pemohon
+  end note
+  DB --> AR: berhasil
+  AR --> DAVM: selesai
+  DAVM --> DAS: null (berhasil)
+  DAS --> Pembuat: "Permintaan <nama> ditolak."
+end
+@enduml

@@ -1,0 +1,38 @@
+// FC-1 Gambar 3.1 Diagram Alir Kerangka Berpikir Penelitian
+// Acuan menggambar ulang di Visual Paradigm. Sumber: docs/SPESIFIKASI-UML.md bagian 6, tabel FC-1.
+// Kotak tebal = judul tahap; kotak biasa = isi tahap. Tanpa Mulai/Selesai dan tanpa keputusan
+// (kerangka berpikir, bukan alur program). M1-M3 muncul lagi di kotak solusi dan evaluasi (benang merah).
+// Sprint 1-5 berurutan ke bawah (Tabel 3.1). K15-K17 boleh bercabang karena pengukurannya terpisah.
+// K6: tanpa "wawancara pengelola lapangan"; wawancara tidak dilakukan (keputusan Galih 28 Des).
+// Istilah asing (State-of-the-Art, real-time, rating) ditulis tegak di diagram (kamus 1.2).
+digraph FC1 {
+  graph [rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.28, fontname="Arial", bgcolor=white];
+  node  [fontname="Arial", fontsize=11, shape=box, margin="0.15,0.08"];
+  edge  [arrowsize=0.7];
+
+  K1 [penwidth=2, margin="0.35,0.1", label=<<b>Identifikasi Masalah</b>>];
+  K2 [label=<M1. Kesulitan mencari lapangan olahraga secara efisien<br align="left"/>M2. Kesulitan mencari rekan bermain<br align="left"/>M3. Kurangnya informasi lapangan yang terpusat dan real-time<br align="left"/>>];
+  K3 [penwidth=2, margin="0.35,0.1", label=<<b>Studi Literatur</b>>];
+  K4 [label=<Tinjauan jurnal dan prosiding 2020–2025<br align="left"/>Hasil: tabel State-of-the-Art dan landasan teori<br align="left"/>(LBS, Haversine Formula, UML, Agile Scrum, SUS)<br align="left"/>>];
+  K5 [penwidth=2, margin="0.35,0.1", label=<<b>Pengumpulan Data</b>>];
+  K6 [label=<Data primer: kuesioner daring 101 responden (1–25 April 2026)<br align="left"/>dan data lapangan mitra<br align="left"/>Data sekunder: direktori pemesanan lapangan daring,<br align="left"/>diverifikasi manual melalui Google Maps<br align="left"/>>];
+  K7 [penwidth=2, margin="0.35,0.1", label=<<b>Perancangan Solusi</b>>];
+  K8 [label=<Aplikasi mobile Android (Flutter, Firebase Firestore)<br align="left"/>S1 → M1: pencarian lapangan berbasis LBS + GPS, Haversine Formula,<br align="left"/>        peta flutter_map (OpenStreetMap)<br align="left"/>S2 → M2: pencarian rekan bermain multiolahraga dan forum komunitas<br align="left"/>S3 → M3: informasi lapangan terpusat, rating dan ulasan,<br align="left"/>        serta reservasi lapangan mitra<br align="left"/>>];
+  K9 [penwidth=2, margin="0.35,0.1", label=<<b>Pengembangan Sistem: Agile Scrum, 5 Sprint</b>>];
+  K10 [label="Sprint 1: Analisis dan Perancangan Awal"];
+  K11 [label="Sprint 2: Perancangan Sistem (UML dan ERD)"];
+  K12 [label="Sprint 3: Implementasi Fitur Inti (LBS)"];
+  K13 [label="Sprint 4: Implementasi Fitur Sosial, Rating, dan Reservasi"];
+  K14 [label="Sprint 5: Pengujian dan Evaluasi"];
+  K15 [label="Black Box Testing:\nsetiap fungsi berjalan sesuai\nkebutuhan fungsional"];
+  K16 [label="System Usability Scale (SUS):\ntingkat kemudahan penggunaan"];
+  K17 [label="Evaluasi pemecahan masalah:\npernyataan PM-1–PM-4\nuntuk M1–M3"];
+  K18 [penwidth=2, margin="0.35,0.1", label=<<b>Simpulan</b>: jawaban atas rumusan masalah 1–3<br/>berdasarkan hasil evaluasi>];
+  K19 [penwidth=2, margin="0.35,0.1", label=<<b>Saran</b>: pengembangan lanjutan dari keterbatasan<br/>penelitian dan masukan responden>];
+
+  K1 -> K2 -> K3 -> K4 -> K5 -> K6 -> K7 -> K8 -> K9;
+  K9 -> K10 -> K11 -> K12 -> K13 -> K14;
+  K14 -> K15; K14 -> K16; K14 -> K17;
+  K15 -> K18; K16 -> K18; K17 -> K18;
+  K18 -> K19;
+}

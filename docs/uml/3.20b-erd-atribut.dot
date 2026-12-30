@@ -1,0 +1,157 @@
+// Gambar 3.20 ERD Aplikasi, bagian (b): atribut setiap entitas.
+// DIBUAT OTOMATIS oleh docs/uml/alat/buat-erd-atribut.js; ubah daftar di skrip itu, bukan berkas ini.
+// Tidak dipakai di skripsi (diputuskan 22 Des: ERD satu gambar, lihat 3.20-erd.dot). Disimpan sebagai daftar atribut lengkap.
+// Notasi Tabel 2.5: elips = attribute; nama bergaris bawah = key attribute; elips ganda = multivalued;
+// elips putus-putus = derived; persegi ganda = weak entity. Nama ditulis tanpa "[]" karena elips ganda
+// sudah menandakan multivalued. lokasiDefault ({nama, latitude, longitude}) digambar sebagai atribut biasa
+// karena Tabel 2.5 tidak memuat notasi atribut komposit. Key weak entity (userId, komentarId, lapanganId)
+// adalah partial key: nama bergaris bawah putus-putus (diputuskan 21 Des; Tabel 2.5 perlu baris Partial Key).
+digraph ERD_B {
+  graph [rankdir=TB, newrank=true, nodesep=0.12, ranksep=0.45, bgcolor=white, fontname="Arial"];
+  node  [fontname="Arial", fontsize=10, shape=ellipse, margin="0.04,0.02", height=0.3];
+  edge  [dir=none];
+
+  Users [shape=box, fontsize=13, height=0.45, margin="0.2,0.08"];
+  Users__userId [label=<<u>userId</u>>]; Users__userId -> Users;
+  Users__nama [label="nama"]; Users__nama -> Users;
+  Users__surel [label="surel"]; Users__surel -> Users;
+  Users__nomorTelepon [label="nomorTelepon"]; Users__nomorTelepon -> Users;
+  Users__fotoProfilBase64 [label="fotoProfilBase64"]; Users__fotoProfilBase64 -> Users;
+  Users__role [label="role"]; Users -> Users__role;
+  Users__tanggalDaftar [label="tanggalDaftar"]; Users -> Users__tanggalDaftar;
+  Users__olahragaFavorit [label="olahragaFavorit", peripheries=2]; Users -> Users__olahragaFavorit;
+  Users__lokasiDefault [label="lokasiDefault"]; Users -> Users__lokasiDefault;
+
+  Lapangan [shape=box, fontsize=13, height=0.45, margin="0.2,0.08"];
+  Lapangan__lapanganId [label=<<u>lapanganId</u>>]; Lapangan__lapanganId -> Lapangan;
+  Lapangan__nama [label="nama"]; Lapangan__nama -> Lapangan;
+  Lapangan__alamat [label="alamat"]; Lapangan__alamat -> Lapangan;
+  Lapangan__latitude [label="latitude"]; Lapangan__latitude -> Lapangan;
+  Lapangan__longitude [label="longitude"]; Lapangan__longitude -> Lapangan;
+  Lapangan__jenisOlahraga [label="jenisOlahraga", peripheries=2]; Lapangan__jenisOlahraga -> Lapangan;
+  Lapangan__harga [label="harga"]; Lapangan__harga -> Lapangan;
+  Lapangan__hargaSlot [label="hargaSlot"]; Lapangan__hargaSlot -> Lapangan;
+  Lapangan__jamBuka [label="jamBuka"]; Lapangan__jamBuka -> Lapangan;
+  Lapangan__jamTutup [label="jamTutup"]; Lapangan__jamTutup -> Lapangan;
+  Lapangan__fasilitas [label="fasilitas", peripheries=2]; Lapangan__fasilitas -> Lapangan;
+  Lapangan__fotoURL [label="fotoURL", peripheries=2]; Lapangan__fotoURL -> Lapangan;
+  Lapangan__nomorTelepon [label="nomorTelepon"]; Lapangan -> Lapangan__nomorTelepon;
+  Lapangan__tautanMaps [label="tautanMaps"]; Lapangan -> Lapangan__tautanMaps;
+  Lapangan__isMitra [label="isMitra"]; Lapangan -> Lapangan__isMitra;
+  Lapangan__sumberData [label="sumberData"]; Lapangan -> Lapangan__sumberData;
+  Lapangan__diskonPersen [label="diskonPersen"]; Lapangan -> Lapangan__diskonPersen;
+  Lapangan__produkTambahan [label="produkTambahan", peripheries=2]; Lapangan -> Lapangan__produkTambahan;
+  Lapangan__pemilikId [label="pemilikId"]; Lapangan -> Lapangan__pemilikId;
+  Lapangan__ratingTotal [label="ratingTotal"]; Lapangan -> Lapangan__ratingTotal;
+  Lapangan__jumlahRating [label="jumlahRating"]; Lapangan -> Lapangan__jumlahRating;
+  Lapangan__ratingRata2 [label="ratingRata2", style=dashed]; Lapangan -> Lapangan__ratingRata2;
+  Lapangan__slotTersedia [label="slotTersedia", style=dashed]; Lapangan -> Lapangan__slotTersedia;
+
+  AktivitasBermain [shape=box, fontsize=13, height=0.45, margin="0.2,0.08"];
+  AktivitasBermain__aktivitasId [label=<<u>aktivitasId</u>>]; AktivitasBermain__aktivitasId -> AktivitasBermain;
+  AktivitasBermain__jenisOlahraga [label="jenisOlahraga"]; AktivitasBermain__jenisOlahraga -> AktivitasBermain;
+  AktivitasBermain__jumlahPemainDibutuhkan [label="jumlahPemainDibutuhkan"]; AktivitasBermain__jumlahPemainDibutuhkan -> AktivitasBermain;
+  AktivitasBermain__jumlahPemainSaatIni [label="jumlahPemainSaatIni"]; AktivitasBermain__jumlahPemainSaatIni -> AktivitasBermain;
+  AktivitasBermain__waktu [label="waktu"]; AktivitasBermain__waktu -> AktivitasBermain;
+  AktivitasBermain__lapanganId [label="lapanganId"]; AktivitasBermain__lapanganId -> AktivitasBermain;
+  AktivitasBermain__namaLapangan [label="namaLapangan"]; AktivitasBermain__namaLapangan -> AktivitasBermain;
+  AktivitasBermain__pembuatId [label="pembuatId"]; AktivitasBermain__pembuatId -> AktivitasBermain;
+  AktivitasBermain__namaPembuat [label="namaPembuat"]; AktivitasBermain__namaPembuat -> AktivitasBermain;
+  AktivitasBermain__status [label="status"]; AktivitasBermain -> AktivitasBermain__status;
+  AktivitasBermain__peserta [label="peserta", peripheries=2]; AktivitasBermain -> AktivitasBermain__peserta;
+  AktivitasBermain__catatan [label="catatan"]; AktivitasBermain -> AktivitasBermain__catatan;
+  AktivitasBermain__dibuatPada [label="dibuatPada"]; AktivitasBermain -> AktivitasBermain__dibuatPada;
+  AktivitasBermain__jenisAktivitas [label="jenisAktivitas"]; AktivitasBermain -> AktivitasBermain__jenisAktivitas;
+  AktivitasBermain__tingkatKemampuan [label="tingkatKemampuan"]; AktivitasBermain -> AktivitasBermain__tingkatKemampuan;
+  AktivitasBermain__biayaPerOrang [label="biayaPerOrang"]; AktivitasBermain -> AktivitasBermain__biayaPerOrang;
+  AktivitasBermain__visibilitas [label="visibilitas"]; AktivitasBermain -> AktivitasBermain__visibilitas;
+  AktivitasBermain__kodeAkses [label="kodeAkses"]; AktivitasBermain -> AktivitasBermain__kodeAkses;
+
+  PermintaanGabung [shape=box, fontsize=13, height=0.45, margin="0.2,0.08", peripheries=2];
+  PermintaanGabung__userId [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="0" CELLSPACING="0"><TR><TD BORDER="1" SIDES="B" STYLE="dashed">userId</TD></TR></TABLE>>]; PermintaanGabung__userId -> PermintaanGabung;
+  PermintaanGabung__status [label="status"]; PermintaanGabung__status -> PermintaanGabung;
+  PermintaanGabung__dibuatPada [label="dibuatPada"]; PermintaanGabung -> PermintaanGabung__dibuatPada;
+  PermintaanGabung__namaUser [label="namaUser"]; PermintaanGabung -> PermintaanGabung__namaUser;
+
+  Rating [shape=box, fontsize=13, height=0.45, margin="0.2,0.08"];
+  Rating__ratingId [label=<<u>ratingId</u>>]; Rating__ratingId -> Rating;
+  Rating__userId [label="userId"]; Rating__userId -> Rating;
+  Rating__namaUser [label="namaUser"]; Rating__namaUser -> Rating;
+  Rating__lapanganId [label="lapanganId"]; Rating__lapanganId -> Rating;
+  Rating__nilaiRating [label="nilaiRating"]; Rating__nilaiRating -> Rating;
+  Rating__ulasanTeks [label="ulasanTeks"]; Rating -> Rating__ulasanTeks;
+  Rating__tanggal [label="tanggal"]; Rating -> Rating__tanggal;
+  Rating__balasanMitra [label="balasanMitra"]; Rating -> Rating__balasanMitra;
+  Rating__balasanPada [label="balasanPada"]; Rating -> Rating__balasanPada;
+
+  Booking [shape=box, fontsize=13, height=0.45, margin="0.2,0.08"];
+  Booking__bookingId [label=<<u>bookingId</u>>]; Booking__bookingId -> Booking;
+  Booking__userId [label="userId"]; Booking__userId -> Booking;
+  Booking__namaUser [label="namaUser"]; Booking__namaUser -> Booking;
+  Booking__lapanganId [label="lapanganId"]; Booking__lapanganId -> Booking;
+  Booking__namaLapangan [label="namaLapangan"]; Booking__namaLapangan -> Booking;
+  Booking__pemilikId [label="pemilikId"]; Booking__pemilikId -> Booking;
+  Booking__tanggal [label="tanggal"]; Booking__tanggal -> Booking;
+  Booking__jamMulai [label="jamMulai"]; Booking -> Booking__jamMulai;
+  Booking__jamSelesai [label="jamSelesai"]; Booking -> Booking__jamSelesai;
+  Booking__status [label="status"]; Booking -> Booking__status;
+  Booking__totalHarga [label="totalHarga"]; Booking -> Booking__totalHarga;
+  Booking__produkTambahan [label="produkTambahan", peripheries=2]; Booking -> Booking__produkTambahan;
+  Booking__dibuatPada [label="dibuatPada"]; Booking -> Booking__dibuatPada;
+
+  SlotBooking [shape=box, fontsize=13, height=0.45, margin="0.2,0.08"];
+  SlotBooking__slotId [label=<<u>slotId</u>>]; SlotBooking__slotId -> SlotBooking;
+  SlotBooking__lapanganId [label="lapanganId"]; SlotBooking__lapanganId -> SlotBooking;
+  SlotBooking__bookingId [label="bookingId"]; SlotBooking__bookingId -> SlotBooking;
+  SlotBooking__tanggal [label="tanggal"]; SlotBooking -> SlotBooking__tanggal;
+  SlotBooking__jam [label="jam"]; SlotBooking -> SlotBooking__jam;
+  SlotBooking__diblokirOleh [label="diblokirOleh"]; SlotBooking -> SlotBooking__diblokirOleh;
+
+  Notifikasi [shape=box, fontsize=13, height=0.45, margin="0.2,0.08"];
+  Notifikasi__notifikasiId [label=<<u>notifikasiId</u>>]; Notifikasi__notifikasiId -> Notifikasi;
+  Notifikasi__untukUserId [label="untukUserId"]; Notifikasi__untukUserId -> Notifikasi;
+  Notifikasi__tipe [label="tipe"]; Notifikasi__tipe -> Notifikasi;
+  Notifikasi__judul [label="judul"]; Notifikasi__judul -> Notifikasi;
+  Notifikasi__pesan [label="pesan"]; Notifikasi -> Notifikasi__pesan;
+  Notifikasi__refId [label="refId"]; Notifikasi -> Notifikasi__refId;
+  Notifikasi__sudahDibaca [label="sudahDibaca"]; Notifikasi -> Notifikasi__sudahDibaca;
+  Notifikasi__dibuatPada [label="dibuatPada"]; Notifikasi -> Notifikasi__dibuatPada;
+
+  ForumPost [shape=box, fontsize=13, height=0.45, margin="0.2,0.08"];
+  ForumPost__postId [label=<<u>postId</u>>]; ForumPost__postId -> ForumPost;
+  ForumPost__userId [label="userId"]; ForumPost__userId -> ForumPost;
+  ForumPost__namaUser [label="namaUser"]; ForumPost__namaUser -> ForumPost;
+  ForumPost__teks [label="teks"]; ForumPost__teks -> ForumPost;
+  ForumPost__gambarBase64 [label="gambarBase64"]; ForumPost -> ForumPost__gambarBase64;
+  ForumPost__jumlahKomentar [label="jumlahKomentar"]; ForumPost -> ForumPost__jumlahKomentar;
+  ForumPost__createdAt [label="createdAt"]; ForumPost -> ForumPost__createdAt;
+  ForumPost__dieditPada [label="dieditPada"]; ForumPost -> ForumPost__dieditPada;
+
+  ForumKomentar [shape=box, fontsize=13, height=0.45, margin="0.2,0.08", peripheries=2];
+  ForumKomentar__komentarId [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="0" CELLSPACING="0"><TR><TD BORDER="1" SIDES="B" STYLE="dashed">komentarId</TD></TR></TABLE>>]; ForumKomentar__komentarId -> ForumKomentar;
+  ForumKomentar__userId [label="userId"]; ForumKomentar__userId -> ForumKomentar;
+  ForumKomentar__namaUser [label="namaUser"]; ForumKomentar__namaUser -> ForumKomentar;
+  ForumKomentar__teks [label="teks"]; ForumKomentar -> ForumKomentar__teks;
+  ForumKomentar__createdAt [label="createdAt"]; ForumKomentar -> ForumKomentar__createdAt;
+
+  Favorit [shape=box, fontsize=13, height=0.45, margin="0.2,0.08", peripheries=2];
+  Favorit__lapanganId [label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="0" CELLSPACING="0"><TR><TD BORDER="1" SIDES="B" STYLE="dashed">lapanganId</TD></TR></TABLE>>]; Favorit__lapanganId -> Favorit;
+  Favorit__namaLapangan [label="namaLapangan"]; Favorit__namaLapangan -> Favorit;
+  Favorit__dibuatPada [label="dibuatPada"]; Favorit -> Favorit__dibuatPada;
+
+  // Susunan baris (tidak tergambar)
+  {rank=same; Lapangan}
+  {rank=same; Users; AktivitasBermain}
+  Lapangan -> Users [style=invis, minlen=4];
+  Users -> AktivitasBermain [style=invis];
+  {rank=same; Booking; Rating; ForumPost}
+  Users -> Booking [style=invis, minlen=4];
+  Booking -> Rating [style=invis];
+  Rating -> ForumPost [style=invis];
+  {rank=same; Notifikasi; SlotBooking; PermintaanGabung; ForumKomentar; Favorit}
+  Booking -> Notifikasi [style=invis, minlen=4];
+  Notifikasi -> SlotBooking [style=invis];
+  SlotBooking -> PermintaanGabung [style=invis];
+  PermintaanGabung -> ForumKomentar [style=invis];
+  ForumKomentar -> Favorit [style=invis];
+}

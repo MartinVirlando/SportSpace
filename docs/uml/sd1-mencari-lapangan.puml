@@ -1,0 +1,69 @@
+@startuml
+!include gaya.iuml
+' SD-1 Sequence Diagram Use Case Mencari Lapangan Terdekat (mengganti Gambar 3.8)
+' Sumber: HomeViewModel.muatLapangan(), LocationService.ambilPosisi(),
+' LapanganRepository.ambilSemuaLapangan(), core/utils/haversine.dart.
+' Spesifikasi: docs/SPESIFIKASI-UML.md bagian 5. Pasangan Activity: AD-1.
+' Acuan menggambar ulang di VP. Penomoran datar (1, 2, 3, ...), termasuk pesan balik, sama dengan tabel 5.4.
+' Di VP: klik kanan latar diagram -> Sequence Number -> Single Level.
+' notifyListeners() digambar sebagai self-message pada ViewModel (21 Des): operasinya milik ViewModel
+' (warisan ChangeNotifier), bukan milik Screen, sesuai aturan 5.2 "pesan = operasi kelas penerima".
+' Guard pada opt/alt/loop ditulis TANPA kurung siku: PlantUML (dan VP) menambahkannya sendiri.
+' Kurung yang diketik manual menjadi ganda "[[...]]" (temuan A5-3).
+
+actor Pengguna
+participant ":HomeScreen" as HS
+participant ":HomeViewModel" as HVM
+participant ":LocationService" as LS
+participant ":LapanganRepository" as LR
+participant ":FirebaseFirestore" as DB
+
+autonumber
+Pengguna -> HS: membuka tab Home
+HS -> HVM: muatLapangan(latDefault, lonDefault)
+HVM -> LS: ambilPosisi()
+opt GPS aktif dan izin lokasi belum diberikan
+  LS -> Pengguna: meminta izin akses lokasi
+  Pengguna --> LS: mengizinkan atau menolak
+end
+LS -> LS: [GPS aktif dan izin diberikan] mengambil koordinat GPS
+LS --> HVM: HasilLokasi
+
+alt lokasi tidak tersedia dan tanpa lokasi default
+  HVM -> HVM: notifyListeners()
+  note right of HVM
+    HomeScreen mendengarkan HomeViewModel lewat Provider.
+    notifyListeners() (warisan ChangeNotifier) membuat
+    HomeScreen membangun ulang tampilannya.
+  end note
+  HS --> Pengguna: "Lokasi belum aktif" dan tombol Buka Pengaturan
+else koordinat GPS atau lokasi default tersedia
+  HVM -> LR: ambilSemuaLapangan()
+  LR -> DB: collection("lapangan").get()
+  DB --> LR: dokumen lapangan
+  LR --> HVM: List<LapanganModel>
+  loop untuk setiap lapangan
+    HVM -> HVM: hitungJarakHaversine(lat, lon, latitude, longitude)
+  end
+  HVM -> HVM: mengurutkan lapangan dari jarak terdekat
+  HVM -> HVM: notifyListeners()
+  HS --> Pengguna: daftar lapangan terurut beserta jaraknya
+  opt ingin menyaring
+    Pengguna -> HS: memilih chip olahraga
+    HS -> HVM: ubahFilterOlahraga(kode)
+    HVM -> HVM: notifyListeners()
+    HS --> Pengguna: lapangan yang cocok
+    note right of HVM
+      penyaringan dilakukan di klien, tanpa membaca
+      Firestore lagi; kata kunci memakai pola yang sama
+      lewat ubahKataKunci(kunci)
+    end note
+  end
+end
+
+note over HVM, DB
+  Bila ambilSemuaLapangan() gagal, Repository melempar Exception berisi
+  pesan berbahasa Indonesia. HomeViewModel menyimpannya di pesanError,
+  lalu HomeScreen menampilkan pesan dengan tombol Coba Lagi.
+end note
+@enduml

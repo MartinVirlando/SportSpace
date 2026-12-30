@@ -1,0 +1,47 @@
+diagram	jenis=UseCaseDiagram	nama=Gambar 3.4 Use Case Diagram Sport Space	berkas=3.4-use-case
+bentuk	id=SISTEM	jenis=sistem	x=250	y=34	w=730	h=1296	nama=Sport Space
+bentuk	id=UC01	jenis=usecase	x=293	y=57	w=214	h=46	nama=Mendaftar Akun
+bentuk	id=UC02	jenis=usecase	x=293	y=119	w=214	h=46	nama=Masuk ke Aplikasi
+bentuk	id=UC03	jenis=usecase	x=293	y=181	w=214	h=46	nama=Mencari Lapangan Terdekat
+bentuk	id=UC04	jenis=usecase	x=293	y=295	w=214	h=46	nama=Melihat Peta Lapangan
+bentuk	id=UC05	jenis=usecase	x=718	y=238	w=214	h=46	nama=Menghitung Jarak Lapangan
+bentuk	id=UC06	jenis=usecase	x=293	y=372	w=214	h=104	nama=Melihat Detail Lapangan	ekstensi=Beri Rating;Ajukan Reservasi
+bentuk	id=UC07	jenis=usecase	x=718	y=366	w=214	h=46	nama=Memberi Rating Lapangan
+bentuk	id=UC08	jenis=usecase	x=718	y=436	w=214	h=46	nama=Mengajukan Reservasi
+bentuk	id=UC09	jenis=usecase	x=293	y=517	w=214	h=46	nama=Membatalkan Reservasi
+bentuk	id=UC10	jenis=usecase	x=293	y=579	w=214	h=46	nama=Membuat Aktivitas Bermain
+bentuk	id=UC11	jenis=usecase	x=293	y=641	w=214	h=46	nama=Bergabung ke Aktivitas Bermain
+bentuk	id=UC12	jenis=usecase	x=293	y=703	w=214	h=46	nama=Menanggapi Permintaan Gabung
+bentuk	id=UC13	jenis=usecase	x=293	y=765	w=214	h=46	nama=Membatalkan Keikutsertaan
+bentuk	id=UC14	jenis=usecase	x=293	y=827	w=214	h=46	nama=Membatalkan Aktivitas Bermain
+bentuk	id=UC15	jenis=usecase	x=293	y=951	w=214	h=46	nama=Mengelola Post Forum
+bentuk	id=UC16	jenis=usecase	x=293	y=1013	w=214	h=46	nama=Mengomentari Post Forum
+bentuk	id=UC17	jenis=usecase	x=293	y=1075	w=214	h=46	nama=Melihat Notifikasi
+bentuk	id=UC18	jenis=usecase	x=293	y=889	w=214	h=46	nama=Mengelola Profil
+bentuk	id=UC19	jenis=usecase	x=293	y=1167	w=214	h=46	nama=Mengelola Lapangan
+bentuk	id=UC20	jenis=usecase	x=293	y=1229	w=214	h=46	nama=Menanggapi Reservasi
+bentuk	id=Pengguna	jenis=aktor	x=30	y=522	w=100	h=200	nama=Pengguna
+bentuk	id=Mitra	jenis=aktor	x=30	y=1110	w=100	h=200	nama=Mitra
+garis	id=GEN	jenis=generalisasi	dari=Pengguna	ke=Mitra	titik=80,742;80,1110	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC01	titik=130,602;190,602;190,80;293,80	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC02	titik=130,602;190,602;190,142;293,142	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC03	titik=130,602;190,602;190,204;293,204	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC04	titik=130,602;190,602;190,318;293,318	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC06	titik=130,602;190,602;190,424;293,424	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC09	titik=130,602;190,602;190,540;293,540	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC10	titik=130,602;293,602	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC11	titik=130,602;190,602;190,664;293,664	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC12	titik=130,602;190,602;190,726;293,726	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC13	titik=130,602;190,602;190,788;293,788	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC14	titik=130,602;190,602;190,850;293,850	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC15	titik=130,602;190,602;190,974;293,974	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC16	titik=130,602;190,602;190,1036;293,1036	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC17	titik=130,602;190,602;190,1098;293,1098	lengkung=0
+garis	jenis=asosiasi	dari=Pengguna	ke=UC18	titik=130,602;190,602;190,912;293,912	lengkung=0
+garis	jenis=asosiasi	dari=Mitra	ke=UC19	titik=130,1190;293,1190	lengkung=0
+garis	jenis=asosiasi	dari=Mitra	ke=UC20	titik=130,1190;190,1190;190,1252;293,1252	lengkung=0
+garis	jenis=include	dari=UC03	ke=UC05	titik=507,204;825,204;825,238	lengkung=0	label=646,194
+garis	jenis=include	dari=UC04	ke=UC05	titik=507,318;825,318;825,284	lengkung=0	label=646,308
+garis	id=EXT_UC07	jenis=extend	dari=UC06	ke=UC07	titik=479,389;718,389	lengkung=0	label=613,379	titikEkstensi=Beri Rating
+garis	id=EXT_UC08	jenis=extend	dari=UC06	ke=UC08	titik=479,459;718,459	lengkung=0	label=613,449	titikEkstensi=Ajukan Reservasi	syarat=[lapangan mitra]
+bentuk	id=CATATAN	jenis=catatan	x=520	y=490	w=245	h=41	nama=condition: [lapangan mitra]\nextension point: Ajukan Reservasi
