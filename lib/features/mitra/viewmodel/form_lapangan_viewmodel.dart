@@ -24,6 +24,10 @@ class FormLapanganViewModel extends ChangeNotifier {
   String? _pesanError;
   String? get pesanError => _pesanError;
 
+  /// Dibuat sekali per form, lalu dipakai lagi kalau mitra menekan ulang
+  /// setelah gagal, supaya lapangannya tidak dobel.
+  String? _idLapangan;
+
   /// Mengembalikan `true` kalau berhasil. Kalau `false`, baca
   /// [pesanError] untuk pesan yang siap ditampilkan.
   Future<bool> tambahLapangan({
@@ -48,6 +52,7 @@ class FormLapanganViewModel extends ChangeNotifier {
 
     try {
       await _repository.tambahLapangan(
+        lapanganId: _idLapangan ??= _repository.idLapanganBaru(),
         nama: nama,
         alamat: alamat,
         latitude: latitude,

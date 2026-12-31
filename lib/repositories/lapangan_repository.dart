@@ -5,6 +5,7 @@ import '../core/utils/harga.dart';
 import '../core/utils/produk_tambahan.dart';
 import '../models/lapangan_model.dart';
 import '../models/produk_tambahan_model.dart';
+import 'batas_waktu_firestore.dart';
 
 /// Satu-satunya lapisan yang boleh menyentuh Firestore untuk data lapangan.
 ///
@@ -37,7 +38,9 @@ class LapanganRepository {
   /// diam-diam menarik ribuan dokumen.
   Future<List<LapanganModel>> ambilSemuaLapangan() async {
     try {
-      final snapshot = await _db.collection('lapangan').limit(500).get();
+      final snapshot = await denganBatasWaktu(
+        _db.collection('lapangan').limit(500).get(),
+      );
 
       return snapshot.docs
           .map((doc) => LapanganModel.fromFirestore(doc))
@@ -47,9 +50,6 @@ class LapanganRepository {
       // di sini supaya View tinggal menampilkan apa adanya.
       if (e.code == 'permission-denied') {
         throw Exception('Tidak punya izin membaca data lapangan.');
-      }
-      if (e.code == 'unavailable') {
-        throw Exception('Tidak ada koneksi internet. Coba lagi.');
       }
       throw Exception('Gagal memuat data lapangan. Coba lagi.');
     }
@@ -121,12 +121,19 @@ class LapanganRepository {
     });
   }
 
+  /// ID untuk lapangan yang belum disimpan. Dipakai lagi saat mitra menekan
+  /// ulang, supaya lapangannya tidak dobel.
+  String idLapanganBaru() => _db.collection('lapangan').doc().id;
+
   /// Tambah lapangan baru oleh mitra — PRD L-15, T-26, BB-29.
+  ///
+  /// [lapanganId] berasal dari [idLapanganBaru].
   ///
   /// `isMitra`, `pemilikId`, `sumberData`, dan field rating awal DITENTUKAN
   /// di sini, bukan diisi form — PRD Bagian 10: lapangan yang didaftarkan
   /// lewat aplikasi selalu `sumberData: "mitra"` dan `isMitra: true`.
   Future<LapanganModel> tambahLapangan({
+    required String lapanganId,
     required String nama,
     required String alamat,
     required double latitude,
@@ -146,7 +153,7 @@ class LapanganRepository {
     _periksaProduk(produkTambahan);
 
     try {
-      final ref = _db.collection('lapangan').doc();
+      final ref = _db.collection('lapangan').doc(lapanganId);
       final lapangan = LapanganModel(
         lapanganId: ref.id,
         nama: nama,
@@ -169,7 +176,9 @@ class LapanganRepository {
         jumlahRating: 0,
         ratingRata2: 0.0,
       );
-      await ref.set(lapangan.toFirestore());
+      await simpanDenganTransaction(_db, (transaction) async {
+        transaction.set(ref, lapangan.toFirestore());
+      });
       return lapangan;
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied') {
@@ -215,7 +224,8 @@ class LapanganRepository {
     _periksaProduk(produkTambahan);
 
     try {
-      await _db.collection('lapangan').doc(lapanganId).update({
+      final ref = _db.collection('lapangan').doc(lapanganId);
+      final perubahan = {
         'nama': nama,
         'alamat': alamat,
         'latitude': latitude,
@@ -229,6 +239,9 @@ class LapanganRepository {
         'nomorTelepon': nomorTelepon,
         'diskonPersen': diskonPersen,
         'produkTambahan': [for (final p in produkTambahan) p.toMap()],
+      };
+      await simpanDenganTransaction(_db, (transaction) async {
+        transaction.update(ref, perubahan);
       });
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied') {
@@ -258,7 +271,9 @@ class LapanganRepository {
   /// Mengambil satu lapangan — dipakai halaman Detail (L-06).
   Future<LapanganModel> ambilSatuLapangan(String lapanganId) async {
     try {
-      final doc = await _db.collection('lapangan').doc(lapanganId).get();
+      final doc = await denganBatasWaktu(
+        _db.collection('lapangan').doc(lapanganId).get(),
+      );
 
       if (!doc.exists) {
         throw Exception('Lapangan tidak ditemukan.');

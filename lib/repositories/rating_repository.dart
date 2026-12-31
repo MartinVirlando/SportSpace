@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/lapangan_model.dart';
 import '../models/rating_model.dart';
+import 'batas_waktu_firestore.dart';
 
 /// Satu-satunya lapisan yang boleh menyentuh Firestore untuk data rating.
 ///
@@ -46,7 +47,7 @@ class RatingRepository {
     final lapanganRef = _db.collection('lapangan').doc(lapanganId);
 
     try {
-      await _db.runTransaction((transaction) async {
+      await simpanDenganTransaction(_db, (transaction) async {
         final ratingSnap = await transaction.get(ratingRef);
         final lapanganSnap = await transaction.get(lapanganRef);
 
@@ -123,7 +124,8 @@ class RatingRepository {
   /// digambar untuk pemilik, tapi rules tetap penjaga sebenarnya.
   ///
   /// Tidak menyentuh `ratingTotal`/`jumlahRating`/`ratingRata2` — balasan
-  /// tidak memengaruhi angka rating, jadi tidak perlu transaction.
+  /// tidak memengaruhi angka rating. Transaction dipakai hanya supaya ada
+  /// batas waktu saat internet bermasalah ([simpanDenganTransaction]).
   Future<void> balasUlasan({
     required String ratingId,
     required String teks,
@@ -137,9 +139,12 @@ class RatingRepository {
     }
 
     try {
-      await _db.collection('rating').doc(ratingId).update({
-        'balasanMitra': bersih,
-        'balasanPada': Timestamp.fromDate(DateTime.now()),
+      final ref = _db.collection('rating').doc(ratingId);
+      await simpanDenganTransaction(_db, (transaction) async {
+        transaction.update(ref, {
+          'balasanMitra': bersih,
+          'balasanPada': Timestamp.fromDate(DateTime.now()),
+        });
       });
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied') {
@@ -164,8 +169,9 @@ class RatingRepository {
     required String lapanganId,
   }) async {
     try {
-      final snap =
-          await _db.collection('rating').doc('${userId}_$lapanganId').get();
+      final snap = await denganBatasWaktu(
+        _db.collection('rating').doc('${userId}_$lapanganId').get(),
+      );
       if (!snap.exists) return null;
       return RatingModel.fromFirestore(snap);
     } on FirebaseException catch (e) {
