@@ -266,6 +266,20 @@ Tidak ada perubahan skema, index, package, maupun Security Rules.
 
 Diverifikasi 19 Oktober 2026: `flutter analyze` bersih, `flutter test` 7/7 hijau, cek aturan lapisan bersih, build Gradle berhasil, dan diuji di emulator (Home, Detail Lapangan mitra/non-mitra, Map, Teman, Profil, favorit, reservasi + batalkan, dialog tanggal/jam berbahasa Indonesia, pesan validasi form Buat Aktivitas).
 
+### Koreksi teknis (31 Desember 2026) — tombol berputar terus saat internet buruk
+
+Ditemukan di HP teman tim: tombol "Buat Aktivitas" berputar tanpa akhir. Penyebabnya, `set()`, `update()`, dan `batch.commit()` Firestore menunggu jawaban server **tanpa batas waktu**. Saat internet putus, data ditaruh di antrean HP dan terkirim belakangan, padahal pengguna mengira gagal. Pengujian sebelumnya selalu memakai internet lancar, jadi ini tidak pernah terlihat.
+
+| # | Perubahan | Bagian yang terdampak |
+|---|---|---|
+| 1 | **Semua permintaan ke Firestore yang ditunggu pengguna berhenti paling lama 15 detik**, lalu menampilkan "Tidak ada koneksi internet. Coba lagi." Aturannya ada di satu berkas, `repositories/batas_waktu_firestore.dart` | Semua Repository |
+| 2 | **Buat aktivitas, buat dan edit post, tambah dan edit lapangan, serta balas ulasan** kini lewat Firestore Transaction, yang tidak memakai antrean HP. ID dokumennya dibuat sekali per form, jadi menekan ulang tidak membuat data dobel | L-08, L-15, L-17, AB-22 |
+| 3 | **Kirim permintaan gabung, tolak permintaan, dan komentar** tetap `WriteBatch` (sesuai Bab 3 dan 4). Kalau internet putus, pesannya "Tidak ada koneksi internet. Akan dikirim otomatis saat tersambung lagi." | AB-06, Forum |
+| 4 | **Ajukan reservasi yang ditekan ulang** setelah internet putus tidak lagi bisa ditolak oleh reservasi pengguna itu sendiri. Lihat catatan di AB-04 | AB-04 |
+| 5 | **Notifikasi bisa dibuka tanpa internet.** Sebelumnya layar tujuan baru terbuka setelah penanda "sudah dibaca" tersimpan | L-12 |
+
+Security Rules, index, dan skema tidak berubah. Kasus ujinya BB-110 sampai BB-113.
+
 ---
 
 ## 1. Ringkasan Produk
@@ -717,6 +731,8 @@ runTransaction:
 Saat booking **ditolak** atau **dibatalkan**: hapus seluruh dokumen `slotBooking` miliknya agar slot terbuka lagi.
 
 Kunci diambil **saat pengajuan**, bukan saat konfirmasi pemilik. Ini sudah tertulis di Bab 3 Tabel 3.4.
+
+**Percobaan ulang (31 Desember 2026):** kalau slotnya terkunci oleh booking milik pengguna yang sama, dengan tanggal dan jam yang sama persis dan masih `MENUNGGU`, booking itu yang dikembalikan. Artinya percobaan sebelumnya sudah tersimpan, hanya jawabannya yang tidak sampai karena internet putus. Tidak ada booking, slot, atau notifikasi kedua.
 
 ### AB-05 · Kalkulasi rata-rata rating
 
@@ -1556,6 +1572,10 @@ Nomor BB di bawah dipakai langsung sebagai tabel pengujian Black Box di Bab 4.
 | **BB-107** | **Tidak ada aktivitas sama sekali; lalu hanya ada yang sudah lewat** *(T-70)* | **Pesan kosong menyesuaikan: "Belum ada aktivitas yang kamu buat atau ikuti." + "Belum ada riwayat main…"; lalu "Belum ada aktivitas mendatang." di Aktivitas Saya** |
 | **BB-108** | **Peserta (bukan pembuat) menekan "Batalkan Keikutsertaan" di Detail Aktivitas lalu mengonfirmasi** *(AB-06, use case Gambar 3.4; ditambahkan 21 November 2026)* | **Peserta keluar dari daftar peserta, `jumlahPemainSaatIni` −1, status `PENUH` kembali `TERBUKA` bila sebelumnya penuh, pembuat menerima notifikasi `PESERTA_KELUAR`, dan peserta bisa mengirim permintaan gabung lagi. Pembuat aktivitas tidak melihat tombol ini** |
 | **BB-109** | **Mitra membuka lapangan miliknya di Dashboard Mitra, mengubah data (mis. harga), lalu menyimpan** *(L-15, use case "pembaruan informasi operasional lapangan"; ditambahkan 21 November 2026)* | **Perubahan tersimpan dan tampil di Detail Lapangan, serta di Home setelah dimuat ulang. Booking lama tidak berubah** |
+| **BB-110** | **Internet dimatikan, lalu pengguna menekan "Buat Aktivitas"** *(koreksi teknis 31 Desember 2026)* | **Tombol berhenti berputar paling lama 15 detik, muncul "Tidak ada koneksi internet. Coba lagi.", dan isian form tidak hilang. Aktivitas tidak tersimpan diam-diam** |
+| **BB-111** | **Setelah BB-110, internet dinyalakan dan tombolnya ditekan lagi** *(koreksi teknis 31 Desember 2026)* | **Aktivitas tersimpan, dan hanya ada satu di tab Teman** |
+| **BB-112** | **Internet dimatikan, lalu pengguna mengirim komentar di Forum** *(koreksi teknis 31 Desember 2026)* | **Muncul "Tidak ada koneksi internet. Akan dikirim otomatis saat tersambung lagi." dan kolom komentar kosong. Setelah tersambung, komentar terkirim satu kali** |
+| **BB-113** | **Internet putus saat "Ajukan Reservasi" ditekan, lalu ditekan lagi setelah tersambung dengan jadwal yang sama** *(AB-04, koreksi teknis 31 Desember 2026)* | **Reservasi berhasil dan hanya ada satu booking. Pengguna tidak ditolak dengan "Slot sudah dipesan" oleh reservasinya sendiri** |
 
 ---
 

@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/forum_post_model.dart';
 import '../models/forum_komentar_model.dart';
+import 'batas_waktu_firestore.dart';
 
 /// Batas panjang string `gambarBase64` (PRD §12b). View sudah membatasi
 /// gambar mentah 500 KB (≈ 683.000 karakter Base64); angka ini pengaman
@@ -50,8 +51,13 @@ class ForumRepository {
     });
   }
 
-  /// Buat post baru di forum.
+  /// ID untuk post yang belum disimpan. Dipakai lagi saat pengguna menekan
+  /// ulang, supaya post-nya tidak dobel.
+  String idPostBaru() => _db.collection('forum_posts').doc().id;
+
+  /// Buat post baru di forum. [postId] berasal dari [idPostBaru].
   Future<void> buatPost({
+    required String postId,
     required String userId,
     required String namaUser,
     required String teks,
@@ -63,13 +69,24 @@ class ForumRepository {
     _periksaGambar(gambarBase64);
 
     try {
-      await _db.collection('forum_posts').add({
-        'userId': userId,
-        'namaUser': namaUser,
-        'teks': teks,
-        'gambarBase64': gambarBase64,
-        'jumlahKomentar': 0,
-        'createdAt': Timestamp.fromDate(DateTime.now()),
+      final ref = _db.collection('forum_posts').doc(postId);
+      await simpanDenganTransaction(_db, (transaction) async {
+        final lama = await transaction.get(ref);
+        if (lama.exists) {
+          // Percobaan sebelumnya ternyata sudah sampai ke server. Cukup
+          // samakan isinya; Security Rules melarang field lain diubah.
+          transaction.update(ref, {'teks': teks, 'gambarBase64': gambarBase64});
+          return;
+        }
+
+        transaction.set(ref, {
+          'userId': userId,
+          'namaUser': namaUser,
+          'teks': teks,
+          'gambarBase64': gambarBase64,
+          'jumlahKomentar': 0,
+          'createdAt': Timestamp.fromDate(DateTime.now()),
+        });
       });
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied') {
@@ -95,10 +112,13 @@ class ForumRepository {
     _periksaGambar(gambarBase64);
 
     try {
-      await _db.collection('forum_posts').doc(postId).update({
-        'teks': teks,
-        'gambarBase64': gambarBase64,
-        'dieditPada': Timestamp.fromDate(DateTime.now()),
+      final ref = _db.collection('forum_posts').doc(postId);
+      await simpanDenganTransaction(_db, (transaction) async {
+        transaction.update(ref, {
+          'teks': teks,
+          'gambarBase64': gambarBase64,
+          'dieditPada': Timestamp.fromDate(DateTime.now()),
+        });
       });
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied') {
@@ -121,7 +141,13 @@ class ForumRepository {
     final postRef = _db.collection('forum_posts').doc(postId);
 
     try {
-      final komentarSnap = await postRef.collection('komentar').get();
+      // Dibaca dari server, bukan dari cache HP: komentar yang belum pernah
+      // dibuka di HP ini juga harus ikut terhapus.
+      final komentarSnap = await denganBatasWaktu(
+        postRef
+            .collection('komentar')
+            .get(const GetOptions(source: Source.server)),
+      );
       final daftarDoc = komentarSnap.docs;
 
       // WriteBatch maksimal 500 operasi, jadi dipecah per 400.
@@ -131,10 +157,10 @@ class ForumRepository {
         for (final doc in daftarDoc.skip(i).take(batasBatch)) {
           batch.delete(doc.reference);
         }
-        await batch.commit();
+        await denganBatasWaktu(batch.commit());
       }
 
-      await postRef.delete();
+      await denganBatasWaktu(postRef.delete());
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied') {
         throw Exception('Tidak punya izin menghapus post ini.');
@@ -191,7 +217,7 @@ class ForumRepository {
       batch.update(postRef, {
         'jumlahKomentar': FieldValue.increment(1),
       });
-      await batch.commit();
+      await kirimBatch(batch);
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied') {
         throw Exception('Tidak punya izin mengirim komentar.');

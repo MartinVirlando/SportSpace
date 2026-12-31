@@ -59,13 +59,22 @@ class NotifikasiScreen extends StatelessWidget {
 class _NotifikasiBody extends StatelessWidget {
   const _NotifikasiBody();
 
-  Future<void> _bukaItem(BuildContext context, NotifikasiModel item) async {
-    final vm = context.read<NotifikasiViewModel>();
+  void _bukaItem(BuildContext context, NotifikasiModel item) {
     if (!item.sudahDibaca) {
-      await vm.tandaiSudahDibaca(item.notifikasiId);
+      // Sengaja TIDAK ditunggu (`await`): tanpa internet, jawabannya tidak
+      // pernah datang dan notifikasi jadi tidak bisa dibuka. Firestore
+      // menyimpan tanda "dibaca" di HP dan mengirimnya saat tersambung lagi.
+      final messenger = ScaffoldMessenger.of(context);
+      context
+          .read<NotifikasiViewModel>()
+          .tandaiSudahDibaca(item.notifikasiId)
+          .catchError((Object e) {
+        messenger.showSnackBar(
+          SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
+        );
+      });
     }
 
-    if (!context.mounted) return;
     if (item.tipe.startsWith('PERMINTAAN_')) {
       Navigator.of(context).push(
         MaterialPageRoute(

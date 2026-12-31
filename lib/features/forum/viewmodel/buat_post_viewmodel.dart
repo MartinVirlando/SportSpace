@@ -18,6 +18,10 @@ class BuatPostViewModel extends ChangeNotifier {
   bool _sedangMengirim = false;
   bool get sedangMengirim => _sedangMengirim;
 
+  /// Dibuat sekali per form, lalu dipakai lagi kalau pengguna menekan ulang
+  /// setelah gagal, supaya post-nya tidak dobel.
+  String? _idPost;
+
   // ---------- Aksi ----------
 
   /// Kirim post baru. Mengembalikan `null` kalau berhasil, atau pesan
@@ -33,7 +37,7 @@ class BuatPostViewModel extends ChangeNotifier {
 
     try {
       await _repository.buatPost(
-        
+        postId: _idPost ??= _repository.idPostBaru(),
         userId: userId,
         namaUser: namaUser,
         teks: teks,

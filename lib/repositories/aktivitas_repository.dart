@@ -8,6 +8,7 @@ import '../core/utils/kode_akses.dart';
 import '../models/aktivitas_bermain_model.dart';
 import '../models/notifikasi_model.dart';
 import '../models/permintaan_gabung_model.dart';
+import 'batas_waktu_firestore.dart';
 
 /// Satu-satunya lapisan yang boleh menyentuh Firestore untuk data
 /// aktivitas bermain.
@@ -89,11 +90,21 @@ class AktivitasRepository {
     });
   }
 
+  /// ID untuk aktivitas yang belum disimpan. Dibuat di HP, tanpa internet.
+  ///
+  /// ViewModel memintanya sekali per form lalu memakainya lagi saat pengguna
+  /// menekan ulang, supaya percobaan kedua menimpa dokumen yang sama dan
+  /// aktivitasnya tidak dobel.
+  String idAktivitasBaru() => _db.collection('aktivitasBermain').doc().id;
+
   /// Membuat aktivitas baru — PRD L-08, dipakai T-18.
+  ///
+  /// [aktivitasId] berasal dari [idAktivitasBaru].
   ///
   /// `jumlahPemainSaatIni` awal 1 dan `peserta` awal berisi [pembuatId]
   /// sendiri (PRD 6.3 — pembuat otomatis ikut bermain).
   Future<AktivitasBermainModel> buatAktivitas({
+    required String aktivitasId,
     required String jenisOlahraga,
     required int jumlahPemainDibutuhkan,
     required DateTime waktu,
@@ -137,7 +148,7 @@ class AktivitasRepository {
           ? await _buatKodeBelumDipakai()
           : null;
 
-      final ref = _db.collection('aktivitasBermain').doc();
+      final ref = _db.collection('aktivitasBermain').doc(aktivitasId);
       final aktivitas = AktivitasBermainModel(
         aktivitasId: ref.id,
         jenisOlahraga: jenisOlahraga,
@@ -159,7 +170,9 @@ class AktivitasRepository {
         kodeAkses: kodeAkses,
       );
 
-      await ref.set(aktivitas.toFirestore());
+      await simpanDenganTransaction(_db, (transaction) async {
+        transaction.set(ref, aktivitas.toFirestore());
+      });
       return aktivitas;
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied') {
@@ -185,11 +198,13 @@ class AktivitasRepository {
     final acak = Random.secure();
     for (var percobaan = 0; percobaan < 5; percobaan++) {
       final kode = buatKodeAkses(acak);
-      final bentrok = await _db
-          .collection('aktivitasBermain')
-          .where('kodeAkses', isEqualTo: kode)
-          .limit(1)
-          .get();
+      final bentrok = await denganBatasWaktu(
+        _db
+            .collection('aktivitasBermain')
+            .where('kodeAkses', isEqualTo: kode)
+            .limit(1)
+            .get(),
+      );
       if (bentrok.docs.isEmpty) return kode;
     }
     throw Exception('Gagal membuat kode akses. Coba lagi.');
@@ -207,11 +222,13 @@ class AktivitasRepository {
     if (!kodeAksesValid(rapi)) return null;
 
     try {
-      final hasil = await _db
-          .collection('aktivitasBermain')
-          .where('kodeAkses', isEqualTo: rapi)
-          .limit(1)
-          .get();
+      final hasil = await denganBatasWaktu(
+        _db
+            .collection('aktivitasBermain')
+            .where('kodeAkses', isEqualTo: rapi)
+            .limit(1)
+            .get(),
+      );
       if (hasil.docs.isEmpty) return null;
       return AktivitasBermainModel.fromFirestore(hasil.docs.first);
     } on FirebaseException catch (e) {
@@ -314,7 +331,7 @@ class AktivitasRepository {
       final batch = _db.batch();
       batch.set(permintaanRef, permintaan.toFirestore());
       batch.set(notifRef, notifikasi.toFirestore());
-      await batch.commit();
+      await kirimBatch(batch);
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied') {
         throw Exception('Tidak punya izin mengirim permintaan gabung.');
@@ -341,7 +358,7 @@ class AktivitasRepository {
     final notifRef = _db.collection('notifikasi').doc();
 
     try {
-      await _db.runTransaction((transaction) async {
+      await simpanDenganTransaction(_db, (transaction) async {
         final aktivitasSnap = await transaction.get(aktivitasRef);
         if (!aktivitasSnap.exists) {
           throw Exception('Aktivitas tidak ditemukan.');
@@ -421,7 +438,7 @@ class AktivitasRepository {
     final notifRef = _db.collection('notifikasi').doc();
 
     try {
-      await _db.runTransaction((transaction) async {
+      await simpanDenganTransaction(_db, (transaction) async {
         final aktivitasSnap = await transaction.get(aktivitasRef);
         if (!aktivitasSnap.exists) {
           throw Exception('Aktivitas tidak ditemukan.');
@@ -506,7 +523,7 @@ class AktivitasRepository {
       final batch = _db.batch();
       batch.update(permintaanRef, {'status': 'DITOLAK'});
       batch.set(notifRef, notifikasi.toFirestore());
-      await batch.commit();
+      await kirimBatch(batch);
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied') {
         throw Exception('Tidak punya izin menolak permintaan gabung.');
@@ -543,7 +560,7 @@ class AktivitasRepository {
         _db.collection('aktivitasBermain').doc(aktivitas.aktivitasId);
 
     try {
-      await _db.runTransaction((transaction) async {
+      await simpanDenganTransaction(_db, (transaction) async {
         final snap = await transaction.get(aktivitasRef);
         if (!snap.exists) {
           throw Exception('Aktivitas ini sudah dibatalkan.');

@@ -73,10 +73,13 @@ class _DetailPostBodyState extends State<_DetailPostBody> {
 
     if (!mounted) return;
 
-    if (error == null) {
+    // Komentar yang sudah masuk antrean juga dikosongkan dari kolomnya,
+    // supaya tidak terkirim dua kali saat tombolnya ditekan lagi.
+    if (error == null || error == AppStrings.errDikirimNanti) {
       _controllerKomentar.clear();
       FocusScope.of(context).unfocus(); // tutup keyboard
-    } else {
+    }
+    if (error != null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(error)),
       );

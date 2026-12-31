@@ -8,6 +8,7 @@ import '../core/utils/ubah_jadwal.dart';
 import '../models/booking_model.dart';
 import '../models/notifikasi_model.dart';
 import '../models/produk_tambahan_model.dart';
+import 'batas_waktu_firestore.dart';
 
 /// Satu-satunya lapisan yang boleh menyentuh Firestore untuk data booking.
 ///
@@ -32,6 +33,11 @@ class BookingRepository {
   ///
   /// [jamMulai] dan [jamSelesai] format "HH:mm". Slot jam dipecah per
   /// jam genap, mis. 19:00–21:00 → jam [19, 20], sesuai contoh PRD AB-04.
+  ///
+  /// Kalau slotnya ternyata terkunci oleh reservasi yang sama persis milik
+  /// [userId] sendiri, percobaan sebelumnya sudah sampai ke server tapi
+  /// jawabannya tidak sempat diterima (internet putus). Reservasi itu yang
+  /// dikembalikan, bukan pesan "Slot sudah dipesan".
   Future<BookingModel> ajukanReservasi({
     required String lapanganId,
     required String namaLapangan,
@@ -78,17 +84,29 @@ class BookingRepository {
       produkTambahan: produkTambahan,
     );
 
+    late BookingModel hasil;
     try {
-      await _db.runTransaction((transaction) async {
+      await simpanDenganTransaction(_db, (transaction) async {
         // Cek seluruh jam dulu sebelum menulis apa pun — kalau satu saja
         // bentrok, seluruh reservasi dibatalkan (bukan sebagian jam).
         for (final ref in slotRefs.values) {
           final snap = await transaction.get(ref);
-          if (snap.exists) {
-            throw Exception('Slot sudah dipesan');
+          if (!snap.exists) continue;
+
+          final idPemesan = snap.data()?['bookingId'] as String;
+          final pemesan = await transaction
+              .get(_db.collection('booking').doc(idPemesan));
+          if (pemesan.exists) {
+            final lama = BookingModel.fromFirestore(pemesan);
+            if (_reservasiSama(lama, booking)) {
+              hasil = lama;
+              return;
+            }
           }
+          throw Exception('Slot sudah dipesan');
         }
 
+        hasil = booking;
         transaction.set(bookingRef, booking.toFirestore());
         for (final entry in slotRefs.entries) {
           transaction.set(entry.value, {
@@ -111,7 +129,7 @@ class BookingRepository {
           ).toFirestore(),
         );
       });
-      return booking;
+      return hasil;
     } on FirebaseException catch (e) {
       if (e.code == 'permission-denied') {
         throw Exception('Tidak punya izin mengajukan reservasi.');
@@ -119,6 +137,16 @@ class BookingRepository {
       throw Exception('Gagal mengajukan reservasi. Coba lagi.');
     }
   }
+
+  /// Apakah [lama] adalah reservasi yang sama dengan [baru]: pemesan dan
+  /// jadwalnya sama, dan mitra belum memprosesnya. Lapangan tidak perlu
+  /// dibandingkan karena ID slotnya sudah memuat `lapanganId`.
+  bool _reservasiSama(BookingModel lama, BookingModel baru) =>
+      lama.userId == baru.userId &&
+      lama.tanggal == baru.tanggal &&
+      lama.jamMulai == baru.jamMulai &&
+      lama.jamSelesai == baru.jamSelesai &&
+      lama.status == 'MENUNGGU';
 
   /// Stream booking masuk milik satu mitra — PRD L-14, T-25.
   ///
@@ -161,7 +189,7 @@ class BookingRepository {
       final bookingRef = _db.collection('booking').doc(booking.bookingId);
       final notifRef = _db.collection('notifikasi').doc();
 
-      await _db.runTransaction((transaction) async {
+      await simpanDenganTransaction(_db, (transaction) async {
         final snap = await transaction.get(bookingRef);
         if (!snap.exists) {
           throw Exception('Booking tidak ditemukan.');
@@ -208,7 +236,7 @@ class BookingRepository {
       final bookingRef = _db.collection('booking').doc(booking.bookingId);
       final notifRef = _db.collection('notifikasi').doc();
 
-      await _db.runTransaction((transaction) async {
+      await simpanDenganTransaction(_db, (transaction) async {
         final snap = await transaction.get(bookingRef);
         if (!snap.exists) {
           throw Exception('Booking tidak ditemukan.');
@@ -262,7 +290,7 @@ class BookingRepository {
       final bookingRef = _db.collection('booking').doc(booking.bookingId);
       final notifRef = _db.collection('notifikasi').doc();
 
-      await _db.runTransaction((transaction) async {
+      await simpanDenganTransaction(_db, (transaction) async {
         final snap = await transaction.get(bookingRef);
         if (!snap.exists) {
           throw Exception('Booking tidak ditemukan.');
@@ -347,7 +375,7 @@ class BookingRepository {
         .doc('${booking.lapanganId}_${k.tanggal}_${k.jam}');
 
     try {
-      await _db.runTransaction((transaction) async {
+      await simpanDenganTransaction(_db, (transaction) async {
         // ---- BACA (seluruhnya sebelum penulisan pertama) ----
         final bookingSnap = await transaction.get(bookingRef);
         if (!bookingSnap.exists) {
@@ -543,12 +571,14 @@ class BookingRepository {
     required String tanggal,
   }) async {
     try {
-      final snap = await _db
-          .collection('slotBooking')
-          .where('lapanganId', isEqualTo: lapanganId)
-          .where('tanggal', isEqualTo: tanggal)
-          .orderBy('jam')
-          .get();
+      final snap = await denganBatasWaktu(
+        _db
+            .collection('slotBooking')
+            .where('lapanganId', isEqualTo: lapanganId)
+            .where('tanggal', isEqualTo: tanggal)
+            .orderBy('jam')
+            .get(),
+      );
       return {
         for (final d in snap.docs)
           (d['jam'] as num).toInt(): (d.data()['bookingId'] as String?) ?? '',
@@ -588,7 +618,7 @@ class BookingRepository {
         _db.collection('slotBooking').doc('${lapanganId}_${tanggal}_$jam');
 
     try {
-      await _db.runTransaction((transaction) async {
+      await simpanDenganTransaction(_db, (transaction) async {
         final lapanganSnap = await transaction.get(lapanganRef);
         _pastikanPemilik(lapanganSnap, mitraId);
 
@@ -633,7 +663,7 @@ class BookingRepository {
         _db.collection('slotBooking').doc('${lapanganId}_${tanggal}_$jam');
 
     try {
-      await _db.runTransaction((transaction) async {
+      await simpanDenganTransaction(_db, (transaction) async {
         final lapanganSnap = await transaction.get(lapanganRef);
         _pastikanPemilik(lapanganSnap, mitraId);
 

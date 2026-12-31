@@ -44,6 +44,10 @@ class NotifikasiRepository {
 
   /// Menandai satu notifikasi sudah dibaca — dipanggil saat item ditekan
   /// (PRD L-12).
+  ///
+  /// Tetap `update()` biasa, bukan `simpanDenganTransaction`: menandai dibaca
+  /// aman dikirim belakangan dan diulang. Pemanggil jangan menunggunya
+  /// sebelum membuka layar tujuan.
   Future<void> tandaiSudahDibaca(String notifikasiId) async {
     try {
       await _db.collection('notifikasi').doc(notifikasiId).update({

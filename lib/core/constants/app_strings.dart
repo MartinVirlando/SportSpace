@@ -471,6 +471,11 @@ class AppStrings {
   // ---------- Kesalahan umum ----------
   static const errGagalMuat = 'Gagal memuat';
   static const errTanpaKoneksi = 'Tidak ada koneksi internet. Coba lagi.';
+
+  /// Untuk tulisan yang sudah masuk antrean HP (`kirimBatch`): bukan gagal,
+  /// jadi pengguna tidak perlu menekan ulang.
+  static const errDikirimNanti =
+      'Tidak ada koneksi internet. Akan dikirim otomatis saat tersambung lagi.';
   static const errTerjadiKesalahan = 'Terjadi kesalahan.';
 
   // ---------- Validasi form (core/utils/validators.dart) ----------

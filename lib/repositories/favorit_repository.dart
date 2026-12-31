@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/favorit_model.dart';
+import 'batas_waktu_firestore.dart';
 
 /// Satu-satunya lapisan yang boleh menyentuh Firestore untuk favorit
 /// lapangan — PRD Bagian 6.9, AB-10 (v1.1).
@@ -85,7 +86,7 @@ class FavoritRepository {
 
     try {
       final ref = _koleksiFavorit(userId).doc(lapanganId);
-      await _db.runTransaction((transaction) async {
+      await simpanDenganTransaction(_db, (transaction) async {
         final snap = await transaction.get(ref);
         if (snap.exists) {
           transaction.delete(ref);

@@ -64,6 +64,10 @@ class BuatAktivitasViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Dibuat sekali per form, lalu dipakai lagi kalau pengguna menekan ulang
+  /// setelah gagal, supaya aktivitasnya tidak dobel.
+  String? _idAktivitas;
+
   /// Mengembalikan `true` kalau berhasil. Kalau `false`, baca
   /// [pesanError] untuk pesan yang siap ditampilkan.
   Future<bool> buatAktivitas({
@@ -86,6 +90,7 @@ class BuatAktivitasViewModel extends ChangeNotifier {
 
     try {
       _aktivitasDibuat = await _aktivitasRepository.buatAktivitas(
+        aktivitasId: _idAktivitas ??= _aktivitasRepository.idAktivitasBaru(),
         jenisOlahraga: jenisOlahraga,
         jumlahPemainDibutuhkan: jumlahPemainDibutuhkan,
         waktu: waktu,

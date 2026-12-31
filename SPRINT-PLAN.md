@@ -513,6 +513,13 @@ Dibatalkan   [-] T-00e  [-] T-49  [-] T-52  [-] T-53
 >     - untuk Pengguna Uji: `BOOKING_DIKONFIRMASI`, `PERMINTAAN_DITERIMA`.
 > - **Temuan di luar uji:** saat uji berlangsung, akun **andri Sw** mengajukan reservasi di Hey Beach Padel Club (lapangan Mitra Uji, pukul 13:29, status Menunggu) dan membuat aktivitas Futsal di KM7 Mini Soccer (23 November, 04:22). Keduanya tidak disentuh. Bila itu uji tim, bersihkan juga sebelum SUS. Bila itu sudah responden, berarti APK sudah beredar dan data produksi sudah dipakai sungguhan.
 >
+> **Perbaikan 31 Desember 2026: tombol berputar terus saat internet buruk.** Dilaporkan dari HP teman tim saat membuat aktivitas. Uji 19 Oktober, 6 November, dan 21 November tidak menemukannya karena semuanya memakai internet lancar. Rincian perubahan ada di PRD "Koreksi teknis (31 Desember 2026)", kasus ujinya BB-110 sampai BB-113.
+> - **Uji otomatis:** `test/simpan_tanpa_internet_test.dart` (32 kasus). Seluruh test: 307 hijau.
+> - **Uji di emulator `sportspace_pixel` dengan Firestore dan Auth lokal** (Security Rules asli, bukan data produksi): 105 pemeriksaan lulus, 0 gagal. Ada tiga keadaan: internet lancar, internet mati, dan koneksi menggantung (tersambung tapi server tidak menjawab). Pada koneksi menggantung, semua 29 aksi yang diuji berhenti di 15 detik.
+> - **Lewat layar aplikasi:** BB-110, BB-111, dan BB-112 lulus, begitu juga membuka notifikasi tanpa internet. BB-113 baru diuji lewat Repository, belum lewat layar.
+> - **Belum diuji di HP fisik.** APK rilis perlu dibangun ulang sebelum dibagikan ke responden SUS.
+> - **Dicatat untuk QA berikutnya:** menekan "Gabung" dua kali mengirim dua notifikasi ke pembuat; mencari kode aktivitas dan membuka Home tanpa internet bisa tampil "tidak ditemukan"/kosong, bukan pesan internet.
+>
 > **Keputusan 8 Oktober 2026:** T-00a–T-00c dicentang selesai; T-00d diganti jadi "tetap paket Spark"; T-00e, T-52, T-53 dibatalkan (T-49 sudah dibatalkan sejak 15 September).
 
 > **Catatan status per 26 Agustus 2026:** Seluruh alur reservasi + dashboard mitra (T-23–T-27), keputusan T-40 (Opsi A, tanpa Firebase Storage — lihat PRD §12b), dan seluruh empat tugas v1.1 (T-35 favorit, T-36 badge, T-37 olahraga favorit + lokasi default, T-38 statistik profil) sudah selesai. **Sprint 3 dan 4 lengkap secara kode, T-10 (seeding) sudah dijalankan di project Firestore produksi, dan T-06 (index + rules) sudah terverifikasi Enabled dan ter-deploy.** T-28 (audit kode + perbaikan bug) sudah jalan signifikan — lihat catatan di bawah. Sisa pekerjaan: T-00a–T-00e (proses tim, sedang berjalan paralel), lalu T-29/T-30 dan seterusnya (build APK, Black Box di perangkat nyata, SUS, penulisan Bab 4–5).
