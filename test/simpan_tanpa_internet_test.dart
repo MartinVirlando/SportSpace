@@ -216,7 +216,8 @@ class _AktivitasRepoPalsu implements AktivitasRepository {
         );
       }
       return _buatAktivitas(
-          AktivitasRepository(firestore: _DbPalsu(() async {})));
+          AktivitasRepository(firestore: _DbPalsu(() async {})),
+      );
     }
     return super.noSuchMethod(invocation);
   }
@@ -505,7 +506,7 @@ void main() {
       await expectLater(_ajukan(repo), ditolak);
 
       isi['slotBooking/l1_2027-01-02_9'] = {
-        'bookingId': AppSlot.bookingIdBlokir
+        'bookingId': AppSlot.bookingIdBlokir,
       };
       await expectLater(
         _ajukan(repo, jamMulai: '09:00', jamSelesai: '10:00'),
